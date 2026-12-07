@@ -2,7 +2,6 @@
 """Low-level DEX and APK primitives. Use engine.py, not this module."""
 import argparse, csv, hashlib, json, pathlib, re, struct, zipfile, zlib
 from collections import defaultdict
-BASE_SHA=None
 ROOT=pathlib.Path(__file__).resolve().parent
 
 def sha(b): return hashlib.sha256(b).hexdigest()
@@ -143,8 +142,8 @@ class Dex:
         pos=o+16; old=d[pos:pos+units*2];new=struct.pack('<'+'H'*units,*(words+[0]*(units-len(words))))
         return pos,old,new
 
-# Active rules and source hash are supplied by engine.configure().
-RULES=[]
+# No module-level mutable state: active rules and the source hash are passed
+# explicitly by engine.configure() through patch(..., rules=..., base_sha=...).
 # Binary XML: remove only whole, exact uses-permission elements, no changes to
 # resource IDs, namespaces, other attributes, string pool, or application components.
 REMOVE_PERMISSIONS={
@@ -197,9 +196,10 @@ def manifest_permissions(d,remove=frozenset()):
     assert after==[p for p in perms if p not in remove]
     return bytes(out),after,[s[2] for s in sorted(spans)]
 
-def patch(src,out,profile,report):
+def patch(src,out,profile,report,rules=None,base_sha=None):
     if src.resolve()==out.resolve():raise ValueError('refuse overwrite input')
-    if not RULES or profile!='base' or sha(src.read_bytes())!=BASE_SHA:raise ValueError('unconfigured or unapproved source; use engine.py')
+    if not rules or profile!='base' or not base_sha:raise ValueError('unconfigured; use engine.py')
+    if hashlib.file_digest(open(src,'rb'),'sha256').hexdigest()!=base_sha:raise ValueError('unapproved source; use engine.py')
     changes=[];used=set();newdex={};removed=[];modified={}
     with zipfile.ZipFile(src) as z:
         if len(z.namelist())!=len(set(z.namelist())):raise ValueError('duplicate ZIP names')
@@ -207,7 +207,7 @@ def patch(src,out,profile,report):
             if not re.fullmatch(r'classes\d*\.dex',name):continue
             original=z.read(name);x=Dex(original);buf=bytearray(original)
             assert hashlib.sha1(original[32:]).digest()==original[12:32] and zlib.adler32(original[12:])==u32(original,8)
-            for i,r in enumerate(RULES):
+            for i,r in enumerate(rules):
                 if r['profile']=='extended' and profile!='extended':continue
                 method=tuple(r['method'])
                 if method not in x.code:continue
@@ -218,11 +218,11 @@ def patch(src,out,profile,report):
             buf[12:32]=hashlib.sha1(buf[32:]).digest();struct.pack_into('<I',buf,8,zlib.adler32(buf[12:]))
             assert len(buf)==len(original); newdex[name]=bytes(buf)
             y=Dex(newdex[name]);assert y.code==x.code
-            for i,r in enumerate(RULES):
+            for i,r in enumerate(rules):
                 if i not in used:continue
                 m=tuple(r['method'])
                 if m in y.code:list(y.insns(y.code[m][0]))
-        expected={i for i,r in enumerate(RULES) if r['profile']=='base' or profile=='extended'}
+        expected={i for i,r in enumerate(rules) if r['profile']=='base' or profile=='extended'}
         if used!=expected:raise ValueError('unresolved patch declarations: '+str(expected-used))
         modified.update(newdex)
         with zipfile.ZipFile(out,'w',allowZip64=False) as target:
@@ -236,7 +236,7 @@ def patch(src,out,profile,report):
             for name in target.namelist():
                 expected=modified[name] if name in modified else z.read(name)
                 if target.read(name)!=expected:raise ValueError('post-build comparison failure '+name)
-    result={'input_sha256':BASE_SHA,'output_sha256':sha(out.read_bytes()),'profile':profile,'patch_count':len(changes),'removed_permissions':removed,'modified_members':sorted(modified),'patches':changes,'validation':'ZIP CRC; all member bytes compared; DEX SHA-1/Adler32 recalculated; method table and patched instruction boundaries parsed. No ART/runtime test. Unsigned; align and sign locally.'}
+    result={'input_sha256':base_sha,'output_sha256':hashlib.file_digest(open(out,'rb'),'sha256').hexdigest(),'profile':profile,'patch_count':len(changes),'removed_permissions':removed,'modified_members':sorted(modified),'patches':changes,'validation':'ZIP CRC; all member bytes compared; DEX SHA-1/Adler32 recalculated; method table and patched instruction boundaries parsed. No ART/runtime test. Unsigned; align and sign locally.'}
     report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
     print(f'{len(changes)} patches, unsigned APK: {out}; report: {report}')
 

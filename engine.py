@@ -2,6 +2,7 @@
 """Versioned patch catalog, locked bindings, migration candidates and verification."""
 import argparse, hashlib, json, pathlib, re, zipfile, struct, zlib
 from collections import defaultdict, Counter
+from dataclasses import dataclass
 import patch as core
 ROOT=pathlib.Path(__file__).resolve().parent
 if not __debug__: raise RuntimeError('Do not use python -O')
@@ -29,6 +30,13 @@ def dexes(z):
             yield n,core.Dex(d)
 def body(x,m):
     o,_=x.code[m];return x.d[o:o+16+2*core.u32(x.d,o+12)]
+@dataclass(frozen=True)
+class BuildContext:
+    """Immutable configuration handed down the pipeline instead of module globals."""
+    ver:dict
+    selected:tuple
+    base_sha:str
+
 def fingerprint(x,m):
     o,_=x.code[m];ops=[];anchors=set()
     for p,w in x.insns(o):
@@ -78,22 +86,23 @@ def configure(src,v,p,spoof_report=None,rebrand_report=None):
                 pos,old,new=x.stub(m,r['mode'],b.get('symbols'));require(old.hex()==b['old'] and new.hex()==b['new'],'stub changed '+id)
                 require(not any(tuple(q['method'])==m for q in selected),'duplicate target')
                 seen.add(id);selected.append({'id':id,'method':list(m),'mode':r['mode'],'reason':r['purpose'],'profile':'base','symbols':b.get('symbols',{})})
-    require(seen==set(ids),'unresolved rules');core.BASE_SHA=digest(src) if spoof_report is not None else ver['apk_sha256'];core.RULES=selected
-    return ver
+    require(seen==set(ids),'unresolved rules')
+    return BuildContext(ver,tuple(selected),digest(src) if spoof_report is not None else ver['apk_sha256'])
 
 def build(src,out,v,p,ledger,spoof_report=None,rebrand_report=None):
     require(len({x.resolve() for x in (src,out,ledger)})==3 and not out.exists() and not ledger.exists(),'output collision')
-    ver=configure(src,v,p,spoof_report,rebrand_report);tmp=out.with_name(out.name+'.tmp');r=ledger.with_name(ledger.name+'.tmp');require(not tmp.exists() and not r.exists(),'stale temp files')
+    ctx=configure(src,v,p,spoof_report,rebrand_report);tmp=out.with_name(out.name+'.tmp');r=ledger.with_name(ledger.name+'.tmp');require(not tmp.exists() and not r.exists(),'stale temp files')
     try:
-        core.patch(src,tmp,'base',r);j=read(r);j.update(version=v,profile=p,seed_spoofed=spoof_report is not None,rebranded=rebrand_report is not None,runtime_tested=False);write(r,j)
-        verify(src,tmp,v,p,r,spoof_report,rebrand_report);tmp.rename(out);r.rename(ledger)
+        core.patch(src,tmp,'base',r,rules=list(ctx.selected),base_sha=ctx.base_sha);j=read(r);j.update(version=v,profile=p,seed_spoofed=spoof_report is not None,rebranded=rebrand_report is not None,runtime_tested=False);write(r,j)
+        verify(src,tmp,v,p,r,spoof_report,rebrand_report,ctx);tmp.rename(out);r.rename(ledger)
     finally:
         for f in (tmp,r):
             if f.exists():f.unlink()
 
-def verify(src,out,v,p,ledger,spoof_report=None,rebrand_report=None):
-    ver=configure(src,v,p,spoof_report,rebrand_report);j=read(ledger);require(j['version']==v and j['profile']==p and j['input_sha256']==digest(src) and j['output_sha256']==digest(out),'ledger header')
-    rules={r['id']:r for r in core.RULES};require(Counter(q['id'] for q in j['patches'])==Counter(rules.keys()),'ledger rules mismatch');require(j['removed_permissions']==[],'manifest changes forbidden');require(all(q['dex']==ver['bindings'][q['id']]['dex'] for q in j['patches']),'ledger DEX mismatch')
+def verify(src,out,v,p,ledger,spoof_report=None,rebrand_report=None,ctx=None):
+    ctx=ctx if ctx is not None else configure(src,v,p,spoof_report,rebrand_report)
+    ver=ctx.ver;j=read(ledger);require(j['version']==v and j['profile']==p and j['input_sha256']==digest(src) and j['output_sha256']==digest(out),'ledger header')
+    rules={r['id']:r for r in ctx.selected};require(Counter(q['id'] for q in j['patches'])==Counter(rules.keys()),'ledger rules mismatch');require(j['removed_permissions']==[],'manifest changes forbidden');require(all(q['dex']==ver['bindings'][q['id']]['dex'] for q in j['patches']),'ledger DEX mismatch')
     with zipfile.ZipFile(src) as a,zipfile.ZipFile(out) as b:
         require(b.testzip() is None and len(b.namelist())==len(set(b.namelist())),'output integrity')
         sig=re.compile(r'META-INF/(?:MANIFEST\.MF|[^/]+\.(?:SF|RSA|DSA|EC))',re.I)
