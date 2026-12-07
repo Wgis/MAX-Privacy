@@ -76,7 +76,10 @@ def spoof(src,out,v,dex_path,report_path,rebrand_path=None,rebrand_apk=None):
         require(set(z.namelist())==expected,'entry set mismatch')
         removed_set={k for k,e in entries.items() if e['removed']}
         changed={n for n in set(names)-removed_set if a.read(n)!=z.read(n)}|removed_set
-        require(changed==set(rep['dexes'])|{k for k,e in entries.items() if not e['added']},'unexpected change set: '+repr(changed-set(rep['dexes'])))
+        # incremental builds reuse stock bytes for untouched DEX trees, so only DEX members
+        # whose bytes actually differ count as changes; the exact change set is still pinned
+        dex_changed={n for n in rep['dexes'] if a.read(n)!=z.read(n)}
+        require(changed==dex_changed|{k for k,e in entries.items() if not e['added']},'unexpected change set: '+repr(changed-(dex_changed|{k for k,e in entries.items() if not e['added']})))
         for n,data in dex_bytes.items():require(core.sha(z.read(n))==rep['dexes'][n]['sha256'],'output DEX mismatch '+n)
         if rebrand_path:require(core.sha(z.read('AndroidManifest.xml'))==manifest_new,'output manifest mismatch')
     return {'input_sha256':digest(src),'output_sha256':digest(out),'version':v,'spoofed_dex':target,'spoofed_dex_sha256':rep['dex_sha256'],'stock_dex_sha256':rep['stock_dex_sha256'],'spoof_report_sha256':core.sha(pathlib.Path(report_path).read_bytes()),'rebrand_report_sha256':core.sha(pathlib.Path(rebrand_path).read_bytes()) if rebrand_path else None,'rebrand_entries':len(entries),'stock_manifest_sha256':stock_manifest,'manifest_sha256':manifest_new}
