@@ -7,7 +7,7 @@ stock APK (DEX members are rebuilt by apktool but excluded — the swap stage
 keeps stock DEX bytes / the on-the-fly spoof DEX), and emits a pinned report
 consumed by scripts/seed_spoof.py and engine.py.
 """
-import argparse, json, pathlib, re, subprocess, sys, zipfile
+import argparse, json, pathlib, re, shutil, subprocess, sys, zipfile
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]))
 from engine import core,digest,version,require
 
@@ -16,16 +16,29 @@ def main():
     p.add_argument('decode',type=pathlib.Path);p.add_argument('stock',type=pathlib.Path)
     p.add_argument('--version',required=True);p.add_argument('--out',type=pathlib.Path)
     p.add_argument('--report',type=pathlib.Path,required=True);p.add_argument('--apktool',type=pathlib.Path,required=True)
+    p.add_argument('--workdir',type=pathlib.Path,help='directory for the smali-free resource tree (created and removed automatically)')
     a=p.parse_args()
     require(not a.report.exists(),'report exists')
     ver=version(a.version);require('rebrand' in ver,'no reviewed rebrand for '+a.version)
-    if not a.out.exists():
-        subprocess.run(['java','--add-opens=java.base/java.util=ALL-UNNAMED','-jar',str(a.apktool.resolve()),'b',str(a.decode.resolve()),'-o',str(a.out.resolve())],check=True)
-    require(digest(a.out)==digest(a.out),'output unreadable')
+    require(a.out is not None and not a.out.exists(),'output must be a fresh APK; reusing an unverified build is forbidden')
+    # resource-only working tree: apktool must not recompile smali here — DEX members
+    # are produced exclusively by scripts/build_spoof_dex.py from the reviewed sources
+    ignore=shutil.ignore_patterns('smali','smali_classes*')
+    work=a.workdir if a.workdir is not None else a.out.parent/(a.out.name+'.restree')
+    require(not work.exists(),'resource workdir already exists')
+    work.mkdir(parents=True)
+    try:
+        shutil.copytree(a.decode,work,ignore=ignore,dirs_exist_ok=True)
+        subprocess.run(['java','--add-opens=java.base/java.util=ALL-UNNAMED','-jar',str(a.apktool.resolve()),'b',str(work.resolve()),'-o',str(a.out.resolve())],check=True)
+    finally:
+        shutil.rmtree(work,ignore_errors=True)
+    require(a.out.is_file() and a.out.stat().st_size>0,'output missing or empty')
     with zipfile.ZipFile(a.stock) as z:
         require(z.testzip() is None,'stock CRC failure');stock={n:z.read(n) for n in z.namelist()}
     with zipfile.ZipFile(a.out) as z:
-        require(z.testzip() is None,'output CRC failure');new={n:z.read(n) for n in z.namelist()}
+        names=z.namelist()
+        require(z.testzip() is None,'output CRC failure');require(len(names)==len(set(names)),'duplicate ZIP entries')
+        require(names,'output APK has no entries');new={n:z.read(n) for n in names}
     def cat(n):
         return n if '/' not in n else n.split('/')[0]
     changed={n for n in set(stock)|set(new) if stock.get(n)!=new.get(n)}
