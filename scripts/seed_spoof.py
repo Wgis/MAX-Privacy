@@ -23,7 +23,7 @@ def spoof(src,out,v,dex_path,report_path,rebrand_path=None,rebrand_apk=None):
     dex_dir=pathlib.Path(dex_path).parent
     dex_bytes={}
     for n,e in rep['dexes'].items():
-        data=(dex_dir/n).read_bytes()
+        data=pathlib.Path(dex_path).read_bytes() if n==target else (dex_dir/n).read_bytes()
         require(core.sha(data)==e['sha256'],'built DEX hash mismatch '+n)
         require(data[:4]==b'dex\n' and core.u32(data,32)==len(data),'built DEX unsupported '+n)
         dex_bytes[n]=data
