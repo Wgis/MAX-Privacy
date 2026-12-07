@@ -47,8 +47,10 @@ jobs:
         run: $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager 'build-tools;35.0.0'
       - name: Download official source and verify
         run: |
+          expected=$(python3 -c "import json;print(json.load(open('versions/$VERSION.json'))['apk_sha256'])")
           for i in 1 2 3 4 5; do
-            curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 600 --max-filesize 500000000 "$APK_URL" -o original.apk && break
+            curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 600 --max-filesize 500000000 "$APK_URL" -o original.apk || { sleep 10; continue; }
+            [[ "$(sha256sum original.apk | cut -d' ' -f1)" == "$expected" ]] && break
             sleep 10
           done
           python3 scripts/check_source.py original.apk --reference "$VERSION" --apksigner "$ANDROID_HOME/build-tools/35.0.0/apksigner"
@@ -92,8 +94,10 @@ jobs:
         run: |
           export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
           sdkmanager 'build-tools;35.0.0' platform-tools emulator "system-images;android-$API;google_apis;x86_64"
+          expected=$(python3 -c "import json;print(json.load(open('versions/$VERSION.json'))['apk_sha256'])")
           for i in 1 2 3 4 5; do
-            curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 600 --max-filesize 500000000 "$APK_URL" -o original.apk && break
+            curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 600 --max-filesize 500000000 "$APK_URL" -o original.apk || { sleep 10; continue; }
+            [[ "$(sha256sum original.apk | cut -d' ' -f1)" == "$expected" ]] && break
             sleep 10
           done
           python3 scripts/check_source.py original.apk --reference "$VERSION" --apksigner "$ANDROID_HOME/build-tools/35.0.0/apksigner"
@@ -162,8 +166,10 @@ jobs:
       - name: Independently reverify source and candidate before using signing secrets
         run: |
           [[ "$APK_URL" == https://* ]]
+          expected=$(python3 -c "import json;print(json.load(open('versions/$VERSION.json'))['apk_sha256'])")
           for i in 1 2 3 4 5; do
-            curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 600 --max-filesize 500000000 "$APK_URL" -o original.apk && break
+            curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 600 --max-filesize 500000000 "$APK_URL" -o original.apk || { sleep 10; continue; }
+            [[ "$(sha256sum original.apk | cut -d' ' -f1)" == "$expected" ]] && break
             sleep 10
           done
           python3 scripts/check_source.py original.apk --reference "$VERSION" --apksigner "$ANDROID_HOME/build-tools/35.0.0/apksigner"

@@ -22,8 +22,10 @@ jobs:
         run: |
           [[ "$APK_URL" == https://* ]]
           sdkmanager 'build-tools;35.0.0'
+          expected=$(python3 -c "import json;print(json.load(open('versions/$REFERENCE.json'))['apk_sha256'])")
           for i in 1 2 3 4 5; do
-            curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 600 --max-filesize 500000000 "$APK_URL" -o original.apk && break
+            curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 600 --max-filesize 500000000 "$APK_URL" -o original.apk || { sleep 10; continue; }
+            [[ "$(sha256sum original.apk | cut -d' ' -f1)" == "$expected" ]] && break
             sleep 10
           done
           hash=$(python3 scripts/check_source.py original.apk --reference "$REFERENCE" --allow-new --apksigner "$ANDROID_HOME/build-tools/35.0.0/apksigner")
