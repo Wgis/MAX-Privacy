@@ -1,4 +1,31 @@
 {
+  "about": {
+    "files": {
+      "click_router": "smali_classes2/h0.smali",
+      "list_builder": "smali_classes2/a0.smali"
+    },
+    "item_ids": {
+      "row1": "0x7f090101",
+      "row2": "0x7f090102",
+      "row3": "0x7f090103"
+    },
+    "remove_report_row": true,
+    "rows": [
+      {
+        "subtitle": "Патчи приватности активны: телеметрия отключена",
+        "title": "MAX-Privacy"
+      },
+      {
+        "subtitle": "MyTracker, AppTracer, OneLog, RuStore/DPS, метрики MAX, логи и heap-дампы",
+        "title": "Отключено"
+      },
+      {
+        "subtitle": "github.com/Wgis/MAX-Privacy",
+        "title": "Проект на GitHub",
+        "url": "https://github.com/Wgis/MAX-Privacy"
+      }
+    ]
+  },
   "apk_sha256": "4773087c0410cbbe58350b0099882ffbaa5cc0cd257a12c38a81e9d806a55629",
   "bindings": {
     "calls.accumulate": {

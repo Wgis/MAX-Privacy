@@ -18,9 +18,16 @@ def spoof(src,out,v,dex_path,report_path,rebrand_path=None,rebrand_apk=None):
     rep=json.loads(pathlib.Path(report_path).read_text(encoding='utf-8'))
     require(rep['version']==v and rep['dex']==target,'spoof report mismatch')
     require(rep['stock_dex_sha256']==s['stock_classes_dex_sha256'],'stock DEX pin mismatch')
-    new=pathlib.Path(dex_path).read_bytes()
-    require(core.sha(new)==rep['dex_sha256'],'spoof DEX hash mismatch')
-    require(new[:4]==b'dex\n' and core.u32(new,32)==len(new),'spoof DEX unsupported')
+    # all rebuilt dex members are swapped, not only the spoof one (about/rebrand edits may live in other dexes)
+    require(set(rep['dexes'])<=set(ver['dex_sha256']),'spoof report dex set mismatch')
+    dex_dir=pathlib.Path(dex_path).parent
+    dex_bytes={}
+    for n,e in rep['dexes'].items():
+        data=(dex_dir/n).read_bytes()
+        require(core.sha(data)==e['sha256'],'built DEX hash mismatch '+n)
+        require(data[:4]==b'dex\n' and core.u32(data,32)==len(data),'built DEX unsupported '+n)
+        dex_bytes[n]=data
+    new=dex_bytes[target]
     entries={}
     manifest_new=None
     if rebrand_path is not None:
@@ -38,9 +45,11 @@ def spoof(src,out,v,dex_path,report_path,rebrand_path=None,rebrand_apk=None):
             manifest_new=rb['manifest_sha256']
     with zipfile.ZipFile(src) as z:
         require(z.testzip() is None,'ZIP CRC failure')
-        require(core.sha(z.read(target))==rep['stock_dex_sha256'],'stock DEX mismatch')
         names=z.namelist(); require(target in names,'target DEX missing')
         require(len(names)==len(set(names)),'duplicate ZIP entries')
+        for n,e in rep['dexes'].items():
+            require(n in names,'dex member missing '+n)
+            require(core.sha(z.read(n))==ver['dex_sha256'][n],'stock DEX pin mismatch '+n)
         for n,e in entries.items():
             st=z.read(n) if n in names else None
             require((core.sha(st) if st is not None else None)==e['stock_sha256'],'stock resource pin mismatch '+n)
@@ -52,7 +61,7 @@ def spoof(src,out,v,dex_path,report_path,rebrand_path=None,rebrand_apk=None):
                 w.writestr(zi,rz.read(name))
             with zipfile.ZipFile(out,'w') as w:
                 for i in z.infolist():
-                    if i.filename==target:data=new
+                    if i.filename in dex_bytes:data=dex_bytes[i.filename]
                     elif i.filename in entries and entries[i.filename]['removed']:continue
                     elif i.filename in entries:copy_rebrand(i.filename);continue
                     else:data=z.read(i.filename)
@@ -67,8 +76,8 @@ def spoof(src,out,v,dex_path,report_path,rebrand_path=None,rebrand_apk=None):
         require(set(z.namelist())==expected,'entry set mismatch')
         removed_set={k for k,e in entries.items() if e['removed']}
         changed={n for n in set(names)-removed_set if a.read(n)!=z.read(n)}|removed_set
-        require(changed=={target}|{k for k,e in entries.items() if not e['added']},'unexpected change set: '+repr(changed-{target}))
-        require(core.sha(z.read(target))==rep['dex_sha256'],'output DEX mismatch')
+        require(changed==set(rep['dexes'])|{k for k,e in entries.items() if not e['added']},'unexpected change set: '+repr(changed-set(rep['dexes'])))
+        for n,data in dex_bytes.items():require(core.sha(z.read(n))==rep['dexes'][n]['sha256'],'output DEX mismatch '+n)
         if rebrand_path:require(core.sha(z.read('AndroidManifest.xml'))==manifest_new,'output manifest mismatch')
     return {'input_sha256':digest(src),'output_sha256':digest(out),'version':v,'spoofed_dex':target,'spoofed_dex_sha256':rep['dex_sha256'],'stock_dex_sha256':rep['stock_dex_sha256'],'spoof_report_sha256':core.sha(pathlib.Path(report_path).read_bytes()),'rebrand_report_sha256':core.sha(pathlib.Path(rebrand_path).read_bytes()) if rebrand_path else None,'rebrand_entries':len(entries),'stock_manifest_sha256':stock_manifest,'manifest_sha256':manifest_new}
 

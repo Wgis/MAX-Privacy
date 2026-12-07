@@ -52,17 +52,26 @@ def main():
     if not (tools/'BuildSpoofDex.class').exists():
         subprocess.run(['javac','-cp',str(a.apktool.resolve()),str(tools/'BuildSpoofDex.java')],check=True)
     cp=str(tools)+os.pathsep+str(a.apktool.resolve())
-    subprocess.run(['java','--add-opens=java.base/java.util=ALL-UNNAMED','-cp',cp,'BuildSpoofDex',str(a.decode.resolve()),target_dir.name,str(api),a.dex.name],cwd=str(tools),check=True)
-    built=a.decode/a.dex.name;d=built.read_bytes();a.dex.write_bytes(d);built.unlink()
-    d=a.dex.read_bytes();require(d[:4]==b'dex\n' and core.u32(d,32)==len(d),'built DEX unsupported')
+    # assemble every smali dir: about/rebrand edits may touch any dex, not only the spoof one
+    dexes={}
+    for d in sorted(a.decode.glob('smali*')):
+        member='classes.dex' if d.name=='smali' else d.name.replace('smali_classes','classes')+'.dex'
+        subprocess.run(['java','--add-opens=java.base/java.util=ALL-UNNAMED','-cp',cp,'BuildSpoofDex',str(a.decode.resolve()),d.name,str(api),member],cwd=str(tools),check=True)
+        built=a.decode/member;data=built.read_bytes();built.unlink()
+        require(data[:4]==b'dex\n' and core.u32(data,32)==len(data),'built DEX unsupported '+member)
+        dexes[member]=data
+    d=dexes[s['dex']];a.dex.write_bytes(d)
+    for n,data in dexes.items():
+        if n!=s['dex']:(a.dex.parent/n).write_bytes(data)
     x=core.Dex(d);require(cls in {m[0] for m in x.code},'spoofed class missing from built DEX')
+    xd={n:core.Dex(data) for n,data in dexes.items()}
     overrides={};rules=catalog()
     for id,b in ver['bindings'].items():
-        if b['dex']!=s['dex']:continue
-        m=tuple(b['method']);require(m in x.code,'binding target missing after rebuild '+id)
-        pos,old,new=x.stub(m,b['mode'],b.get('symbols'))
-        overrides[id]={'old':old.hex(),'new':new.hex(),'body_sha256':core.sha(body(x,m)),'fingerprint':fingerprint(x,m)}
-    rep={'version':a.version,'constants':constants,'update_urls':urls,'dex':s['dex'],'dex_sha256':core.sha(d),'stock_dex_sha256':s['stock_classes_dex_sha256'],'binding_overrides':overrides}
+        n=b['dex'];require(n in xd,'binding dex not assembled '+id)
+        m=tuple(b['method']);require(m in xd[n].code,'binding target missing after rebuild '+id)
+        pos,old_b,new_b=xd[n].stub(m,b['mode'],b.get('symbols'))
+        overrides[id]={'old':old_b.hex(),'new':new_b.hex(),'body_sha256':core.sha(body(xd[n],m)),'fingerprint':fingerprint(xd[n],m),'dex':n}
+    rep={'version':a.version,'constants':constants,'update_urls':urls,'dex':s['dex'],'dex_sha256':core.sha(d),'stock_dex_sha256':s['stock_classes_dex_sha256'],'dexes':{n:{'sha256':core.sha(data)} for n,data in dexes.items()},'binding_overrides':overrides}
     a.report.write_text(json.dumps(rep,indent=2,sort_keys=True)+'\n',encoding='utf-8')
-    print(f"built {s['dex']} sha256 {core.sha(d)}; {len(overrides)} binding overrides")
+    print('built', ', '.join(f"{n} {core.sha(data)[:12]}" for n,data in dexes.items()), f"; {len(overrides)} binding overrides")
 if __name__=='__main__':main()

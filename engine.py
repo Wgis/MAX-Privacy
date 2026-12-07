@@ -45,12 +45,13 @@ def configure(src,v,p,spoof_report=None,rebrand_report=None):
     if spoof_report is not None:
         require('seed_spoof' in ver,'version has no reviewed seed spoof');s=ver['seed_spoof']
         rep=read(spoof_report);require(rep['version']==v and rep['dex']==s['dex'] and rep['stock_dex_sha256']==s['stock_classes_dex_sha256'],'spoof report mismatch')
+        require(set(rep['dexes'])<=set(ver['dex_sha256']),'spoof report dex set mismatch')
         ov=rep['binding_overrides']
-        require(set(ov)=={i for i,b in ver['bindings'].items() if b['dex']==s['dex']},'spoof overrides must cover exactly the spoofed DEX rules')
+        require(set(ov)==set(ver['bindings']),'spoof overrides must cover every reviewed rule')
         for i,o in ov.items():
-            b=ver['bindings'][i];require(set(o)<={'old','new','body_sha256','fingerprint'},'unexpected override fields '+i)
-            require(rules[i]['mode']==b['mode'] and o.keys()>={'old','new','body_sha256'},'incomplete override '+i)
-        ver={**ver,'dex_sha256':{**ver['dex_sha256'],s['dex']:rep['dex_sha256']},'bindings':{**{i:{**b,**ov[i]} for i,b in ver['bindings'].items() if i in ov},**{i:b for i,b in ver['bindings'].items() if i not in ov}}}
+            b=ver['bindings'][i];require(set(o)<={'old','new','body_sha256','fingerprint','dex'},'unexpected override fields '+i)
+            require(o.get('dex')==b['dex'] and rules[i]['mode']==b['mode'],'override dex/mode mismatch '+i)
+        ver={**ver,'dex_sha256':{**{n:e['sha256'] for n,e in rep['dexes'].items()},**ver['dex_sha256']},'bindings':{**ver['bindings'],**{i:{**b,**ov[i]} for i,b in ver['bindings'].items() if i in ov}}}
         if rebrand_report is not None:
             require('rebrand' in ver,'version has no reviewed rebrand');rb=read(rebrand_report)
             require(rb['version']==v and rb['manifest_sha256'] and rep['dex_sha256'],'rebrand report mismatch')
