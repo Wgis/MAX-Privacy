@@ -88,15 +88,22 @@ def main():
         for d in compile_dirs:argv+= [d.name,member_of(d)]
         subprocess.run(argv,cwd=str(tools),check=True)
     dexes={}
+    # equivalence audit: compile the reused trees once and require byte-identical
+    # results to the stock bytes before those stock bytes are accepted
+    if incremental and a.verify_equivalence:
+        skipped=[d for d in all_dirs if d.name not in changed]
+        if skipped:
+            argv=['java','--add-opens=java.base/java.util=ALL-UNNAMED','-cp',cp,'BuildSpoofDex',str(a.decode.resolve()),str(api)]
+            for d in skipped:argv+=[d.name,member_of(d)]
+            subprocess.run(argv,cwd=str(tools),check=True)
+            for d in skipped:
+                member=member_of(d);built=a.decode/member;require(built.exists(),'equivalence build missing '+member)
+                require(built.read_bytes()==stock_bytes[member],'stock-equivalence mismatch '+member+'; rerun with MAXPRIVACY_FULL_DEX_BUILD=1')
+                built.unlink()
     for d in all_dirs:
         member=member_of(d)
         if incremental and d.name not in changed:
             data=stock_bytes[member]
-            if a.verify_equivalence:
-                built=a.decode/member
-                if built.exists():
-                    data=built.read_bytes();built.unlink()
-                    require(data==stock_bytes[member],'stock-equivalence mismatch '+member+'; rerun with MAXPRIVACY_FULL_DEX_BUILD=1')
         else:
             built=a.decode/member;data=built.read_bytes();built.unlink()
         require(data[:4]==b'dex\n' and core.u32(data,32)==len(data),'built DEX unsupported '+member)
