@@ -120,7 +120,7 @@ jobs:
           sudo chmod a+rw /dev/kvm
           echo no | avdmanager create avd --force --name privacy_smoke --package "system-images;android-$API;google_apis;x86_64"
           adb start-server
-          nohup emulator -avd privacy_smoke -port 5554 -no-window -no-audio -no-snapshot -no-boot-anim -no-accel-check -wipe-data -gpu swiftshader_indirect > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          nohup emulator -avd privacy_smoke -port 5554 -no-window -no-audio -no-snapshot -no-boot-anim -wipe-data -gpu swiftshader_indirect > "$RUNNER_TEMP/emulator.log" 2>&1 &
           if ! timeout 420 bash -c 'until [[ "$(adb -s emulator-5554 shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" == 1 ]]; do sleep 5; done'; then
             echo "--- emulator log ---"; tail -100 "$RUNNER_TEMP/emulator.log" || true
             adb devices || true
