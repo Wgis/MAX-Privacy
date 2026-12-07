@@ -54,13 +54,15 @@ jobs:
             sleep 10
           done
           python3 scripts/check_source.py original.apk --reference "$VERSION" --apksigner "$ANDROID_HOME/build-tools/35.0.0/apksigner"
+      - name: Apply reviewed seed spoof
+        run: python3 scripts/seed_spoof.py original.apk spoofed.apk --version "$VERSION" --report dist/spoof.json
       - name: Build and verify
         run: |
-          mkdir dist
-          python3 engine.py build original.apk dist/unsigned.apk --version "$VERSION" --profile "$PROFILE" --ledger dist/ledger.json
-          python3 engine.py verify original.apk dist/unsigned.apk --version "$VERSION" --profile "$PROFILE" --ledger dist/ledger.json
-          python3 scripts/residual_audit.py original.apk dist/unsigned.apk --version "$VERSION" --profile "$PROFILE" --ledger dist/ledger.json --out dist/residual.json
-          (cd dist && sha256sum unsigned.apk ledger.json residual.json > SHA256SUMS)
+          mkdir -p dist
+          python3 engine.py build spoofed.apk dist/unsigned.apk --version "$VERSION" --profile "$PROFILE" --spoofed --ledger dist/ledger.json
+          python3 engine.py verify spoofed.apk dist/unsigned.apk --version "$VERSION" --profile "$PROFILE" --spoofed --ledger dist/ledger.json
+          python3 scripts/residual_audit.py spoofed.apk dist/unsigned.apk --version "$VERSION" --profile "$PROFILE" --spoofed --ledger dist/ledger.json --out dist/residual.json
+          (cd dist && sha256sum unsigned.apk ledger.json residual.json spoof.json > SHA256SUMS)
       - name: Check patched instruction structure
         run: python3 scripts/bytecode_audit.py dist/unsigned.apk --version "$VERSION" --profile "$PROFILE" --out dist/bytecode.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -101,8 +103,9 @@ jobs:
             sleep 10
           done
           python3 scripts/check_source.py original.apk --reference "$VERSION" --apksigner "$ANDROID_HOME/build-tools/35.0.0/apksigner"
+          python3 scripts/seed_spoof.py original.apk spoofed.apk --version "$VERSION"
           (cd dist && sha256sum -c SHA256SUMS)
-          python3 engine.py verify original.apk dist/unsigned.apk --version "$VERSION" --profile "$PROFILE" --ledger dist/ledger.json
+          python3 engine.py verify spoofed.apk dist/unsigned.apk --version "$VERSION" --profile "$PROFILE" --spoofed --ledger dist/ledger.json
       - name: Sign disposable test candidate (not release key)
         run: |
           tools="$ANDROID_HOME/build-tools/35.0.0"
@@ -181,9 +184,10 @@ jobs:
             sleep 10
           done
           python3 scripts/check_source.py original.apk --reference "$VERSION" --apksigner "$ANDROID_HOME/build-tools/35.0.0/apksigner"
+          python3 scripts/seed_spoof.py original.apk spoofed.apk --version "$VERSION"
           (cd dist && sha256sum -c SHA256SUMS)
-          python3 engine.py verify original.apk dist/unsigned.apk --version "$VERSION" --profile "$PROFILE" --ledger dist/ledger.json
-          python3 scripts/residual_audit.py original.apk dist/unsigned.apk --version "$VERSION" --profile "$PROFILE" --ledger dist/ledger.json --out residual-recomputed.json
+          python3 engine.py verify spoofed.apk dist/unsigned.apk --version "$VERSION" --profile "$PROFILE" --spoofed --ledger dist/ledger.json
+          python3 scripts/residual_audit.py spoofed.apk dist/unsigned.apk --version "$VERSION" --profile "$PROFILE" --spoofed --ledger dist/ledger.json --out residual-recomputed.json
           cmp residual-recomputed.json dist/residual.json
           python3 scripts/smoke_evidence.py verify original.apk dist/unsigned.apk --evidence-dir smoke-evidence --out dist/smoke-summary.json
           python3 scripts/bytecode_audit.py dist/unsigned.apk --version "$VERSION" --profile "$PROFILE" --out bytecode-recomputed.json
@@ -212,10 +216,10 @@ jobs:
           actual=$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' dist/signature.txt)
           [[ "${actual,,}" == "${EXPECTED_SIGNER,,}" ]]
           python3 scripts/verify_signed_content.py dist/unsigned.apk dist/MAX-Privacy.apk
-          (cd dist && sha256sum MAX-Privacy.apk ledger.json signature.txt residual.json smoke-summary.json bytecode.json > RELEASE-SHA256SUMS)
+          (cd dist && sha256sum MAX-Privacy.apk ledger.json signature.txt residual.json smoke-summary.json bytecode.json spoof.json > RELEASE-SHA256SUMS)
       - name: Create draft (not public)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           tag="privacy-$VERSION-r$REVISION"
-          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --prerelease --title "MAX Privacy $VERSION r$REVISION (candidate)" --notes 'Static verification and disposable-key unauthenticated smoke tests only. Final signer, authenticated features and network privacy not certified. Do not publish without manual regression, traffic review and distribution rights.' dist/MAX-Privacy.apk dist/ledger.json dist/signature.txt dist/residual.json dist/smoke-summary.json dist/bytecode.json dist/RELEASE-SHA256SUMS
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --prerelease --title "MAX Privacy $VERSION r$REVISION (candidate)" --notes 'Static verification and disposable-key unauthenticated smoke tests only. Final signer, authenticated features and network privacy not certified. Do not publish without manual regression, traffic review and distribution rights.' dist/MAX-Privacy.apk dist/ledger.json dist/signature.txt dist/residual.json dist/smoke-summary.json dist/bytecode.json dist/spoof.json dist/RELEASE-SHA256SUMS

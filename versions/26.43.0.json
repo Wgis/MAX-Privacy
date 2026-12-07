@@ -276,12 +276,13 @@
       }
     },
     "dps.account_init": {
-      "body_sha256": "ad043e635d33e3e80a6c3c37a590926b418dd6edbaee572633ae377fcaaf4eb1",
+      "body_sha256": "d154788976162cdac822994001dcdad5e65ee0859448e13e4b794365467fa309",
       "dex": "classes.dex",
       "fingerprint": {
         "anchors": [
           "m:Ljava/lang/Boolean;->booleanValue()Z",
-          "m:Ljava/lang/Object;->getClass()Ljava/lang/Class;"
+          "m:Ljava/lang/Object;->getClass()Ljava/lang/Class;",
+          "s:ply5hDvhupghrHVA5rqQD1ypiXAxbmE4A68ZzBa8ioc="
         ],
         "count": 75,
         "opcode_hash": "2a285973b6f465444937358f18fd94025d111df88553eb978c0d779a64ac895b",
@@ -447,7 +448,7 @@
       "old": "1a00e821"
     },
     "heap.auto_create": {
-      "body_sha256": "bdf4137fd11374207e0584b83a323df9229b3e2e68b67590d3bcdc014f9b0a46",
+      "body_sha256": "d101880b4555a712d12a484cf0b94ed1c2b8d29930540701f3e28c8480592d6b",
       "dex": "classes.dex",
       "fingerprint": {
         "anchors": [
@@ -510,7 +511,7 @@
       "symbols": {}
     },
     "heap.process": {
-      "body_sha256": "535e4330bce95255c0863a4055df55f61932b5d5f325ea1d77d631ccb09774bb",
+      "body_sha256": "733f5b1f6ea2597c166d124c3132dec589cc453fca51dbb027cd3692ae3ac4dd",
       "dex": "classes.dex",
       "fingerprint": {
         "anchors": [
@@ -544,7 +545,7 @@
       "old": "1a00531a"
     },
     "logcat.collect": {
-      "body_sha256": "d225c73b31c86dc057cf92b1704022af7f43ee0b04a2d045bcb37c4b5edd3fd3",
+      "body_sha256": "e9e84b8009964706e3349b779712d511508887edd3e0ee43035a1638bf132d6f",
       "dex": "classes.dex",
       "fingerprint": {
         "anchors": [
@@ -585,7 +586,7 @@
       "old": "08001100"
     },
     "logcat.rotate": {
-      "body_sha256": "4632f2aa515765f82556edb5200ae6c39b6e49ba53c87fc0b1f044e2e280f80e",
+      "body_sha256": "38cea48aa316c1d171909df2d385515a4666f1346bbb494f44012b95a808e1c1",
       "dex": "classes.dex",
       "fingerprint": {
         "anchors": [
@@ -633,7 +634,7 @@
       "old": "5422d846"
     },
     "max_stats.enqueue": {
-      "body_sha256": "61dbb249945fd45fb2d5fc6aa6961cd87edd55e188a43e65db97ec761b21a9f1",
+      "body_sha256": "d54c148fa28e87657b8f863be880ed2dec0070097314d13903b7502ee2537f54",
       "dex": "classes.dex",
       "fingerprint": {
         "anchors": [
@@ -699,7 +700,7 @@
       "old": "08011700"
     },
     "max_stats.metric_producer": {
-      "body_sha256": "27eb80a333ebbe63643d1dbfef9421d2e57c900e346e0b70a6178934ee942582",
+      "body_sha256": "9b50957da1e114d9558ecf39f496049018c4a649f371f307a744da46c33cb2f5",
       "dex": "classes.dex",
       "fingerprint": {
         "anchors": [
@@ -955,7 +956,7 @@
       "old": "54c1b30e"
     },
     "mytracker.wrapper": {
-      "body_sha256": "03c2a24246a6d74c8913231316aea84f0b1d2843ac6e03a6eb8dba8b60dabb70",
+      "body_sha256": "f4cbe0e31ce09cdb804a30cd39e28f3c49d0ada6eb380b127ddb3ef99e67da3b",
       "dex": "classes.dex",
       "fingerprint": {
         "anchors": [
@@ -1236,7 +1237,7 @@
       "old": "22007926"
     },
     "tracer.full_upload": {
-      "body_sha256": "88205e87767a87362d0beed3a073a599db36b5d0f4b7cd49f71189f7c07acaa3",
+      "body_sha256": "c28683f32b42a3eb7141d5b14a5e3e9e9c1d620c1229f0918e36cf90b27420bf",
       "dex": "classes.dex",
       "fingerprint": {
         "anchors": [
@@ -1621,7 +1622,7 @@
       "old": "54aaa31c54a02904"
     },
     "tracer.startup": {
-      "body_sha256": "6c1e51f1dc75f296bec88d8d765eaafb6d21b8959985e1cfe7aee9dc9626a5bc",
+      "body_sha256": "e80d8162664463efd3cab6be78206f9dc6aac6fca91190b32dfec30f3dc1f8cd",
       "dex": "classes.dex",
       "fingerprint": {
         "anchors": [
@@ -1887,7 +1888,7 @@
     }
   },
   "dex_sha256": {
-    "classes.dex": "63b257faf70b711e3887e0abb334a32a926310677103e66debdecb1e5129fa6e",
+    "classes.dex": "6811e23c7fa501d94f60454925e405ce92b0112823c9656c8cf6279bf545c7bc",
     "classes2.dex": "2d25194ee24675ac50b7a12519e8580e21a7d24a8121567e0b338d55fa24a11e",
     "classes3.dex": "9f611fa946c7eb59f07b3e24b749c484c341422344bf309e4a2d45a5bb829213"
   },
@@ -1981,6 +1982,16 @@
       "heap.manual_export",
       "cct.self_metrics_branch"
     ]
+  },
+  "seed_spoof": {
+    "class": "Lone/me/callssdk/CallsSdkInitializer;",
+    "classes_dex_sha256": "6811e23c7fa501d94f60454925e405ce92b0112823c9656c8cf6279bf545c7bc",
+    "constants": "seed-spoof/26.43.0/constants.26.43.0.json",
+    "dex": "classes.dex",
+    "purpose": "Replace native initializeSessionSeed (libmax.so integrity seed) with Java formula SHA256(d_sig||p2||p3)||SHA256(d_dex||p2||p3)||SHA256(d_so||p2||p3) so re-signed builds are not silently blocked from login SMS delivery. Verified on device 2026-12-07.",
+    "smali": "seed-spoof/26.43.0/CallsSdkInitializer.smali",
+    "status": "device_verified",
+    "stock_classes_dex_sha256": "63b257faf70b711e3887e0abb334a32a926310677103e66debdecb1e5129fa6e"
   },
   "signer_sha256": "1684414033eb263e2c615f8b7df5ed8793850a07656304997fbf07e9e21e1e93",
   "status": "static_only",

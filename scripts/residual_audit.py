@@ -73,8 +73,8 @@ def scan(apk,targets):
                         counts[g,state]+=1;rows.append({'category':g,'state':state,'kind':kind,'dex':n,'method':m,'offset':hex(p),'value':value[:500],'rule':pid})
     return {'sha256':digest(apk),'methods':methods,'entries':entries,'counts':{g:{s:v for (k,s),v in counts.items() if k==g} for g in sorted({k for k,s in counts})},'references':rows}
 
-def compare(src,modified,v,profile,ledger):
-    verify(src,modified,v,profile,ledger)
+def compare(src,modified,v,profile,ledger,spoofed=False):
+    verify(src,modified,v,profile,ledger,spoofed)
     ver=version(v); targets={(b['dex'],tuple(b['method'])):i for i in ver['profiles'][profile] for b in [ver['bindings'][i]]}
     original=scan(src,{});candidate=scan(modified,targets)
     def key(r):return (r['dex'],tuple(r['method']),r['offset'],r['category'],r['kind'],r['value'])
@@ -82,5 +82,5 @@ def compare(src,modified,v,profile,ledger):
     return {'version':v,'profile':profile,'original':original,'candidate':candidate,'references_no_longer_present':removed,'limitations':['Reference inventory, not data-flow or malware verdict.','after_entry_return only proves no normal fallthrough from the recognized entry stub, not global absence or ART validity.','Other methods may be unreachable, functional, or invoked via reflection/JNI. Not analyzed for reachability does not mean active telemetry.','No network interception, no authorization or anti-fraud modifications, no runtime test.']}
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('original',type=pathlib.Path);p.add_argument('candidate',type=pathlib.Path);p.add_argument('--version',required=True);p.add_argument('--profile',choices=['daily','research'],required=True);p.add_argument('--ledger',type=pathlib.Path,required=True);p.add_argument('--out',type=pathlib.Path,required=True);a=p.parse_args();require(not a.out.exists(),'output exists');r=compare(a.original,a.candidate,a.version,a.profile,a.ledger);write(a.out,r);print('Compared',r['candidate']['methods'],'methods;',len(r['candidate']['references']),'candidate references')
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('original',type=pathlib.Path);p.add_argument('candidate',type=pathlib.Path);p.add_argument('--version',required=True);p.add_argument('--profile',choices=['daily','research'],required=True);p.add_argument('--ledger',type=pathlib.Path,required=True);p.add_argument('--out',type=pathlib.Path,required=True);p.add_argument('--spoofed',action='store_true');a=p.parse_args();require(not a.out.exists(),'output exists');r=compare(a.original,a.candidate,a.version,a.profile,a.ledger,a.spoofed);write(a.out,r);print('Compared',r['candidate']['methods'],'methods;',len(r['candidate']['references']),'candidate references')
 if __name__=='__main__':main()
