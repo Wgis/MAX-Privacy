@@ -7,7 +7,7 @@ re-derives exact binding overrides (old/new stub bytes, body and fingerprint
 hashes) for every reviewed rule bound to the spoofed DEX. The overrides never
 change reviewed methods, modes or profiles — only re-encoded bytes.
 """
-import argparse, json, os, pathlib, re, subprocess, sys
+import argparse, hashlib, json, os, pathlib, re, subprocess, sys, zipfile
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]))
 from engine import core,digest,version,require,body,fingerprint,catalog
 
@@ -24,15 +24,38 @@ def inject(template_path,constants):
     require(cnt==6,'template injection mismatch: %d'%cnt)
     return out
 
+def dir_hash(d):
+    # deterministic content fingerprint of a smali directory tree (paths + file hashes)
+    h=hashlib.sha256()
+    for f in sorted(p for p in d.rglob('*') if p.is_file()):
+        h.update(f.relative_to(d).as_posix().encode('utf-8'));h.update(b'\0')
+        h.update(hashlib.sha256(f.read_bytes()).digest())
+    return h.hexdigest()
+
+def member_of(d): return 'classes.dex' if d.name=='smali' else d.name.replace('smali_classes','classes')+'.dex'
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('decode',type=pathlib.Path);p.add_argument('constants',type=pathlib.Path)
     p.add_argument('--version',required=True);p.add_argument('--dex',type=pathlib.Path,required=True)
     p.add_argument('--report',type=pathlib.Path,required=True);p.add_argument('--apktool',type=pathlib.Path,required=True)
+    p.add_argument('--stock',type=pathlib.Path,help='stock APK; enables incremental mode for unchanged smali trees')
+    p.add_argument('--baseline',type=pathlib.Path,help='JSON {smaliDir: sha256} captured on the pristine decode, before all preparation stages')
+    p.add_argument('--verify-equivalence',action='store_true',help='also compile reused dirs and require byte-identical results before accepting stock bytes')
     a=p.parse_args()
     require(not a.dex.exists() and not a.report.exists(),'output exists')
     ver=version(a.version);require('seed_spoof' in ver,'no reviewed seed spoof for '+a.version)
     s=ver['seed_spoof'];cls=s['class'];root=pathlib.Path(__file__).resolve().parents[1]
+    baseline=json.loads(a.baseline.read_text(encoding='utf-8')) if a.baseline else None
+    incremental=baseline is not None and a.stock is not None and os.environ.get('MAXPRIVACY_FULL_DEX_BUILD')!='1'
+    stock_bytes={}
+    if incremental:
+        with zipfile.ZipFile(a.stock) as z:
+            for d in sorted(a.decode.glob('smali*')):
+                n=member_of(d);require(n in z.namelist(),'stock member missing '+n)
+                stock_bytes[n]=z.read(n)
+                require(stock_bytes[n][:4]==b'dex\n' and core.u32(stock_bytes[n],32)==len(stock_bytes[n]),'stock DEX unsupported '+n)
+                require(core.sha(stock_bytes[n])==ver['dex_sha256'][n],'stock DEX pin mismatch '+n)
     template=root/s['template']
     constants=json.loads(a.constants.read_text(encoding='utf-8'))
     dirs=[d for d in a.decode.glob('smali*') if (d/(cls[1:-1]+'.smali')).exists()]
@@ -47,17 +70,35 @@ def main():
         require(u['new'] not in t,'update target already present '+u['new'])
         f.write_text(t.replace(u['old'],u['new']),encoding='utf-8')
         urls.append({'file':u['file'],'old':u['old'],'new':u['new'],'purpose':u['purpose']})
+    # content hashes cover every preparation stage; a dir counts as changed whenever
+    # its current tree differs from the pristine-decode baseline
+    changed={d.name for d in sorted(a.decode.glob('smali*')) if baseline is None or dir_hash(d)!=baseline.get(d.name)}
+    require(changed or not incremental,'no smali changes detected; prepare stages produced nothing')
     api=int(re.search(r'minSdkVersion: "?(\d+)',(a.decode/'apktool.yml').read_text(encoding='utf-8')).group(1))
     tools=root/'tools';require((tools/'BuildSpoofDex.java').exists(),'missing tools/BuildSpoofDex.java')
-    if not (tools/'BuildSpoofDex.class').exists():
-        subprocess.run(['javac','-cp',str(a.apktool.resolve()),str(tools/'BuildSpoofDex.java')],check=True)
+    jcls=tools/'BuildSpoofDex.class';jsrc=tools/'BuildSpoofDex.java'
+    if not jcls.exists() or jsrc.stat().st_mtime_ns>jcls.stat().st_mtime_ns:
+        subprocess.run(['javac','-cp',str(a.apktool.resolve()),str(jsrc)],check=True)
     cp=str(tools)+os.pathsep+str(a.apktool.resolve())
-    # assemble every smali dir: about/rebrand edits may touch any dex, not only the spoof one
+    all_dirs=sorted(a.decode.glob('smali*'))
+    compile_dirs=[d for d in all_dirs if d.name in changed] if incremental else all_dirs
+    # one JVM for every dir that actually needs assembling (batch mode)
+    if compile_dirs:
+        argv=['java','--add-opens=java.base/java.util=ALL-UNNAMED','-cp',cp,'BuildSpoofDex',str(a.decode.resolve()),str(api)]
+        for d in compile_dirs:argv+= [d.name,member_of(d)]
+        subprocess.run(argv,cwd=str(tools),check=True)
     dexes={}
-    for d in sorted(a.decode.glob('smali*')):
-        member='classes.dex' if d.name=='smali' else d.name.replace('smali_classes','classes')+'.dex'
-        subprocess.run(['java','--add-opens=java.base/java.util=ALL-UNNAMED','-cp',cp,'BuildSpoofDex',str(a.decode.resolve()),d.name,str(api),member],cwd=str(tools),check=True)
-        built=a.decode/member;data=built.read_bytes();built.unlink()
+    for d in all_dirs:
+        member=member_of(d)
+        if incremental and d.name not in changed:
+            data=stock_bytes[member]
+            if a.verify_equivalence:
+                built=a.decode/member
+                if built.exists():
+                    data=built.read_bytes();built.unlink()
+                    require(data==stock_bytes[member],'stock-equivalence mismatch '+member+'; rerun with MAXPRIVACY_FULL_DEX_BUILD=1')
+        else:
+            built=a.decode/member;data=built.read_bytes();built.unlink()
         require(data[:4]==b'dex\n' and core.u32(data,32)==len(data),'built DEX unsupported '+member)
         dexes[member]=data
     d=dexes[s['dex']];a.dex.write_bytes(d)
@@ -65,13 +106,14 @@ def main():
         if n!=s['dex']:(a.dex.parent/n).write_bytes(data)
     x=core.Dex(d);require(cls in {m[0] for m in x.code},'spoofed class missing from built DEX')
     xd={n:core.Dex(data) for n,data in dexes.items()}
+    # full binding re-check runs regardless of which dirs were recompiled
     overrides={};rules=catalog()
     for id,b in ver['bindings'].items():
         n=b['dex'];require(n in xd,'binding dex not assembled '+id)
         m=tuple(b['method']);require(m in xd[n].code,'binding target missing after rebuild '+id)
         pos,old_b,new_b=xd[n].stub(m,b['mode'],b.get('symbols'))
         overrides[id]={'old':old_b.hex(),'new':new_b.hex(),'body_sha256':core.sha(body(xd[n],m)),'fingerprint':fingerprint(xd[n],m),'dex':n}
-    rep={'version':a.version,'constants':constants,'update_urls':urls,'dex':s['dex'],'dex_sha256':core.sha(d),'stock_dex_sha256':s['stock_classes_dex_sha256'],'dexes':{n:{'sha256':core.sha(data)} for n,data in dexes.items()},'binding_overrides':overrides}
+    rep={'version':a.version,'constants':constants,'update_urls':urls,'dex':s['dex'],'dex_sha256':core.sha(d),'stock_dex_sha256':s['stock_classes_dex_sha256'],'dexes':{n:{'sha256':core.sha(data)} for n,data in dexes.items()},'binding_overrides':overrides,'incremental':incremental,'recompiled':sorted(changed)}
     a.report.write_text(json.dumps(rep,indent=2,sort_keys=True)+'\n',encoding='utf-8')
-    print('built', ', '.join(f"{n} {core.sha(data)[:12]}" for n,data in dexes.items()), f"; {len(overrides)} binding overrides")
+    print('built', ', '.join(f"{n} {core.sha(data)[:12]}" for n,data in dexes.items()), f"; {len(overrides)} binding overrides; recompiled {sorted(changed) if incremental else 'all'}")
 if __name__=='__main__':main()
