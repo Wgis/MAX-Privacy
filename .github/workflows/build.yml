@@ -103,6 +103,7 @@ jobs:
           python3 scripts/verify_signed_content.py dist/unsigned.apk candidate.apk
       - name: Start clean emulator
         run: |
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
           sudo chmod a+rw /dev/kvm
           echo no | avdmanager create avd --force --name privacy_smoke --package "system-images;android-$API;google_apis;x86_64"
           adb start-server
