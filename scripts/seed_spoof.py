@@ -46,18 +46,21 @@ def spoof(src,out,v,dex_path,report_path,rebrand_path=None,rebrand_apk=None):
             require((core.sha(st) if st is not None else None)==e['stock_sha256'],'stock resource pin mismatch '+n)
         stock_manifest=core.sha(z.read('AndroidManifest.xml'))
         with zipfile.ZipFile(rebrand_apk,'r') if rebrand_apk else zipfile.ZipFile(src,'r') as rz:
+            def copy_rebrand(name):
+                # fixed timestamp: apktool bakes per-runner file mtimes into ZipInfo, breaking byte determinism
+                j=rz.getinfo(name);zi=zipfile.ZipInfo(name,date_time=(1980,1,1,0,0,0));zi.compress_type=j.compress_type;zi.external_attr=j.external_attr
+                w.writestr(zi,rz.read(name))
             with zipfile.ZipFile(out,'w') as w:
                 for i in z.infolist():
                     if i.filename==target:data=new
                     elif i.filename in entries and entries[i.filename]['removed']:continue
-                    elif i.filename in entries:
-                        j=rz.getinfo(i.filename);w.writestr(j,rz.read(i.filename),j.compress_type);continue
+                    elif i.filename in entries:copy_rebrand(i.filename);continue
                     else:data=z.read(i.filename)
                     w.writestr(i,data,i.compress_type)
                 if rebrand_apk:
                     for n,e in entries.items():
                         if e['removed'] or n in names:continue
-                        j=rz.getinfo(n);w.writestr(j,rz.read(n),j.compress_type)
+                        copy_rebrand(n)
     with zipfile.ZipFile(src) as a,zipfile.ZipFile(out) as z:
         require(z.testzip() is None,'output CRC failure')
         expected=set(names)-{k for k,e in entries.items() if e['removed']}|{k for k,e in entries.items() if not e['removed']}
