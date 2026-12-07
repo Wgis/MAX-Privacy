@@ -44,7 +44,7 @@ jobs:
           [[ "$APK_URL" == https://* && "$PROFILE" =~ ^(daily|research)$ ]]
           python3 -m unittest discover -s tests -v
       - name: Android tools
-        run: sdkmanager 'build-tools;35.0.0'
+        run: $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager 'build-tools;35.0.0'
       - name: Download official source and verify
         run: |
           curl --fail --silent --show-error --retry 3 --retry-delay 2 --location --proto '=https' --proto-redir '=https' --max-time 300 --max-filesize 500000000 "$APK_URL" -o original.apk
@@ -87,6 +87,7 @@ jobs:
           path: dist
       - name: Verify source and candidate
         run: |
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
           sdkmanager 'build-tools;35.0.0' platform-tools emulator "system-images;android-$API;google_apis;x86_64"
           curl --fail --silent --show-error --retry 3 --location --proto '=https' --proto-redir '=https' --max-time 300 --max-filesize 500000000 "$APK_URL" -o original.apk
           python3 scripts/check_source.py original.apk --reference "$VERSION" --apksigner "$ANDROID_HOME/build-tools/35.0.0/apksigner"
@@ -150,7 +151,7 @@ jobs:
           path: smoke-evidence
           merge-multiple: false
       - name: Android tools
-        run: sdkmanager 'build-tools;35.0.0'
+        run: $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager 'build-tools;35.0.0'
       - name: Independently reverify source and candidate before using signing secrets
         run: |
           [[ "$APK_URL" == https://* ]]
