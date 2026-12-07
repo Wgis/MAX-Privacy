@@ -8,6 +8,7 @@ combined edits (about_patch, rebrand_apply, template injection, URL swaps).
 import argparse, json, pathlib, sys
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]))
 from scripts.build_spoof_dex import dir_hash
+from engine import require
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
