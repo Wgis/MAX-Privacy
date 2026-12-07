@@ -48,3 +48,30 @@ class SeedSpoof(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+class Rebrand(unittest.TestCase):
+    def test_reviewed_config(self):
+        v = version('26.43.0')
+        self.assertIn('rebrand', v)
+        rb = v['rebrand']
+        self.assertTrue((ROOT / rb['icon_foreground']).exists())
+        self.assertEqual((ROOT / rb['icon_foreground']).read_bytes()[:4], b'\x89PNG')
+        self.assertIn(rb['about_string']['name'], ('about_app_settings_version',))
+        self.assertIn('MAX-Privacy', rb['about_string']['value'])
+        for u in v.get('update', []):
+            self.assertIn(u['file'], ('smali/fif.smali', 'smali/e00.smali', 'smali/e6.smali'))
+            self.assertTrue(u['new'].startswith('https://'))
+
+    def test_apply_needs_decode(self):
+        from scripts.rebrand_apply import apply
+        with tempfile.TemporaryDirectory() as d:
+            with self.assertRaises(Exception):
+                apply(d, '26.43.0')
+
+    def test_configure_rebrand_requires_spoof(self):
+        from engine import configure
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, 'x.apk')
+            open(p, 'wb').write(b'not an apk')
+            with self.assertRaises(Exception):
+                configure(p, '26.43.0', 'research', rebrand_report=os.path.join(d, 'r.json'))

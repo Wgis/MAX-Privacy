@@ -1983,6 +1983,14 @@
       "cct.self_metrics_branch"
     ]
   },
+  "rebrand": {
+    "about_string": {
+      "name": "about_app_settings_version",
+      "value": "Версия · MAX-Privacy: телеметрия отключена, SMS-вход работает; список патчей: github.com/Wgis/MAX-Privacy"
+    },
+    "icon_foreground": "branding/ic_launcher_foreground.png",
+    "purpose": "Launcher icon, About caption and update endpoints rebranded for the privacy lab build."
+  },
   "seed_spoof": {
     "class": "Lone/me/callssdk/CallsSdkInitializer;",
     "constants": "seed-spoof/26.43.0/constants.26.43.0.json",
@@ -1995,6 +2003,32 @@
   },
   "signer_sha256": "1684414033eb263e2c615f8b7df5ed8793850a07656304997fbf07e9e21e1e93",
   "status": "static_only",
+  "update": [
+    {
+      "file": "smali/fif.smali",
+      "new": "https://127.0.0.1/android/patch/%vendor%/%abi%/%version%/%file%",
+      "old": "https://download.cdn.oneme.ru/android/patch/%vendor%/%abi%/%version%/%file%",
+      "purpose": "invalid host forces fallback from incremental patching to full-APK update"
+    },
+    {
+      "file": "smali/fif.smali",
+      "new": "https://github.com/Wgis/MAX-Privacy/releases/latest/download/MAX-Privacy.apk",
+      "old": "https://download.max.ru/android/release/%vendor%/%abi%/MAX.apk",
+      "purpose": "full-APK self-update downloads the latest GitHub release asset"
+    },
+    {
+      "file": "smali/e00.smali",
+      "new": "https://github.com/Wgis/MAX-Privacy/releases/latest",
+      "old": "https://download.max.ru/#android?version=26.43.0",
+      "purpose": "browser fallback opens the releases page"
+    },
+    {
+      "file": "smali/e6.smali",
+      "new": "https://github.com/Wgis/MAX-Privacy/releases/latest",
+      "old": "https://www.rustore.ru/catalog/app/ru.oneme.app",
+      "purpose": "RuStore route opens the releases page"
+    }
+  ],
   "version": "26.43.0",
   "version_code": 6941
 }

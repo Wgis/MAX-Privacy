@@ -39,6 +39,14 @@ def main():
     require(len(dirs)==1,'target class not found uniquely in '+str(a.decode))
     target_dir=dirs[0]
     (target_dir/(cls[1:-1]+'.smali')).write_text(inject(template,constants),encoding='utf-8')
+    urls=[]
+    for u in ver.get('update',[]):
+        f=a.decode/u['file'];require(f.exists(),'update target missing '+u['file'])
+        t=f.read_text(encoding='utf-8');c=t.count(u['old'])
+        require(c==1,'update source not unique (%d) in %s: %s'%(c,u['file'],u['old']))
+        require(u['new'] not in t,'update target already present '+u['new'])
+        f.write_text(t.replace(u['old'],u['new']),encoding='utf-8')
+        urls.append({'file':u['file'],'old':u['old'],'new':u['new'],'purpose':u['purpose']})
     api=int(re.search(r'minSdkVersion: "?(\d+)',(a.decode/'apktool.yml').read_text(encoding='utf-8')).group(1))
     tools=root/'tools';require((tools/'BuildSpoofDex.java').exists(),'missing tools/BuildSpoofDex.java')
     if not (tools/'BuildSpoofDex.class').exists():
@@ -54,7 +62,7 @@ def main():
         m=tuple(b['method']);require(m in x.code,'binding target missing after rebuild '+id)
         pos,old,new=x.stub(m,b['mode'],b.get('symbols'))
         overrides[id]={'old':old.hex(),'new':new.hex(),'body_sha256':core.sha(body(x,m)),'fingerprint':fingerprint(x,m)}
-    rep={'version':a.version,'constants':constants,'dex':s['dex'],'dex_sha256':core.sha(d),'stock_dex_sha256':s['stock_classes_dex_sha256'],'binding_overrides':overrides}
+    rep={'version':a.version,'constants':constants,'update_urls':urls,'dex':s['dex'],'dex_sha256':core.sha(d),'stock_dex_sha256':s['stock_classes_dex_sha256'],'binding_overrides':overrides}
     a.report.write_text(json.dumps(rep,indent=2,sort_keys=True)+'\n',encoding='utf-8')
     print(f"built {s['dex']} sha256 {core.sha(d)}; {len(overrides)} binding overrides")
 if __name__=='__main__':main()
