@@ -51,7 +51,8 @@ def configure(src,v,p,spoof_report=None,rebrand_report=None):
         for i,o in ov.items():
             b=ver['bindings'][i];require(set(o)<={'old','new','body_sha256','fingerprint','dex'},'unexpected override fields '+i)
             require(o.get('dex')==b['dex'] and rules[i]['mode']==b['mode'],'override dex/mode mismatch '+i)
-        ver={**ver,'dex_sha256':{**{n:e['sha256'] for n,e in rep['dexes'].items()},**ver['dex_sha256']},'bindings':{**ver['bindings'],**{i:{**b,**ov[i]} for i,b in ver['bindings'].items() if i in ov}}}
+        # rebuilt dex hashes from the spoof report override the stock pins
+        ver={**ver,'dex_sha256':{**ver['dex_sha256'],**{n:e['sha256'] for n,e in rep['dexes'].items()}},'bindings':{**ver['bindings'],**{i:{**b,**ov[i]} for i,b in ver['bindings'].items() if i in ov}}}
         if rebrand_report is not None:
             require('rebrand' in ver,'version has no reviewed rebrand');rb=read(rebrand_report)
             require(rb['version']==v and rb['manifest_sha256'] and rep['dex_sha256'],'rebrand report mismatch')
