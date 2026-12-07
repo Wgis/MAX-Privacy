@@ -16,120 +16,191 @@ on:
         options: [daily, research]
         default: research
         required: true
-      draft_release:
-        description: Sign and create a draft prerelease after approval
-        type: boolean
-        default: false
+      mode:
+        description: fast = build + static checks; verified = + independent rebuild and smoke; release = verified + signed draft
+        type: choice
+        options: [fast, verified, release]
+        default: fast
+        required: true
 permissions:
   contents: read
 concurrency:
   group: privacy-${{ inputs.version }}-${{ inputs.revision }}-${{ inputs.profile }}
   cancel-in-progress: false
+env:
+  # pinned toolchain: runner image, Python, JDK, build-tools, apktool
+  RUNNER_IMAGE: ubuntu-24.04
+  PYTHON_VERSION: '3.12'
+  JAVA_VERSION: '17'
+  BUILD_TOOLS: '35.0.0'
+  APKTOOL_VERSION: '2.11.1'
+  APKTOOL_SHA256: 56d59c524fc764263ba8d345754d8daf55b1887818b15cd3b594f555d249e2db
 jobs:
-  build:
+  prepare:
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    env:
-      VERSION: ${{ inputs.version }}
-      PROFILE: ${{ inputs.profile }}
-      REVISION: ${{ inputs.revision }}
-      APK_URL: ${{ vars.UPSTREAM_APK_URL || 'https://download.cdn.oneme.ru/android/release/google/MAX.apk' }}
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+      revision: ${{ steps.meta.outputs.revision }}
+      profile: ${{ steps.meta.outputs.profile }}
+      mode: ${{ steps.meta.outputs.mode }}
+      deep: ${{ steps.meta.outputs.deep }}
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           persist-credentials: false
-      - name: Validate inputs and tests
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+      - id: meta
+        env:
+          VERSION: ${{ inputs.version }}
+          REVISION: ${{ inputs.revision }}
+          PROFILE: ${{ inputs.profile }}
+          MODE: ${{ inputs.mode }}
         run: |
           [[ "$VERSION" =~ ^[0-9]+(\.[0-9]+)+$ && "$REVISION" =~ ^[1-9][0-9]*$ ]]
-          [[ "$APK_URL" == https://* && "$PROFILE" =~ ^(daily|research)$ ]]
-          python3 -m unittest discover -s tests -v
-      - name: Android tools
-        run: $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager 'build-tools;35.0.0'
-      - name: Download official source and verify
+          [[ "$PROFILE" =~ ^(daily|research)$ && "$MODE" =~ ^(fast|verified|release)$ ]]
+          test -f "versions/$VERSION.json"
+          [[ "$MODE" == fast || "$MODE" == verified || "$MODE" == release ]] && deep=$([[ "$MODE" == fast ]] && echo '' || echo true)
+          {
+            echo "version=$VERSION"; echo "revision=$REVISION"; echo "profile=$PROFILE"; echo "mode=$MODE"; echo "deep=$deep"
+          } >> "$GITHUB_OUTPUT"
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+  build:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    env:
+      VERSION: ${{ needs.prepare.outputs.version }}
+      PROFILE: ${{ needs.prepare.outputs.profile }}
+      APK_URL: ${{ vars.UPSTREAM_APK_URL || 'https://download.cdn.oneme.ru/android/release/google/MAX.apk' }}
+    outputs:
+      apk_sha256: ${{ steps.sum.outputs.apk_sha256 }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00 # v4.7.1
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Cache pinned apktool and Android build tools
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            tools-cache/apktool.jar
+            /usr/local/lib/android/sdk/build-tools/35.0.0
+          key: tools-${{ runner.os }}-${{ runner.arch }}-apktool-${{ env.APKTOOL_SHA256 }}-bt-35.0.0
+      - name: Fetch or restore apktool
         run: |
-          expected=$(python3 -c "import json;print(json.load(open('versions/$VERSION.json'))['apk_sha256'])")
-          for i in 1 2 3 4 5; do
-            curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 600 --max-filesize 500000000 "$APK_URL" -o original.apk || { sleep 10; continue; }
-            [[ "$(sha256sum original.apk | cut -d' ' -f1)" == "$expected" ]] && break
-            sleep 10
-          done
-          python3 scripts/check_source.py original.apk --reference "$VERSION" --apksigner "$ANDROID_HOME/build-tools/35.0.0/apksigner"
-      - name: Build seed spoof DEX (on the fly)
+          mkdir -p tools-cache
+          if [[ ! -f tools-cache/apktool.jar ]] || [[ "$(sha256sum tools-cache/apktool.jar | cut -d' ' -f1)" != "$APKTOOL_SHA256" ]]; then
+            curl --fail --silent --show-error --location -o tools-cache/apktool.jar "https://github.com/iBotPeaches/Apktool/releases/download/v$APKTOOL_VERSION/apktool_$APKTOOL_VERSION.jar"
+          fi
+          echo "APKTOOL=$GITHUB_WORKSPACE/tools-cache/apktool.jar" >> "$GITHUB_ENV"
+          echo "$APKTOOL_SHA256  tools-cache/apktool.jar" | sha256sum -c -
+      - name: Android build tools
+        run: |
+          bt="$ANDROID_HOME/build-tools/$BUILD_TOOLS"
+          [[ -x "$bt/zipalign" && -x "$bt/apksigner" && -x "$bt/aapt2" ]] || $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "build-tools;$BUILD_TOOLS"
+      - name: Download and verify approved source
+        run: python3 scripts/download_source.py --url "$APK_URL" --reference "$VERSION" --out original.apk --apksigner "$ANDROID_HOME/build-tools/$BUILD_TOOLS/apksigner"
+      - name: Decode and prepare
         run: |
           mkdir -p dist
-          curl --fail --silent --show-error --location -o apktool.jar https://github.com/iBotPeaches/Apktool/releases/download/v2.11.1/apktool_2.11.1.jar
-          echo "56d59c524fc764263ba8d345754d8daf55b1887818b15cd3b594f555d249e2db  apktool.jar" | sha256sum -c -
-          java -jar apktool.jar d -f -o dec original.apk
+          java -jar "$APKTOOL" d -f -o dec original.apk
+          python3 scripts/hash_smali.py dec --out smali-baseline.json
           python3 scripts/about_patch.py dec --version "$VERSION"
           python3 scripts/rebrand_apply.py dec --version "$VERSION"
           python3 scripts/seed_constants.py original.apk --out spoof-constants.json
-          python3 scripts/build_spoof_dex.py dec spoof-constants.json --version "$VERSION" --dex spoof-classes.dex --report dist/spoof-report.json --apktool apktool.jar
-          python3 scripts/rebrand_build.py dec original.apk --version "$VERSION" --out rebrand.apk --report dist/rebrand-report.json --apktool apktool.jar
-          python3 scripts/seed_spoof.py original.apk spoofed.apk --version "$VERSION" --dex spoof-classes.dex --spoof-report dist/spoof-report.json --rebrand-report dist/rebrand-report.json --rebrand-apk rebrand.apk --report dist/spoof.json
-      - name: Build and verify
+      - name: Build spoof DEX (incremental, one JVM)
         run: |
-          mkdir -p dist
+          python3 scripts/build_spoof_dex.py dec spoof-constants.json --version "$VERSION" --dex spoof-classes.dex --report dist/spoof-report.json --apktool "$APKTOOL" --stock original.apk --baseline smali-baseline.json
+          python3 scripts/rebrand_build.py dec original.apk --version "$VERSION" --out rebrand.apk --report dist/rebrand-report.json --apktool "$APKTOOL" --workdir rebrand-tree
+          python3 scripts/seed_spoof.py original.apk spoofed.apk --version "$VERSION" --dex spoof-classes.dex --spoof-report dist/spoof-report.json --rebrand-report dist/rebrand-report.json --rebrand-apk rebrand.apk --report dist/spoof.json
+      - name: Patch, verify, audit
+        run: |
           python3 engine.py build spoofed.apk dist/unsigned.apk --version "$VERSION" --profile "$PROFILE" --spoof-report dist/spoof-report.json --rebrand-report dist/rebrand-report.json --ledger dist/ledger.json
           python3 engine.py verify spoofed.apk dist/unsigned.apk --version "$VERSION" --profile "$PROFILE" --spoof-report dist/spoof-report.json --rebrand-report dist/rebrand-report.json --ledger dist/ledger.json
           python3 scripts/residual_audit.py spoofed.apk dist/unsigned.apk --version "$VERSION" --profile "$PROFILE" --spoof-report dist/spoof-report.json --rebrand-report dist/rebrand-report.json --ledger dist/ledger.json --out dist/residual.json
-          (cd dist && sha256sum unsigned.apk ledger.json residual.json spoof.json spoof-report.json rebrand-report.json > SHA256SUMS)
-      - name: Check patched instruction structure
-        run: python3 scripts/bytecode_audit.py dist/unsigned.apk --version "$VERSION" --profile "$PROFILE" --out dist/bytecode.json
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+          python3 scripts/bytecode_audit.py dist/unsigned.apk --version "$VERSION" --profile "$PROFILE" --out dist/bytecode.json
+      - name: Candidate checksums (all mandatory reports present)
+        id: sum
+        run: |
+          (cd dist && sha256sum unsigned.apk ledger.json residual.json bytecode.json spoof.json spoof-report.json rebrand-report.json > SHA256SUMS)
+          echo "apk_sha256=$(sha256sum dist/unsigned.apk | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - name: Upload unsigned candidate (stored uncompressed)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: unsigned-candidate
-          path: dist/
+          name: candidate-apk
+          path: |
+            dist/unsigned.apk
+            dist/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+      - name: Upload pinned reports
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: candidate-reports
+          path: |
+            dist/ledger.json
+            dist/residual.json
+            dist/bytecode.json
+            dist/spoof.json
+            dist/spoof-report.json
+            dist/rebrand-report.json
           if-no-files-found: error
           retention-days: 7
   smoke:
-    needs: build
-    runs-on: ubuntu-latest
+    needs: [prepare, build]
+    if: needs.prepare.outputs.deep == 'true'
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
         api: [35, 36]
     env:
-      VERSION: ${{ inputs.version }}
-      PROFILE: ${{ inputs.profile }}
+      VERSION: ${{ needs.prepare.outputs.version }}
+      PROFILE: ${{ needs.prepare.outputs.profile }}
       APK_URL: ${{ vars.UPSTREAM_APK_URL || 'https://download.cdn.oneme.ru/android/release/google/MAX.apk' }}
       API: ${{ matrix.api }}
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
           persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: unsigned-candidate
+          name: candidate-apk
           path: dist
-      - name: Verify source and candidate
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: candidate-reports
+          path: dist
+      # no rebuild here: the candidate arrives as a verified artifact and is only checksum-checked
+      - name: Verify candidate checksums
+        run: (cd dist && sha256sum -c SHA256SUMS)
+      - name: Cache emulator system image
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            /usr/local/lib/android/sdk/platform-tools
+            /usr/local/lib/android/sdk/emulator
+            /usr/local/lib/android/sdk/system-images/android-${{ matrix.api }}
+          key: emulator-${{ runner.os }}-${{ runner.arch }}-api-${{ matrix.api }}-google_apis-x86_64
+      - name: Android tools and verified source
         run: |
           export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
           sdkmanager 'build-tools;35.0.0' platform-tools emulator "system-images;android-$API;google_apis;x86_64"
-          expected=$(python3 -c "import json;print(json.load(open('versions/$VERSION.json'))['apk_sha256'])")
-          for i in 1 2 3 4 5; do
-            curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 600 --max-filesize 500000000 "$APK_URL" -o original.apk || { sleep 10; continue; }
-            [[ "$(sha256sum original.apk | cut -d' ' -f1)" == "$expected" ]] && break
-            sleep 10
-          done
-          python3 scripts/check_source.py original.apk --reference "$VERSION" --apksigner "$ANDROID_HOME/build-tools/35.0.0/apksigner"
-      - name: Build seed spoof DEX (on the fly)
-        run: |
-          mkdir -p dist
-          curl --fail --silent --show-error --location -o apktool.jar https://github.com/iBotPeaches/Apktool/releases/download/v2.11.1/apktool_2.11.1.jar
-          echo "56d59c524fc764263ba8d345754d8daf55b1887818b15cd3b594f555d249e2db  apktool.jar" | sha256sum -c -
-          java -jar apktool.jar d -f -o dec original.apk
-          python3 scripts/about_patch.py dec --version "$VERSION"
-          python3 scripts/rebrand_apply.py dec --version "$VERSION"
-          python3 scripts/seed_constants.py original.apk --out spoof-constants.json
-          python3 scripts/build_spoof_dex.py dec spoof-constants.json --version "$VERSION" --dex spoof-classes.dex --report spoof-report-recomputed.json --apktool apktool.jar
-          python3 scripts/rebrand_build.py dec original.apk --version "$VERSION" --out rebrand.apk --report rebrand-report-recomputed.json --apktool apktool.jar
-          python3 scripts/seed_spoof.py original.apk spoofed.apk --version "$VERSION" --dex spoof-classes.dex --spoof-report spoof-report-recomputed.json --rebrand-report rebrand-report-recomputed.json --rebrand-apk rebrand.apk --report spoof.json
-          cmp spoof-report-recomputed.json dist/spoof-report.json
-          cmp rebrand-report-recomputed.json dist/rebrand-report.json
-          cmp spoof.json dist/spoof.json
-          (cd dist && sha256sum -c SHA256SUMS)
-          python3 engine.py verify spoofed.apk dist/unsigned.apk --version "$VERSION" --profile "$PROFILE" --spoof-report spoof-report-recomputed.json --rebrand-report rebrand-report-recomputed.json --ledger dist/ledger.json
+          python3 scripts/download_source.py --url "$APK_URL" --reference "$VERSION" --out original.apk --apksigner "$ANDROID_HOME/build-tools/35.0.0/apksigner"
       - name: Sign disposable test candidate (not release key)
         run: |
           tools="$ANDROID_HOME/build-tools/35.0.0"
@@ -170,26 +241,108 @@ jobs:
       - name: Stop emulator
         if: always()
         run: adb -s emulator-5554 emu kill || true
+  reproduce:
+    needs: [prepare, build]
+    if: needs.prepare.outputs.deep == 'true'
+    runs-on: ubuntu-24.04
+    env:
+      VERSION: ${{ needs.prepare.outputs.version }}
+      PROFILE: ${{ needs.prepare.outputs.profile }}
+      APK_URL: ${{ vars.UPSTREAM_APK_URL || 'https://download.cdn.oneme.ru/android/release/google/MAX.apk' }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00 # v4.7.1
+        with:
+          distribution: temurin
+          java-version: '17'
+      # independent rebuild: candidate caches and artifacts are not consulted during the build itself
+      - name: Android tools and verified source
+        run: |
+          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager 'build-tools;35.0.0'
+          python3 scripts/download_source.py --url "$APK_URL" --reference "$VERSION" --out original.apk --apksigner "$ANDROID_HOME/build-tools/35.0.0/apksigner"
+      - name: Independent full rebuild (clean tree, full DEX compile)
+        env:
+          MAXPRIVACY_FULL_DEX_BUILD: '1'
+        run: |
+          mkdir -p dist-out
+          curl --fail --silent --show-error --location -o apktool.jar "https://github.com/iBotPeaches/Apktool/releases/download/v$APKTOOL_VERSION/apktool_$APKTOOL_VERSION.jar"
+          echo "$APKTOOL_SHA256  apktool.jar" | sha256sum -c -
+          java -jar apktool.jar d -f -o dec original.apk
+          python3 scripts/hash_smali.py dec --out smali-baseline.json
+          python3 scripts/about_patch.py dec --version "$VERSION"
+          python3 scripts/rebrand_apply.py dec --version "$VERSION"
+          python3 scripts/seed_constants.py original.apk --out spoof-constants.json
+          python3 scripts/build_spoof_dex.py dec spoof-constants.json --version "$VERSION" --dex spoof-classes.dex --report dist-out/spoof-report.json --apktool apktool.jar --stock original.apk --baseline smali-baseline.json --verify-equivalence
+          python3 scripts/rebrand_build.py dec original.apk --version "$VERSION" --out dist-out/rebrand.apk --report dist-out/rebrand-report.json --apktool apktool.jar --workdir rebrand-tree
+          python3 scripts/seed_spoof.py original.apk spoofed.apk --version "$VERSION" --dex spoof-classes.dex --spoof-report dist-out/spoof-report.json --rebrand-report dist-out/rebrand-report.json --rebrand-apk dist-out/rebrand.apk --report dist-out/spoof.json
+          python3 engine.py build spoofed.apk dist-out/unsigned.apk --version "$VERSION" --profile "$PROFILE" --spoof-report dist-out/spoof-report.json --rebrand-report dist-out/rebrand-report.json --ledger dist-out/ledger.json
+          python3 engine.py verify spoofed.apk dist-out/unsigned.apk --version "$VERSION" --profile "$PROFILE" --spoof-report dist-out/spoof-report.json --rebrand-report dist-out/rebrand-report.json --ledger dist-out/ledger.json
+          python3 scripts/residual_audit.py spoofed.apk dist-out/unsigned.apk --version "$VERSION" --profile "$PROFILE" --spoof-report dist-out/spoof-report.json --rebrand-report dist-out/rebrand-report.json --ledger dist-out/ledger.json --out dist-out/residual.json
+          python3 scripts/bytecode_audit.py dist-out/unsigned.apk --version "$VERSION" --profile "$PROFILE" --out dist-out/bytecode.json
+      - name: Compare reproduction with candidate artifact
+        run: |
+          mkdir -p candidate
+          mv dist-out candidate/rebuilt
+          (cd candidate/rebuilt && sha256sum unsigned.apk ledger.json residual.json bytecode.json spoof.json spoof-report.json rebrand-report.json > SHA256SUMS)
+          (cd candidate/rebuilt && sha256sum -c SHA256SUMS)
+      - name: Download candidate artifacts (after rebuild, comparison only)
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: candidate-apk
+          path: candidate/candidate
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: candidate-reports
+          path: candidate/candidate
+      - name: Byte-identical reproduction required
+        run: |
+          cmp candidate/candidate/unsigned.apk candidate/rebuilt/unsigned.apk
+          for f in ledger.json residual.json bytecode.json spoof.json spoof-report.json rebrand-report.json; do
+            cmp "candidate/candidate/$f" "candidate/rebuilt/$f"
+          done
+          echo 'Reproduction: byte-identical unsigned.apk and identical reports' | tee reproduction.txt
+      - name: Upload reproduction evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: reproduce-proof
+          path: reproduction.txt
+          if-no-files-found: error
   release:
-    if: inputs.draft_release && inputs.profile == 'daily' && github.ref == 'refs/heads/main'
-    needs: [build, smoke]
-    runs-on: ubuntu-latest
+    if: needs.prepare.outputs.mode == 'release' && needs.prepare.outputs.profile == 'daily' && github.ref == 'refs/heads/main'
+    needs: [prepare, build, smoke, reproduce]
+    runs-on: ubuntu-24.04
     environment: release-signing
     permissions:
       contents: write
     env:
-      VERSION: ${{ inputs.version }}
-      PROFILE: ${{ inputs.profile }}
-      REVISION: ${{ inputs.revision }}
+      VERSION: ${{ needs.prepare.outputs.version }}
+      PROFILE: ${{ needs.prepare.outputs.profile }}
+      REVISION: ${{ needs.prepare.outputs.revision }}
       APK_URL: ${{ vars.UPSTREAM_APK_URL || 'https://download.cdn.oneme.ru/android/release/google/MAX.apk' }}
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00 # v4.7.1
+        with:
+          distribution: temurin
+          java-version: '17'
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
-          name: unsigned-candidate
+          name: candidate-apk
+          path: dist
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: candidate-reports
           path: dist
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
@@ -201,35 +354,30 @@ jobs:
       - name: Independently reverify source and candidate before using signing secrets
         run: |
           [[ "$APK_URL" == https://* ]]
-          expected=$(python3 -c "import json;print(json.load(open('versions/$VERSION.json'))['apk_sha256'])")
-          for i in 1 2 3 4 5; do
-            curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 600 --max-filesize 500000000 "$APK_URL" -o original.apk || { sleep 10; continue; }
-            [[ "$(sha256sum original.apk | cut -d' ' -f1)" == "$expected" ]] && break
-            sleep 10
-          done
-          python3 scripts/check_source.py original.apk --reference "$VERSION" --apksigner "$ANDROID_HOME/build-tools/35.0.0/apksigner"
-      - name: Build seed spoof DEX (on the fly)
+          (cd dist && sha256sum -c SHA256SUMS)
+          python3 scripts/download_source.py --url "$APK_URL" --reference "$VERSION" --out original.apk --apksigner "$ANDROID_HOME/build-tools/35.0.0/apksigner"
+      - name: Independent rebuild of inputs and recomputation of every report
+        env:
+          MAXPRIVACY_FULL_DEX_BUILD: '1'
         run: |
-          mkdir -p dist
+          mkdir -p recompute
           curl --fail --silent --show-error --location -o apktool.jar https://github.com/iBotPeaches/Apktool/releases/download/v2.11.1/apktool_2.11.1.jar
           echo "56d59c524fc764263ba8d345754d8daf55b1887818b15cd3b594f555d249e2db  apktool.jar" | sha256sum -c -
           java -jar apktool.jar d -f -o dec original.apk
+          python3 scripts/hash_smali.py dec --out smali-baseline.json
           python3 scripts/about_patch.py dec --version "$VERSION"
           python3 scripts/rebrand_apply.py dec --version "$VERSION"
           python3 scripts/seed_constants.py original.apk --out spoof-constants.json
-          python3 scripts/build_spoof_dex.py dec spoof-constants.json --version "$VERSION" --dex spoof-classes.dex --report spoof-report-recomputed.json --apktool apktool.jar
-          python3 scripts/rebrand_build.py dec original.apk --version "$VERSION" --out rebrand.apk --report rebrand-report-recomputed.json --apktool apktool.jar
-          python3 scripts/seed_spoof.py original.apk spoofed.apk --version "$VERSION" --dex spoof-classes.dex --spoof-report spoof-report-recomputed.json --rebrand-report rebrand-report-recomputed.json --rebrand-apk rebrand.apk --report spoof.json
-          cmp spoof-report-recomputed.json dist/spoof-report.json
-          cmp rebrand-report-recomputed.json dist/rebrand-report.json
-          cmp spoof.json dist/spoof.json
-          (cd dist && sha256sum -c SHA256SUMS)
-          python3 engine.py verify spoofed.apk dist/unsigned.apk --version "$VERSION" --profile "$PROFILE" --spoof-report spoof-report-recomputed.json --rebrand-report rebrand-report-recomputed.json --ledger dist/ledger.json
-          python3 scripts/residual_audit.py spoofed.apk dist/unsigned.apk --version "$VERSION" --profile "$PROFILE" --spoof-report spoof-report-recomputed.json --rebrand-report rebrand-report-recomputed.json --ledger dist/ledger.json --out residual-recomputed.json
-          cmp residual-recomputed.json dist/residual.json
-          python3 scripts/smoke_evidence.py verify original.apk dist/unsigned.apk --evidence-dir smoke-evidence --out dist/smoke-summary.json
-          python3 scripts/bytecode_audit.py dist/unsigned.apk --version "$VERSION" --profile "$PROFILE" --out bytecode-recomputed.json
-          cmp bytecode-recomputed.json dist/bytecode.json
+          python3 scripts/build_spoof_dex.py dec spoof-constants.json --version "$VERSION" --dex spoof-classes.dex --report recompute/spoof-report.json --apktool apktool.jar --stock original.apk --baseline smali-baseline.json --verify-equivalence
+          python3 scripts/rebrand_build.py dec original.apk --version "$VERSION" --out recompute/rebrand.apk --report recompute/rebrand-report.json --apktool apktool.jar --workdir rebrand-tree
+          python3 scripts/seed_spoof.py original.apk spoofed.apk --version "$VERSION" --dex spoof-classes.dex --spoof-report recompute/spoof-report.json --rebrand-report recompute/rebrand-report.json --rebrand-apk recompute/rebrand.apk --report recompute/spoof.json
+          for f in spoof-report rebrand-report spoof; do cmp "recompute/$f.json" "dist/$f.json"; done
+          python3 engine.py verify spoofed.apk dist/unsigned.apk --version "$VERSION" --profile "$PROFILE" --spoof-report recompute/spoof-report.json --rebrand-report recompute/rebrand-report.json --ledger dist/ledger.json
+          python3 scripts/residual_audit.py spoofed.apk dist/unsigned.apk --version "$VERSION" --profile "$PROFILE" --spoof-report recompute/spoof-report.json --rebrand-report recompute/rebrand-report.json --ledger dist/ledger.json --out recompute/residual.json
+          cmp recompute/residual.json dist/residual.json
+          python3 scripts/smoke_evidence.py verify original.apk dist/unsigned.apk --evidence-dir smoke-evidence --out recompute/smoke-summary.json
+          python3 scripts/bytecode_audit.py dist/unsigned.apk --version "$VERSION" --profile "$PROFILE" --out recompute/bytecode.json
+          cmp recompute/bytecode.json dist/bytecode.json
       - name: Sign and verify
         env:
           KEYSTORE_B64: ${{ secrets.APK_KEYSTORE_B64 }}
@@ -254,10 +402,10 @@ jobs:
           actual=$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' dist/signature.txt)
           [[ "${actual,,}" == "${EXPECTED_SIGNER,,}" ]]
           python3 scripts/verify_signed_content.py dist/unsigned.apk dist/MAX-Privacy.apk
-          (cd dist && sha256sum MAX-Privacy.apk ledger.json signature.txt residual.json smoke-summary.json bytecode.json spoof.json spoof-report.json rebrand-report.json > RELEASE-SHA256SUMS)
+          (cd dist && sha256sum MAX-Privacy.apk ledger.json signature.txt residual.json recompute/smoke-summary.json bytecode.json spoof.json spoof-report.json rebrand-report.json > RELEASE-SHA256SUMS)
       - name: Create draft (not public)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           tag="privacy-$VERSION-r$REVISION"
-          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --prerelease --title "MAX Privacy $VERSION r$REVISION (candidate)" --notes 'Static verification and disposable-key unauthenticated smoke tests only. Final signer, authenticated features and network privacy not certified. Do not publish without manual regression, traffic review and distribution rights.' dist/MAX-Privacy.apk dist/ledger.json dist/signature.txt dist/residual.json dist/smoke-summary.json dist/bytecode.json dist/spoof.json dist/spoof-report.json dist/rebrand-report.json dist/RELEASE-SHA256SUMS
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --prerelease --title "MAX Privacy $VERSION r$REVISION (candidate)" --notes 'Static verification and disposable-key unauthenticated smoke tests only. Final signer, authenticated features and network privacy not certified. Do not publish without manual regression, traffic review and distribution rights.' dist/MAX-Privacy.apk dist/ledger.json dist/signature.txt dist/residual.json recompute/smoke-summary.json dist/bytecode.json dist/spoof.json dist/spoof-report.json dist/rebrand-report.json dist/RELEASE-SHA256SUMS

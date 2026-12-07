@@ -10,30 +10,62 @@ concurrency:
   cancel-in-progress: false
 jobs:
   inspect:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       APK_URL: ${{ vars.UPSTREAM_APK_URL || 'https://download.cdn.oneme.ru/android/release/google/MAX.apk' }}
       REFERENCE: ${{ vars.REFERENCE_VERSION || '26.43.0' }}
+    outputs:
+      unchanged: ${{ steps.state.outputs.unchanged }}
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           persist-credentials: false
-      - name: Download and compare
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+      - name: Android tools
+        run: $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager 'build-tools;35.0.0'
+      # Download policy (scripts/download_source.py): only transport errors are retried;
+      # a clean transfer whose SHA-256 differs from the approved version is a hard stop.
+      - name: Download and verify
+        id: download
         run: |
           [[ "$APK_URL" == https://* ]]
-          sdkmanager 'build-tools;35.0.0'
-          expected=$(python3 -c "import json;print(json.load(open('versions/$REFERENCE.json'))['apk_sha256'])")
-          for i in 1 2 3 4 5; do
-            curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 600 --max-filesize 500000000 "$APK_URL" -o original.apk || { sleep 10; continue; }
-            [[ "$(sha256sum original.apk | cut -d' ' -f1)" == "$expected" ]] && break
-            sleep 10
-          done
+          set +e
+          python3 scripts/download_source.py --url "$APK_URL" --reference "$REFERENCE" --out original.apk --apksigner "$ANDROID_HOME/build-tools/35.0.0/apksigner"
+          rc=$?
+          set -e
+          if [[ $rc -ne 0 ]]; then
+            # expected SHA mismatch means a new upstream version: verify signature only
+            rm -f original.apk
+            python3 scripts/download_source.py --url "$APK_URL" --reference "$REFERENCE" --out original.apk --apksigner "$ANDROID_HOME/build-tools/35.0.0/apksigner" --allow-new
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Analyzer fingerprint
+        id: fingerprint
+        run: |
+          ah=$(cat scripts/*.py telemetry-domains.txt | sha256sum | cut -d' ' -f1)
+          sh=$(sha256sum original.apk | cut -d' ' -f1)
+          echo "key=upstream-analysis-$sh-$ah" >> "$GITHUB_OUTPUT"
+      - name: Restore previous analysis (same APK and same analyzers)
+        id: cache
+        if: steps.download.outputs.changed == 'false'
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: report
+          key: ${{ steps.fingerprint.outputs.key }}
+      - name: Full analysis (new APK or changed analyzers)
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
           hash=$(python3 scripts/check_source.py original.apk --reference "$REFERENCE" --allow-new --apksigner "$ANDROID_HOME/build-tools/35.0.0/apksigner")
           mkdir report
           printf '%s\n' "$hash" > report/source-sha256.txt
           if python3 -c 'from engine import version; import sys; sys.exit(0 if version(sys.argv[1])["apk_sha256"]==sys.argv[2] else 1)' "$REFERENCE" "$hash"; then
             echo 'Unchanged approved source' > report/status.txt
           else
+            # never approved or published automatically: manual review only
             echo 'New APK: manual review required; no build or publication' > report/status.txt
             python3 engine.py inspect original.apk --reference "$REFERENCE" --out report/candidates.json
           fi
@@ -45,10 +77,13 @@ jobs:
           python3 scripts/diagnostic_graph.py original.apk --out report/diagnostic-graph.json
           "$ANDROID_HOME/build-tools/35.0.0/aapt2" dump badging original.apk > report/badging.txt
           grep -q "^package: name='ru.oneme.app'" report/badging.txt
-          cat report/status.txt >> "$GITHUB_STEP_SUMMARY"
+      - name: Summary
+        run: |
+          if [[ -f report/status.txt ]]; then cat report/status.txt >> "$GITHUB_STEP_SUMMARY"
+          else echo 'Unchanged approved source; analyzers unchanged; cached analysis reused' >> "$GITHUB_STEP_SUMMARY"; fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: upstream-analysis
           path: report/
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 14
