@@ -129,6 +129,7 @@ jobs:
           adb -s emulator-5554 shell input keyevent 82
       - name: Run original and patched cold-start tests
         run: |
+          export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
           mkdir smoke
           python3 scripts/android_smoke.py original.apk --serial emulator-5554 --disposable-emulator --out smoke/original.json
           python3 scripts/android_smoke.py candidate.apk --serial emulator-5554 --disposable-emulator --out smoke/candidate.json
