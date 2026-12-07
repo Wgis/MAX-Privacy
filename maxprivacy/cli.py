@@ -62,9 +62,8 @@ def main(argv=None):
     b.add_argument('--spoof-report',type=pathlib.Path);b.add_argument('--rebrand-report',type=pathlib.Path)
     b.add_argument('--workdir',type=pathlib.Path);b.add_argument('--apktool',type=pathlib.Path);b.add_argument('--build-tools',type=pathlib.Path)
     v=sub.add_parser('verify',help='verify an unsigned candidate against the ledger');_add_common(v)
-    for k in ('input','output','ledger','spoof-report','rebrand-report'):
-        arg='--'+k if k!='input' and k!='output' else k
-        v.add_argument(arg,type=pathlib.Path,required=k in ('input','output','ledger'))
+    v.add_argument('input',type=pathlib.Path);v.add_argument('output',type=pathlib.Path);v.add_argument('ledger',type=pathlib.Path)
+    v.add_argument('--spoof-report',type=pathlib.Path);v.add_argument('--rebrand-report',type=pathlib.Path)
     i=sub.add_parser('inspect',help='migration candidate inspection (no build)')
     i.add_argument('input',type=pathlib.Path);i.add_argument('--reference',required=True);i.add_argument('--out',type=pathlib.Path,required=True)
     s=sub.add_parser('smoke',help='cold-start test on a disposable emulator')
