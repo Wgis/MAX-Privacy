@@ -265,9 +265,10 @@ jobs:
         run: |
           $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager 'build-tools;35.0.0'
           python3 scripts/download_source.py --url "$APK_URL" --reference "$VERSION" --out original.apk --apksigner "$ANDROID_HOME/build-tools/35.0.0/apksigner"
-      - name: Independent full rebuild (clean tree, full DEX compile)
-        env:
-          MAXPRIVACY_FULL_DEX_BUILD: '1'
+      # same pipeline as the candidate so outputs are comparable byte-for-byte;
+      # --verify-equivalence independently compiles the skipped smali trees and
+      # requires byte-identical results before stock bytes are accepted
+      - name: Independent rebuild (clean tree, equivalence-checked DEX reuse)
         run: |
           mkdir -p dist-out
           curl --fail --silent --show-error --location -o apktool.jar "https://github.com/iBotPeaches/Apktool/releases/download/v$APKTOOL_VERSION/apktool_$APKTOOL_VERSION.jar"
@@ -357,8 +358,6 @@ jobs:
           (cd dist && sha256sum -c SHA256SUMS)
           python3 scripts/download_source.py --url "$APK_URL" --reference "$VERSION" --out original.apk --apksigner "$ANDROID_HOME/build-tools/35.0.0/apksigner"
       - name: Independent rebuild of inputs and recomputation of every report
-        env:
-          MAXPRIVACY_FULL_DEX_BUILD: '1'
         run: |
           mkdir -p recompute
           curl --fail --silent --show-error --location -o apktool.jar https://github.com/iBotPeaches/Apktool/releases/download/v2.11.1/apktool_2.11.1.jar
