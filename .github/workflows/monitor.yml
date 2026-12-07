@@ -1,0 +1,49 @@
+name: Inspect upstream changes
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: upstream-monitor
+  cancel-in-progress: false
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    env:
+      APK_URL: ${{ vars.UPSTREAM_APK_URL || 'https://download.cdn.oneme.ru/android/release/google/MAX.apk' }}
+      REFERENCE: ${{ vars.REFERENCE_VERSION || '26.43.0' }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - name: Download and compare
+        run: |
+          [[ "$APK_URL" == https://* ]]
+          sdkmanager 'build-tools;35.0.0'
+          curl --fail --silent --show-error --retry 3 --retry-delay 2 --location --proto '=https' --proto-redir '=https' --max-time 300 --max-filesize 500000000 "$APK_URL" -o original.apk
+          hash=$(python3 scripts/check_source.py original.apk --reference "$REFERENCE" --allow-new --apksigner "$ANDROID_HOME/build-tools/35.0.0/apksigner")
+          mkdir report
+          printf '%s\n' "$hash" > report/source-sha256.txt
+          if python3 -c 'from engine import version; import sys; sys.exit(0 if version(sys.argv[1])["apk_sha256"]==sys.argv[2] else 1)' "$REFERENCE" "$hash"; then
+            echo 'Unchanged approved source' > report/status.txt
+          else
+            echo 'New APK: manual review required; no build or publication' > report/status.txt
+            python3 engine.py inspect original.apk --reference "$REFERENCE" --out report/candidates.json
+          fi
+          python3 scripts/dps_scan.py original.apk --out report/dps.json
+          python3 scripts/inventory.py original.apk --out report/inventory.json --compare reports/original-inventory.json
+          python3 scripts/sink_audit.py original.apk --reference "$REFERENCE" --out report/sinks.json
+          python3 scripts/native_inventory.py original.apk --out report/native-arm64.json
+          python3 scripts/protocol_inventory.py original.apk --out report/protocol.json
+          python3 scripts/diagnostic_graph.py original.apk --out report/diagnostic-graph.json
+          "$ANDROID_HOME/build-tools/35.0.0/aapt2" dump badging original.apk > report/badging.txt
+          grep -q "^package: name='ru.oneme.app'" report/badging.txt
+          cat report/status.txt >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: upstream-analysis
+          path: report/
+          if-no-files-found: error
+          retention-days: 14

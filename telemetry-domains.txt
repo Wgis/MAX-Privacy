@@ -1,0 +1,9 @@
+# Optional laboratory denylist, not applied by the APK patch.
+# Block at a device firewall/DNS layer you control; preserve main messaging and push domains.
+tracker-api.vk-analytics.ru
+sdk-api.apptracer.ru
+uvapi.okcdn.ru
+stats-dg.rustore.ru
+# Not exhaustive; redirects, IPs, other hosts and events over primary API may remain.
+# R3: encoded DPS URL candidate; laboratory-only, do not assume exclusively telemetry.
+trace-flow.ru

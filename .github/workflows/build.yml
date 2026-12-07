@@ -1,0 +1,196 @@
+name: Build reviewed privacy candidate
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Reviewed version (versions/*.json)
+        required: true
+        default: '26.43.0'
+      revision:
+        description: Candidate revision (integer)
+        required: true
+        default: '1'
+      profile:
+        description: Laboratory profile (research is not releasable)
+        type: choice
+        options: [daily, research]
+        default: research
+        required: true
+      draft_release:
+        description: Sign and create a draft prerelease after approval
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: privacy-${{ inputs.version }}-${{ inputs.revision }}-${{ inputs.profile }}
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ inputs.version }}
+      PROFILE: ${{ inputs.profile }}
+      REVISION: ${{ inputs.revision }}
+      APK_URL: ${{ vars.UPSTREAM_APK_URL || 'https://download.cdn.oneme.ru/android/release/google/MAX.apk' }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - name: Validate inputs and tests
+        run: |
+          [[ "$VERSION" =~ ^[0-9]+(\.[0-9]+)+$ && "$REVISION" =~ ^[1-9][0-9]*$ ]]
+          [[ "$APK_URL" == https://* && "$PROFILE" =~ ^(daily|research)$ ]]
+          python3 -m unittest discover -s tests -v
+      - name: Android tools
+        run: sdkmanager 'build-tools;35.0.0'
+      - name: Download official source and verify
+        run: |
+          curl --fail --silent --show-error --retry 3 --retry-delay 2 --location --proto '=https' --proto-redir '=https' --max-time 300 --max-filesize 500000000 "$APK_URL" -o original.apk
+          python3 scripts/check_source.py original.apk --reference "$VERSION" --apksigner "$ANDROID_HOME/build-tools/35.0.0/apksigner"
+      - name: Build and verify
+        run: |
+          mkdir dist
+          python3 engine.py build original.apk dist/unsigned.apk --version "$VERSION" --profile "$PROFILE" --ledger dist/ledger.json
+          python3 engine.py verify original.apk dist/unsigned.apk --version "$VERSION" --profile "$PROFILE" --ledger dist/ledger.json
+          python3 scripts/residual_audit.py original.apk dist/unsigned.apk --version "$VERSION" --profile "$PROFILE" --ledger dist/ledger.json --out dist/residual.json
+          (cd dist && sha256sum unsigned.apk ledger.json residual.json > SHA256SUMS)
+      - name: Check patched instruction structure
+        run: python3 scripts/bytecode_audit.py dist/unsigned.apk --version "$VERSION" --profile "$PROFILE" --out dist/bytecode.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: unsigned-candidate
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+  smoke:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [35, 36]
+    env:
+      VERSION: ${{ inputs.version }}
+      PROFILE: ${{ inputs.profile }}
+      APK_URL: ${{ vars.UPSTREAM_APK_URL || 'https://download.cdn.oneme.ru/android/release/google/MAX.apk' }}
+      API: ${{ matrix.api }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: unsigned-candidate
+          path: dist
+      - name: Verify source and candidate
+        run: |
+          sdkmanager 'build-tools;35.0.0' platform-tools emulator "system-images;android-$API;google_apis;x86_64"
+          curl --fail --silent --show-error --retry 3 --location --proto '=https' --proto-redir '=https' --max-time 300 --max-filesize 500000000 "$APK_URL" -o original.apk
+          python3 scripts/check_source.py original.apk --reference "$VERSION" --apksigner "$ANDROID_HOME/build-tools/35.0.0/apksigner"
+          (cd dist && sha256sum -c SHA256SUMS)
+          python3 engine.py verify original.apk dist/unsigned.apk --version "$VERSION" --profile "$PROFILE" --ledger dist/ledger.json
+      - name: Sign disposable test candidate (not release key)
+        run: |
+          tools="$ANDROID_HOME/build-tools/35.0.0"
+          keytool -genkeypair -keystore "$RUNNER_TEMP/smoke.jks" -storepass smoke-test-only -keypass smoke-test-only -alias smoke -keyalg RSA -keysize 2048 -validity 10 -dname CN=Disposable-Test
+          "$tools/zipalign" -P 16 -f 4 dist/unsigned.apk aligned.apk
+          "$tools/apksigner" sign --ks "$RUNNER_TEMP/smoke.jks" --ks-pass pass:smoke-test-only --key-pass pass:smoke-test-only --out candidate.apk aligned.apk
+          "$tools/apksigner" verify --verbose candidate.apk
+          python3 scripts/verify_signed_content.py dist/unsigned.apk candidate.apk
+      - name: Start clean emulator
+        run: |
+          sudo chmod a+rw /dev/kvm
+          echo no | avdmanager create avd --force --name privacy_smoke --package "system-images;android-$API;google_apis;x86_64"
+          adb start-server
+          nohup emulator -avd privacy_smoke -port 5554 -no-window -no-audio -no-snapshot -wipe-data -gpu swiftshader_indirect > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          timeout 420 bash -c 'until [[ "$(adb -s emulator-5554 shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" == 1 ]]; do sleep 5; done'
+          adb -s emulator-5554 shell input keyevent 82
+      - name: Run original and patched cold-start tests
+        run: |
+          mkdir smoke
+          python3 scripts/android_smoke.py original.apk --serial emulator-5554 --disposable-emulator --out smoke/original.json
+          python3 scripts/android_smoke.py candidate.apk --serial emulator-5554 --disposable-emulator --out smoke/candidate.json
+          python3 scripts/smoke_evidence.py collect original.apk dist/unsigned.apk --signed candidate.apk --api "$API" --original-report smoke/original.json --candidate-report smoke/candidate.json --out smoke/binding.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: smoke-api-${{ matrix.api }}
+          path: smoke/
+          if-no-files-found: warn
+      - name: Stop emulator
+        if: always()
+        run: adb -s emulator-5554 emu kill || true
+  release:
+    if: inputs.draft_release && inputs.profile == 'daily' && github.ref == 'refs/heads/main'
+    needs: [build, smoke]
+    runs-on: ubuntu-latest
+    environment: release-signing
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ inputs.version }}
+      PROFILE: ${{ inputs.profile }}
+      REVISION: ${{ inputs.revision }}
+      APK_URL: ${{ vars.UPSTREAM_APK_URL || 'https://download.cdn.oneme.ru/android/release/google/MAX.apk' }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: unsigned-candidate
+          path: dist
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: smoke-api-*
+          path: smoke-evidence
+          merge-multiple: false
+      - name: Android tools
+        run: sdkmanager 'build-tools;35.0.0'
+      - name: Independently reverify source and candidate before using signing secrets
+        run: |
+          [[ "$APK_URL" == https://* ]]
+          curl --fail --silent --show-error --retry 3 --location --proto '=https' --proto-redir '=https' --max-time 300 --max-filesize 500000000 "$APK_URL" -o original.apk
+          python3 scripts/check_source.py original.apk --reference "$VERSION" --apksigner "$ANDROID_HOME/build-tools/35.0.0/apksigner"
+          (cd dist && sha256sum -c SHA256SUMS)
+          python3 engine.py verify original.apk dist/unsigned.apk --version "$VERSION" --profile "$PROFILE" --ledger dist/ledger.json
+          python3 scripts/residual_audit.py original.apk dist/unsigned.apk --version "$VERSION" --profile "$PROFILE" --ledger dist/ledger.json --out residual-recomputed.json
+          cmp residual-recomputed.json dist/residual.json
+          python3 scripts/smoke_evidence.py verify original.apk dist/unsigned.apk --evidence-dir smoke-evidence --out dist/smoke-summary.json
+          python3 scripts/bytecode_audit.py dist/unsigned.apk --version "$VERSION" --profile "$PROFILE" --out bytecode-recomputed.json
+          cmp bytecode-recomputed.json dist/bytecode.json
+      - name: Sign and verify
+        env:
+          KEYSTORE_B64: ${{ secrets.APK_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.APK_KEYSTORE_PASSWORD }}
+          KEY_PASS: ${{ secrets.APK_KEY_PASSWORD }}
+          KEY_ALIAS: ${{ vars.APK_KEY_ALIAS }}
+          EXPECTED_SIGNER: ${{ vars.PRIVACY_SIGNER_SHA256 }}
+        run: |
+          set -euo pipefail
+          umask 077
+          test -n "$KEYSTORE_B64" && test -n "$KS_PASS" && test -n "$KEY_PASS" && test -n "$KEY_ALIAS"
+          [[ "$EXPECTED_SIGNER" =~ ^[a-fA-F0-9]{64}$ ]]
+          (cd dist && sha256sum -c SHA256SUMS)
+          ks="$RUNNER_TEMP/privacy.jks"
+          trap 'rm -f "$ks"' EXIT
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$ks"
+          tools="$ANDROID_HOME/build-tools/35.0.0"
+          "$tools/zipalign" -P 16 -f 4 dist/unsigned.apk dist/aligned.apk
+          "$tools/apksigner" sign --ks "$ks" --ks-key-alias "$KEY_ALIAS" --ks-pass env:KS_PASS --key-pass env:KEY_PASS --out dist/MAX-Privacy.apk dist/aligned.apk
+          "$tools/zipalign" -c -P 16 4 dist/MAX-Privacy.apk
+          "$tools/apksigner" verify --verbose --print-certs dist/MAX-Privacy.apk | tee dist/signature.txt
+          actual=$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' dist/signature.txt)
+          [[ "${actual,,}" == "${EXPECTED_SIGNER,,}" ]]
+          python3 scripts/verify_signed_content.py dist/unsigned.apk dist/MAX-Privacy.apk
+          (cd dist && sha256sum MAX-Privacy.apk ledger.json signature.txt residual.json smoke-summary.json bytecode.json > RELEASE-SHA256SUMS)
+      - name: Create draft (not public)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="privacy-$VERSION-r$REVISION"
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --prerelease --title "MAX Privacy $VERSION r$REVISION (candidate)" --notes 'Static verification and disposable-key unauthenticated smoke tests only. Final signer, authenticated features and network privacy not certified. Do not publish without manual regression, traffic review and distribution rights.' dist/MAX-Privacy.apk dist/ledger.json dist/signature.txt dist/residual.json dist/smoke-summary.json dist/bytecode.json dist/RELEASE-SHA256SUMS

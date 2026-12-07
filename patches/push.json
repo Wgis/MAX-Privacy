@@ -1,0 +1,9 @@
+[
+  {
+    "id": "push.missing_host_event",
+    "mode": "empty-event",
+    "purpose": "VK Push missing-host event: omit installed_apps payload, preserve package discovery",
+    "risk": "Shared lifecycle or data flow requires review",
+    "status": "experimental"
+  }
+]

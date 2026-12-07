@@ -1,0 +1,36 @@
+{
+  "cdn_access": "DNS resolution failed",
+  "github_workflows_executed": false,
+  "profiles": [
+    {
+      "candidate_refs": 274,
+      "current_structure_issues": 0,
+      "manifest_preserved": true,
+      "native_libraries_unchanged": 52,
+      "patches": 31,
+      "previous_structure_issues": 6,
+      "profile": "daily",
+      "runtime_tested": false,
+      "sha256": "d69e737b957a9d395dea34c718daa5a2cb560d07e438cce2db7b8d195b924a1c",
+      "unique_permissions": 58,
+      "zip_crc": "pass"
+    },
+    {
+      "candidate_refs": 274,
+      "current_structure_issues": 0,
+      "manifest_preserved": true,
+      "native_libraries_unchanged": 52,
+      "patches": 41,
+      "previous_structure_issues": 9,
+      "profile": "research",
+      "runtime_tested": false,
+      "sha256": "a751ea825f60dba18b5d9eeca17da1b89b4e4b3235074b69ae4254ae978fe08b",
+      "unique_permissions": 58,
+      "zip_crc": "pass"
+    }
+  ],
+  "runtime_tested": false,
+  "source_sha256": "4773087c0410cbbe58350b0099882ffbaa5cc0cd257a12c38a81e9d806a55629",
+  "unit_tests_passed": 31,
+  "yaml_and_shell_syntax": "pass"
+}

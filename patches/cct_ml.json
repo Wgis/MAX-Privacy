@@ -1,0 +1,16 @@
+[
+  {
+    "id": "cct.ml_logger_a",
+    "mode": "void",
+    "purpose": "Serialize ML SDK logging payload and enqueue via Locl.a; retain model/inference functions",
+    "risk": "Runtime untested; verify ML-dependent UI, queue lifecycle and absence of events; no scheduler or common transport changes",
+    "status": "experimental"
+  },
+  {
+    "id": "cct.ml_logger_b",
+    "mode": "void",
+    "purpose": "Serialize ML SDK logging payload and enqueue via Locl.a; retain model/inference functions",
+    "risk": "Runtime untested; verify ML-dependent UI, queue lifecycle and absence of events; no scheduler or common transport changes",
+    "status": "experimental"
+  }
+]

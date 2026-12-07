@@ -1,0 +1,23 @@
+[
+  {
+    "id": "calls.flush",
+    "mode": "void",
+    "purpose": "CallEventualStatSender flush",
+    "risk": "Shared lifecycle or data flow requires review",
+    "status": "experimental"
+  },
+  {
+    "id": "calls.send",
+    "mode": "void",
+    "purpose": "CallEventualStatSender server statistic",
+    "risk": "Shared lifecycle or data flow requires review",
+    "status": "experimental"
+  },
+  {
+    "id": "calls.accumulate",
+    "mode": "void",
+    "purpose": "CallEventualStatSender event accumulation",
+    "risk": "Shared lifecycle or data flow requires review",
+    "status": "experimental"
+  }
+]

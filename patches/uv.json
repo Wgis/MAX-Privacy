@@ -1,0 +1,16 @@
+[
+  {
+    "id": "uv.token_primary",
+    "mode": "void",
+    "purpose": "UV statistics token POST with account and device identifiers",
+    "risk": "Shared lifecycle or data flow requires review",
+    "status": "experimental"
+  },
+  {
+    "id": "uv.token_secondary",
+    "mode": "empty-string",
+    "purpose": "Alternate UV statistics token request, no network",
+    "risk": "Shared lifecycle or data flow requires review",
+    "status": "experimental"
+  }
+]

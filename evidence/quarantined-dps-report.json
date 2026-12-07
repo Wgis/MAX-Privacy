@@ -1,0 +1,51 @@
+{
+  "binding": {
+    "body_sha256": "db223b1014bee3d747e0ad7dae802fa28003ef5d7a22c51a679c892c7df1e4a4",
+    "dex": "classes.dex",
+    "fingerprint": {
+      "anchors": [
+        "m:Ljava/io/File;->delete()Z",
+        "m:Ljava/io/OutputStream;->close()V",
+        "m:Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;",
+        "m:Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;",
+        "m:Ljava/lang/Long;->longValue()J",
+        "m:Ljava/lang/Number;->intValue()I",
+        "m:Ljava/lang/Object;->getClass()Ljava/lang/Class;",
+        "m:Ljava/util/ArrayList;-><init>()V",
+        "m:Ljava/util/ArrayList;-><init>(I)V",
+        "m:Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z",
+        "m:Ljava/util/ArrayList;->get(I)Ljava/lang/Object;",
+        "m:Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;",
+        "m:Ljava/util/ArrayList;->size()I",
+        "m:Ljava/util/Collection;->isEmpty()Z",
+        "m:Ljava/util/Collections;->shuffle(Ljava/util/List;)V",
+        "m:Ljava/util/Iterator;->hasNext()Z",
+        "m:Ljava/util/Iterator;->next()Ljava/lang/Object;",
+        "m:Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;",
+        "m:Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;",
+        "m:Ljava/util/Map;->entrySet()Ljava/util/Set;",
+        "m:Ljava/util/Map;->size()I",
+        "m:Ljava/util/Set;->iterator()Ljava/util/Iterator;"
+      ],
+      "count": 272,
+      "opcode_hash": "37f2ebf43375aae7c94a5693f7811171e8844228af27b9cd2ee6efe45e86e79c",
+      "return": "V"
+    },
+    "method": [
+      "Laz6;",
+      "P",
+      "(Ljava/util/ArrayList;Ltsn;)V"
+    ],
+    "mode": "void",
+    "new": "0e000000",
+    "old": "08011500"
+  },
+  "reason": "R13 documented skipped cleanup and session state. Not active in any profile. Reinstatement requires lifecycle review and runtime evidence.",
+  "rule": {
+    "id": "dps.report_dispatch",
+    "mode": "void",
+    "purpose": "DPS snapshot report dispatch; possible queue or session lifecycle side effects",
+    "risk": "Runtime untested; verify no side effects on account startup, network and notifications",
+    "status": "experimental"
+  }
+}

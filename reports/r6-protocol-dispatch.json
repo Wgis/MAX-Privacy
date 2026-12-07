@@ -1,0 +1,608 @@
+{
+  "limitations": "Direct literal/invoke references only; no runtime execution or complete data flow.",
+  "methods": [
+    {
+      "code_offset": "0x38451c",
+      "dex": "classes3.dex",
+      "evidence": [
+        {
+          "kind": "string",
+          "offset": "0x38453c",
+          "value": "call to 'resume' before 'invoke' with coroutine"
+        },
+        {
+          "kind": "switch",
+          "offset": "0x38454a",
+          "value": 1
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x384568",
+          "value": [
+            "Lm9b;",
+            "P",
+            "(Ljava/lang/Object;)V"
+          ]
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x384570",
+          "value": [
+            "Lzih;",
+            "p",
+            "(Ljava/lang/String;)V"
+          ]
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x38457e",
+          "value": [
+            "Lm9b;",
+            "P",
+            "(Ljava/lang/Object;)V"
+          ]
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x384586",
+          "value": [
+            "Lm9b;",
+            "P",
+            "(Ljava/lang/Object;)V"
+          ]
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x384598",
+          "value": [
+            "Lvw8;",
+            "<init>",
+            "(BLjava/lang/String;)V"
+          ]
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x3845aa",
+          "value": [
+            "Luf9;",
+            "d",
+            "(Lueh;Lbo5;)Ljava/lang/Object;"
+          ]
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x3845c4",
+          "value": [
+            "Lr88;",
+            "c",
+            "(Ljava/lang/Object;Lbo5;)Ljava/lang/Object;"
+          ]
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x3845ec",
+          "value": [
+            "Lm9b;",
+            "P",
+            "(Ljava/lang/Object;)V"
+          ]
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x3845f4",
+          "value": [
+            "Lzih;",
+            "p",
+            "(Ljava/lang/String;)V"
+          ]
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x384602",
+          "value": [
+            "Lm9b;",
+            "P",
+            "(Ljava/lang/Object;)V"
+          ]
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x38460a",
+          "value": [
+            "Lm9b;",
+            "P",
+            "(Ljava/lang/Object;)V"
+          ]
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x38461e",
+          "value": [
+            "Lvw8;",
+            "<init>",
+            "(BLjava/lang/String;)V"
+          ]
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x384630",
+          "value": [
+            "Luf9;",
+            "d",
+            "(Lueh;Lbo5;)Ljava/lang/Object;"
+          ]
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x38464a",
+          "value": [
+            "Lr88;",
+            "c",
+            "(Ljava/lang/Object;Lbo5;)Ljava/lang/Object;"
+          ]
+        }
+      ],
+      "instruction_count": 81,
+      "method": [
+        "Lbfh;",
+        "v",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ]
+    },
+    {
+      "code_offset": "0x2f1e08",
+      "dex": "classes3.dex",
+      "evidence": [
+        {
+          "kind": "string",
+          "offset": "0x2f1e18",
+          "value": "data"
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x2f1e1c",
+          "value": [
+            "La2;",
+            "F",
+            "(Ljava/lang/String;)La2;"
+          ]
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x2f1e22",
+          "value": [
+            "La2;",
+            "o",
+            "()V"
+          ]
+        },
+        {
+          "kind": "string",
+          "offset": "0x2f1e28",
+          "value": "application"
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x2f1e2c",
+          "value": [
+            "La2;",
+            "F",
+            "(Ljava/lang/String;)La2;"
+          ]
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x2f1e36",
+          "value": [
+            "La2;",
+            "L",
+            "(Ljava/lang/String;)V"
+          ]
+        },
+        {
+          "kind": "string",
+          "offset": "0x2f1e3c",
+          "value": "platform"
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x2f1e40",
+          "value": [
+            "La2;",
+            "F",
+            "(Ljava/lang/String;)La2;"
+          ]
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x2f1e4a",
+          "value": [
+            "La2;",
+            "L",
+            "(Ljava/lang/String;)V"
+          ]
+        },
+        {
+          "kind": "string",
+          "offset": "0x2f1e50",
+          "value": "items"
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x2f1e54",
+          "value": [
+            "La2;",
+            "F",
+            "(Ljava/lang/String;)La2;"
+          ]
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x2f1e5e",
+          "value": [
+            "La2;",
+            "r",
+            "()V"
+          ]
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x2f1e74",
+          "value": [
+            "Ljava/io/FileInputStream;",
+            "<init>",
+            "(Ljava/io/File;)V"
+          ]
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x2f1e7e",
+          "value": [
+            "Ljava/io/InputStreamReader;",
+            "<init>",
+            "(Ljava/io/InputStream;Ljava/nio/charset/Charset;)V"
+          ]
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x2f1e84",
+          "value": [
+            "La2;",
+            "h",
+            "(Ljava/io/Reader;)V"
+          ]
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x2f1e8a",
+          "value": [
+            "Ljava/io/Reader;",
+            "close",
+            "()V"
+          ]
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x2f1e9c",
+          "value": [
+            "Lftd;",
+            "a",
+            "()Letd;"
+          ]
+        },
+        {
+          "kind": "string",
+          "offset": "0x2f1eaa",
+          "value": "ok.mobile.apps.operations"
+        },
+        {
+          "kind": "string",
+          "offset": "0x2f1eb2",
+          "value": "log.externalLog.upload"
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x2f1eba",
+          "value": [
+            "Ljtd;",
+            "toString",
+            "()Ljava/lang/String;"
+          ]
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x2f1ece",
+          "value": [
+            "Ljava/util/ArrayList;",
+            "<init>",
+            "()V"
+          ]
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x2f1ed6",
+          "value": [
+            "Ljava/util/ArrayList;",
+            "ensureCapacity",
+            "(I)V"
+          ]
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x2f1edc",
+          "value": [
+            "Ljava/util/ArrayList;",
+            "size",
+            "()I"
+          ]
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x2f1eea",
+          "value": [
+            "Ljava/util/ArrayList;",
+            "add",
+            "(Ljava/lang/Object;)Z"
+          ]
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x2f1ef2",
+          "value": [
+            "Ljava/util/ArrayList;",
+            "set",
+            "(ILjava/lang/Object;)Ljava/lang/Object;"
+          ]
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x2f1efc",
+          "value": [
+            "Letd;",
+            "a",
+            "()Lftd;"
+          ]
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x2f1f04",
+          "value": [
+            "Levo;",
+            "a",
+            "(La2;Lftd;)V"
+          ]
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x2f1f0a",
+          "value": [
+            "La2;",
+            "p",
+            "()V"
+          ]
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x2f1f10",
+          "value": [
+            "La2;",
+            "k",
+            "()V"
+          ]
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x2f1f1a",
+          "value": [
+            "Ljava/io/Reader;",
+            "close",
+            "()V"
+          ]
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x2f1f24",
+          "value": [
+            "Ljava/lang/Throwable;",
+            "addSuppressed",
+            "(Ljava/lang/Throwable;)V"
+          ]
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x2f1f32",
+          "value": [
+            "Ljava/lang/Exception;",
+            "<init>",
+            "(Ljava/lang/Throwable;)V"
+          ]
+        }
+      ],
+      "instruction_count": 67,
+      "method": [
+        "Lbtd;",
+        "f",
+        "(La2;)V"
+      ]
+    },
+    {
+      "code_offset": "0x248f20",
+      "dex": "classes3.dex",
+      "evidence": [
+        {
+          "kind": "string",
+          "offset": "0x248f34",
+          "value": "conversationId"
+        },
+        {
+          "kind": "switch",
+          "offset": "0x248f40",
+          "value": 1
+        },
+        {
+          "kind": "string",
+          "offset": "0x248f4a",
+          "value": "vchat.getConversationParams"
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x248f4e",
+          "value": [
+            "Lvpd;",
+            "<init>",
+            "(BLjava/lang/String;)V"
+          ]
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x248f5c",
+          "value": [
+            "Lvpd;",
+            "G",
+            "(Ljava/lang/String;Ljava/lang/String;)V"
+          ]
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x248f62",
+          "value": [
+            "Ljava/lang/Object;",
+            "<init>",
+            "()V"
+          ]
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x248f6c",
+          "value": [
+            "Lvpd;",
+            "n",
+            "(Ldea;)Lr41;"
+          ]
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x248f78",
+          "value": [
+            "Lvpd;",
+            "m",
+            "(Ldea;)Lweh;"
+          ]
+        },
+        {
+          "kind": "string",
+          "offset": "0x248f8a",
+          "value": "vchat.getLogUploadUrl"
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x248f8e",
+          "value": [
+            "Lvpd;",
+            "<init>",
+            "(BLjava/lang/String;)V"
+          ]
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x248fa0",
+          "value": [
+            "Lw09;",
+            "o",
+            "(Ljava/lang/String;Ljava/lang/String;)V"
+          ]
+        },
+        {
+          "kind": "string",
+          "offset": "0x248fa6",
+          "value": "webrtcPlatform"
+        },
+        {
+          "kind": "string",
+          "offset": "0x248faa",
+          "value": "ANDROID"
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x248fae",
+          "value": [
+            "Lw09;",
+            "o",
+            "(Ljava/lang/String;Ljava/lang/String;)V"
+          ]
+        },
+        {
+          "kind": "string",
+          "offset": "0x248fb4",
+          "value": "STATS"
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x248fbc",
+          "value": [
+            "Ljava/lang/String;",
+            "toLowerCase",
+            "(Ljava/util/Locale;)Ljava/lang/String;"
+          ]
+        },
+        {
+          "kind": "string",
+          "offset": "0x248fc4",
+          "value": "type"
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x248fc8",
+          "value": [
+            "Lw09;",
+            "o",
+            "(Ljava/lang/String;Ljava/lang/String;)V"
+          ]
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x248fd4",
+          "value": [
+            "Le51;",
+            "<init>",
+            "(B)V"
+          ]
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x248fda",
+          "value": [
+            "Ljava/lang/Object;",
+            "<init>",
+            "()V"
+          ]
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x248fe0",
+          "value": [
+            "Lvpd;",
+            "n",
+            "(Ldea;)Lr41;"
+          ]
+        },
+        {
+          "kind": "invoke",
+          "offset": "0x248fec",
+          "value": [
+            "Lvpd;",
+            "m",
+            "(Ldea;)Lweh;"
+          ]
+        }
+      ],
+      "instruction_count": 49,
+      "method": [
+        "Lvw8;",
+        "<init>",
+        "(BLjava/lang/String;)V"
+      ]
+    }
+  ],
+  "source_sha256": "4773087c0410cbbe58350b0099882ffbaa5cc0cd257a12c38a81e9d806a55629"
+}

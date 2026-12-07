@@ -1,0 +1,18 @@
+[
+  {
+    "id": "dps.account_init",
+    "mode": "void",
+    "purpose": "Dedicated DPS account startup; does not modify network routing or shared account initialization",
+    "review_note": "R4: inspected all direct invokes in this dedicated DPS startup method; no unrelated functional calls identified. Android runtime still untested.",
+    "risk": "Runtime untested; verify no side effects on account startup, network and notifications",
+    "status": "static_only"
+  },
+  {
+    "id": "dps.provider_init",
+    "mode": "false",
+    "purpose": "Secondary DPS provider startup (disabled in original manifest)",
+    "review_note": "R4: inspected all direct invokes in this dedicated DPS startup method; no unrelated functional calls identified. Android runtime still untested.",
+    "risk": "Runtime untested; verify no side effects on account startup, network and notifications",
+    "status": "static_only"
+  }
+]

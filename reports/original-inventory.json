@@ -1,0 +1,5847 @@
+{
+  "api_references": [
+    {
+      "api": [
+        "Landroid/provider/Settings$Secure;",
+        "getString",
+        "(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;"
+      ],
+      "dex": "classes.dex",
+      "method": [
+        "Lw7h;",
+        "v",
+        "(Lsqb;)Z"
+      ]
+    },
+    {
+      "api": [
+        "Landroid/provider/Settings$Secure;",
+        "getString",
+        "(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;"
+      ],
+      "dex": "classes.dex",
+      "method": [
+        "Lhbo;",
+        "H",
+        "(Landroid/content/Context;)Z"
+      ]
+    },
+    {
+      "api": [
+        "Landroid/provider/Settings$Secure;",
+        "getString",
+        "(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;"
+      ],
+      "dex": "classes.dex",
+      "method": [
+        "Lcgn;",
+        "g",
+        "(Landroid/app/Application;)V"
+      ]
+    },
+    {
+      "api": [
+        "Ljava/lang/Runtime;",
+        "exec",
+        "(Ljava/lang/String;)Ljava/lang/Process;"
+      ],
+      "dex": "classes.dex",
+      "method": [
+        "Lm2o;",
+        "<clinit>",
+        "()V"
+      ]
+    },
+    {
+      "api": [
+        "Ljava/lang/ProcessBuilder;",
+        "start",
+        "()Ljava/lang/Process;"
+      ],
+      "dex": "classes.dex",
+      "method": [
+        "Lq2e;",
+        "b",
+        "(Ldo5;)V"
+      ]
+    },
+    {
+      "api": [
+        "Ljava/lang/ProcessBuilder;",
+        "start",
+        "()Ljava/lang/Process;"
+      ],
+      "dex": "classes.dex",
+      "method": [
+        "Lq2e;",
+        "c",
+        "(Lj2e;Ljava/nio/file/Path;Ldo5;)V"
+      ]
+    },
+    {
+      "api": [
+        "Landroid/provider/Settings$Secure;",
+        "getString",
+        "(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;"
+      ],
+      "dex": "classes.dex",
+      "method": [
+        "Lrn6;",
+        "a",
+        "()Ljava/lang/String;"
+      ]
+    },
+    {
+      "api": [
+        "Landroid/os/Debug;",
+        "dumpHprofData",
+        "(Ljava/lang/String;)V"
+      ],
+      "dex": "classes.dex",
+      "method": [
+        "La89;",
+        "b",
+        "(Ljava/lang/String;)Z"
+      ]
+    },
+    {
+      "api": [
+        "Landroid/location/LocationManager;",
+        "getLastKnownLocation",
+        "(Ljava/lang/String;)Landroid/location/Location;"
+      ],
+      "dex": "classes2.dex",
+      "method": [
+        "Lbx;",
+        "L0",
+        "()I"
+      ]
+    },
+    {
+      "api": [
+        "Landroid/location/LocationManager;",
+        "getLastKnownLocation",
+        "(Ljava/lang/String;)Landroid/location/Location;"
+      ],
+      "dex": "classes2.dex",
+      "method": [
+        "Lbx;",
+        "L0",
+        "()I"
+      ]
+    },
+    {
+      "api": [
+        "Landroid/os/Debug;",
+        "dumpHprofData",
+        "(Ljava/lang/String;)V"
+      ],
+      "dex": "classes2.dex",
+      "method": [
+        "Lk18;",
+        "v",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ]
+    },
+    {
+      "api": [
+        "Landroid/content/pm/PackageManager;",
+        "getInstalledPackages",
+        "(I)Ljava/util/List;"
+      ],
+      "dex": "classes2.dex",
+      "method": [
+        "Ln16;",
+        "b",
+        "(Ldo5;)Ljava/lang/Object;"
+      ]
+    },
+    {
+      "api": [
+        "Landroid/provider/Settings$Secure;",
+        "getString",
+        "(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;"
+      ],
+      "dex": "classes2.dex",
+      "method": [
+        "Lrkd;",
+        "handleMessage",
+        "(Landroid/os/Message;)Z"
+      ]
+    },
+    {
+      "api": [
+        "Ljava/lang/Runtime;",
+        "exec",
+        "([Ljava/lang/String;)Ljava/lang/Process;"
+      ],
+      "dex": "classes2.dex",
+      "method": [
+        "Lum9;",
+        "v",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ]
+    },
+    {
+      "api": [
+        "Landroid/content/ClipboardManager;",
+        "getPrimaryClip",
+        "()Landroid/content/ClipData;"
+      ],
+      "dex": "classes2.dex",
+      "method": [
+        "Lxko;",
+        "e",
+        "(Ljx;I)Z"
+      ]
+    },
+    {
+      "api": [
+        "Landroid/content/ClipboardManager;",
+        "getPrimaryClip",
+        "()Landroid/content/ClipData;"
+      ],
+      "dex": "classes3.dex",
+      "method": [
+        "Ldp4;",
+        "c",
+        "(Landroid/content/Context;)Ljava/lang/CharSequence;"
+      ]
+    },
+    {
+      "api": [
+        "Landroid/webkit/WebView;",
+        "addJavascriptInterface",
+        "(Ljava/lang/Object;Ljava/lang/String;)V"
+      ],
+      "dex": "classes3.dex",
+      "method": [
+        "Lo3n;",
+        "b",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ]
+    },
+    {
+      "api": [
+        "Landroid/webkit/WebView;",
+        "addJavascriptInterface",
+        "(Ljava/lang/Object;Ljava/lang/String;)V"
+      ],
+      "dex": "classes3.dex",
+      "method": [
+        "Lo3n;",
+        "b",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ]
+    },
+    {
+      "api": [
+        "Landroid/webkit/WebView;",
+        "addJavascriptInterface",
+        "(Ljava/lang/Object;Ljava/lang/String;)V"
+      ],
+      "dex": "classes3.dex",
+      "method": [
+        "Lo3n;",
+        "b",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ]
+    },
+    {
+      "api": [
+        "Landroid/content/ClipboardManager;",
+        "getPrimaryClip",
+        "()Landroid/content/ClipData;"
+      ],
+      "dex": "classes3.dex",
+      "method": [
+        "Lq4c;",
+        "onTextContextMenuItem",
+        "(I)Z"
+      ]
+    },
+    {
+      "api": [
+        "Landroid/content/pm/PackageManager;",
+        "getInstalledPackages",
+        "(I)Ljava/util/List;"
+      ],
+      "dex": "classes3.dex",
+      "method": [
+        "Lvll;",
+        "v",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ]
+    },
+    {
+      "api": [
+        "Landroid/provider/Settings$Secure;",
+        "getString",
+        "(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;"
+      ],
+      "dex": "classes3.dex",
+      "method": [
+        "Lwc6;",
+        "a",
+        "()Ljava/lang/String;"
+      ]
+    }
+  ],
+  "limitations": "Indicators only. No runtime, native or data-flow proof.",
+  "references": [
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lvo8;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "CLIENT_TELEMETRY"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lvo8;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "CLIENT_NOTIFICATION_TELEMETRY"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lvo8;",
+        "Y",
+        "(ZLw18;Ljq8;)Z"
+      ],
+      "string": " which is not an existing directory. See https://issuetracker.google.com/issues/36918154"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lhx;",
+        "a",
+        "(Z)Lo3;"
+      ],
+      "string": "FirebaseAppInstanceIdProvider: firebase analytics is not available, use cached value '"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lgn5;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "HEAP_DUMP"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lagj;",
+        "e",
+        "(Landroid/content/ContextWrapper;)Lagj;"
+      ],
+      "string": "mytracker_prefs"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcgn;",
+        "H",
+        "(Ljava/lang/String;)V"
+      ],
+      "string": "[myTracker]"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcgn;",
+        "g",
+        "(Landroid/app/Application;)V"
+      ],
+      "string": "_mytracker_debug"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcgn;",
+        "r",
+        "(Ljava/lang/String;)V"
+      ],
+      "string": "[myTracker]"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcgn;",
+        "s",
+        "(Ljava/lang/String;Ljava/lang/Throwable;)V"
+      ],
+      "string": "[myTracker]"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcgn;",
+        "v",
+        "(Ljava/lang/String;)V"
+      ],
+      "string": "[myTracker]"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcgn;",
+        "w",
+        "(Ljava/lang/String;Ljava/lang/Throwable;)V"
+      ],
+      "string": "[myTracker]"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Ls80;",
+        "v",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "notifBuffer: handle analytics "
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lxy3;",
+        "v",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "handle mytracker link "
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfdd;",
+        "b",
+        "(Lr25;)V"
+      ],
+      "string": "ru.ok.tamtam.filecache.FileCacheControllerAnalyticsListener"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfdd;",
+        "b",
+        "(Lr25;)V"
+      ],
+      "string": "one.me.selfservice.analytics.SelfServiceAnalytics"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfdd;",
+        "b",
+        "(Lr25;)V"
+      ],
+      "string": "one.me.calls.impl.core.analytics.CallsStatsBackgroundTrigger"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfdd;",
+        "b",
+        "(Lr25;)V"
+      ],
+      "string": "one.me.login.analytics.AuthEventStats"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfdd;",
+        "b",
+        "(Lr25;)V"
+      ],
+      "string": "ru.ok.tamtam.android.notifications.messages.newpush.fcm.analytics.FcmAnalyticsDao"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfdd;",
+        "b",
+        "(Lr25;)V"
+      ],
+      "string": "one.me.sdk.vendor.AdvertisingIdManager"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfdd;",
+        "b",
+        "(Lr25;)V"
+      ],
+      "string": "one.me.messages.list.analytics.MessageClickableElementActionsStats"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfdd;",
+        "b",
+        "(Lr25;)V"
+      ],
+      "string": "one.me.sdk.media.player.analytics.VideoAnalyticsListener"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfdd;",
+        "b",
+        "(Lr25;)V"
+      ],
+      "string": "one.me.android.vendor.AppTracerCrashService"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfdd;",
+        "b",
+        "(Lr25;)V"
+      ],
+      "string": "one.me.android.media.analytics.AudioMessageAnalyticsListener"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfdd;",
+        "b",
+        "(Lr25;)V"
+      ],
+      "string": "one.me.settings.ringtone.RingtoneAnalyticsDelegate"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfdd;",
+        "b",
+        "(Lr25;)V"
+      ],
+      "string": "ru.ok.android.externcalls.sdk.events.AnalyticsEventListener"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfdd;",
+        "b",
+        "(Lr25;)V"
+      ],
+      "string": "one.me.messages.list.analytics.PromotedStats"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfdd;",
+        "b",
+        "(Lr25;)V"
+      ],
+      "string": "one.me.messages.list.analytics.TranscriptionAnalytics"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfdd;",
+        "b",
+        "(Lr25;)V"
+      ],
+      "string": "one.me.reachability.HostReachabilityChecker"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfdd;",
+        "b",
+        "(Lr25;)V"
+      ],
+      "string": "one.me.sdk.phoneutils.InputPhoneLogic"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfdd;",
+        "b",
+        "(Lr25;)V"
+      ],
+      "string": "one.me.settings.media.autosave.analytics.AutoSaveMediaStats"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfdd;",
+        "b",
+        "(Lr25;)V"
+      ],
+      "string": "ru.ok.tamtam.android.notifications.messages.tracker.NotificationsAnalytics"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfdd;",
+        "b",
+        "(Lr25;)V"
+      ],
+      "string": "one.me.calls.impl.statistics.perf.CallRingtoneAnalyticsRegistrar"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfdd;",
+        "b",
+        "(Lr25;)V"
+      ],
+      "string": "ru.ok.tamtam.stats.Analytics"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfdd;",
+        "b",
+        "(Lr25;)V"
+      ],
+      "string": "one.me.calls.analytics.CallsNotificationsTracker"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfdd;",
+        "b",
+        "(Lr25;)V"
+      ],
+      "string": "one.me.sdk.media.player.analytics.ProcessTrackerListener"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfdd;",
+        "b",
+        "(Lr25;)V"
+      ],
+      "string": "one.me.profile.telemetry.OrganizationStats"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfdd;",
+        "b",
+        "(Lr25;)V"
+      ],
+      "string": "one.me.calls.impl.statistics.perf.CallFsiAnalyticsRegistrar"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfdd;",
+        "b",
+        "(Lr25;)V"
+      ],
+      "string": "one.me.sdk.vendor.AdvertisingIdProvider"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfdd;",
+        "b",
+        "(Lr25;)V"
+      ],
+      "string": "one.me.calls.analytics.CallSdkAnalyticsDelegate"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfdd;",
+        "b",
+        "(Lr25;)V"
+      ],
+      "string": "one.me.android.tasks.HostReachabilityTask"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfdd;",
+        "b",
+        "(Lr25;)V"
+      ],
+      "string": "one.me.calls.impl.core.provider.CallsAnalyticsUploadConfigProvider"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfdd;",
+        "b",
+        "(Lr25;)V"
+      ],
+      "string": "ru.ok.tamtam.upload.AnalyticsAttachUploadResultConsumer"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfdd;",
+        "b",
+        "(Lr25;)V"
+      ],
+      "string": "ru.ok.tamtam.stats.AnalyticsEventEnricher"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lmo7;",
+        "w1",
+        "()V"
+      ],
+      "string": "'\nSee https://developer.android.com/guide/topics/media/issues/player-accessed-on-wrong-thread"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lll3;",
+        "b",
+        "(ILjava/lang/String;Ljava/lang/Throwable;)V"
+      ],
+      "string": "OneMeMyTracker"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lta6;",
+        "b",
+        "(JIZZJ[B)Z"
+      ],
+      "string": "MyTrackerRepository: maximum count of event timestamps is exceeded, remove oldest timestamps, count: "
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lta6;",
+        "b",
+        "(JIZZJ[B)Z"
+      ],
+      "string": "MyTrackerRepository: event timestamps count: "
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lta6;",
+        "b",
+        "(JIZZJ[B)Z"
+      ],
+      "string": "MyTrackerRepository: aggregate "
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lta6;",
+        "b",
+        "(JIZZJ[B)Z"
+      ],
+      "string": "MyTrackerRepository: insert "
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lta6;",
+        "b",
+        "(JIZZJ[B)Z"
+      ],
+      "string": "MyTrackerRepository error: event insertion failed, type: "
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lta6;",
+        "b",
+        "(JIZZJ[B)Z"
+      ],
+      "string": "MyTrackerRepository: maximum count of mini-app custom events is exceeded, event has been skipped"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lta6;",
+        "c",
+        "(J)V"
+      ],
+      "string": "MyTrackerRepository error: "
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lyh;",
+        "v",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "initialize: advertisingId="
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lyh;",
+        "v",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "initialize: failed to fetch advertisingId"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lrpc;",
+        "a",
+        "(Lio8;)V"
+      ],
+      "string": "CREATE TABLE IF NOT EXISTS `perf_snapshots` (\n    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,\n    `sliceTime` INTEGER NOT NULL,\n    `payload` BLOB NOT NULL,\n    `type` INTEGER NOT NULL\n)"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lrpc;",
+        "a",
+        "(Lio8;)V"
+      ],
+      "string": "CREATE INDEX IF NOT EXISTS `index_perf_snapshots_type_sliceTime`\nON `perf_snapshots` (`type`)"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lrpc;",
+        "a",
+        "(Lio8;)V"
+      ],
+      "string": "INSERT INTO `perf_snapshots` (`id`, `sliceTime`, `payload`, `type`)\nSELECT `id`, `sliceTime`, `payload`, 1\nFROM `battery`"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcqc;",
+        "a",
+        "(Lio8;)V"
+      ],
+      "string": "DROP TABLE fcm_notifications_analytics"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcqc;",
+        "a",
+        "(Lio8;)V"
+      ],
+      "string": "ALTER TABLE fcm_notifications_analytics_new RENAME TO fcm_notifications_analytics"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Ly5e;",
+        "b",
+        "(Lbsh;)V"
+      ],
+      "string": "ALTER TABLE `notifications_tracker_messages` ADD COLUMN `socket_drop_analytics_sent` INTEGER NOT NULL DEFAULT 0"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lb6e;",
+        "z",
+        "(Lbsh;)Lblh;"
+      ],
+      "string": "analytics_status"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lb6e;",
+        "z",
+        "(Lbsh;)Lblh;"
+      ],
+      "string": "analytics_status"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lb6e;",
+        "z",
+        "(Lbsh;)Lblh;"
+      ],
+      "string": "fcm_notifications_analytics"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lb6e;",
+        "z",
+        "(Lbsh;)Lblh;"
+      ],
+      "string": "fcm_notifications_analytics"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lb6e;",
+        "z",
+        "(Lbsh;)Lblh;"
+      ],
+      "string": "fcm_notifications_analytics(ru.ok.tamtam.android.notifications.messages.newpush.fcm.analytics.model.FcmAnalyticsEntryDb).\n Expected:\n"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lb6e;",
+        "z",
+        "(Lbsh;)Lblh;"
+      ],
+      "string": "show_analytics_sent"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lb6e;",
+        "z",
+        "(Lbsh;)Lblh;"
+      ],
+      "string": "show_analytics_sent"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lb6e;",
+        "z",
+        "(Lbsh;)Lblh;"
+      ],
+      "string": "socket_drop_analytics_sent"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lb6e;",
+        "z",
+        "(Lbsh;)Lblh;"
+      ],
+      "string": "socket_drop_analytics_sent"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lb6e;",
+        "z",
+        "(Lbsh;)Lblh;"
+      ],
+      "string": "call_notifications_analytics"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lb6e;",
+        "z",
+        "(Lbsh;)Lblh;"
+      ],
+      "string": "call_notifications_analytics"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lb6e;",
+        "z",
+        "(Lbsh;)Lblh;"
+      ],
+      "string": "call_notifications_analytics(one.me.calls.database.entity.CallAnalyticsEntryDb).\n Expected:\n"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lb6e;",
+        "z",
+        "(Lbsh;)Lblh;"
+      ],
+      "string": "index_perf_snapshots_type"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lb6e;",
+        "z",
+        "(Lbsh;)Lblh;"
+      ],
+      "string": "perf_snapshots"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lb6e;",
+        "z",
+        "(Lbsh;)Lblh;"
+      ],
+      "string": "perf_snapshots"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lb6e;",
+        "z",
+        "(Lbsh;)Lblh;"
+      ],
+      "string": "perf_snapshots(one.me.sdk.statistics.perf.database.snapshots.SnapshotEntity).\n Expected:\n"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lb6e;",
+        "a",
+        "(Lbsh;)V"
+      ],
+      "string": "CREATE TABLE IF NOT EXISTS `perf_snapshots` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `sliceTime` INTEGER NOT NULL, `payload` BLOB NOT NULL, `type` INTEGER NOT NULL)"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lb6e;",
+        "a",
+        "(Lbsh;)V"
+      ],
+      "string": "CREATE INDEX IF NOT EXISTS `index_perf_snapshots_type` ON `perf_snapshots` (`type`)"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lb6e;",
+        "b",
+        "(Lbsh;)V"
+      ],
+      "string": "DROP TABLE IF EXISTS `fcm_notifications_analytics`"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lb6e;",
+        "b",
+        "(Lbsh;)V"
+      ],
+      "string": "DROP TABLE IF EXISTS `call_notifications_analytics`"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lb6e;",
+        "b",
+        "(Lbsh;)V"
+      ],
+      "string": "DROP TABLE IF EXISTS `perf_snapshots`"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lyp;",
+        "l",
+        "()Ljava/lang/String;"
+      ],
+      "string": "INSERT OR IGNORE INTO `notifications_tracker_messages` (`message_id`,`time`,`push_source`,`drop_reason`,`push_type`,`show_analytics_sent`,`socket_drop_analytics_sent`,`chat_id`,`post_id`) VALUES (?,?,?,?,?,?,?,?,?)"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lci8;",
+        "run",
+        "()V"
+      ],
+      "string": "WorkManager can't be accessed from direct boot, because credential encrypted storage isn't accessible.\nDon't access or initialise WorkManager from directAware components. See https://developer.android.com/training/articles/direct-boot"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/android/installreferrer/api/InstallReferrerClientImpl;",
+        "endConnection",
+        "()V"
+      ],
+      "string": "InstallReferrerClient"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/android/installreferrer/api/InstallReferrerClientImpl;",
+        "getInstallReferrer",
+        "()Lcom/android/installreferrer/api/ReferrerDetails;"
+      ],
+      "string": "InstallReferrerClient"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/android/installreferrer/api/InstallReferrerClientImpl;",
+        "getInstallReferrer",
+        "()Lcom/android/installreferrer/api/ReferrerDetails;"
+      ],
+      "string": "RemoteException getting install referrer information"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/android/installreferrer/api/InstallReferrerClientImpl;",
+        "startConnection",
+        "(Lcom/android/installreferrer/api/InstallReferrerStateListener;)V"
+      ],
+      "string": "InstallReferrerClient"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/android/installreferrer/api/InstallReferrerClientImpl;",
+        "startConnection",
+        "(Lcom/android/installreferrer/api/InstallReferrerStateListener;)V"
+      ],
+      "string": "Starting install referrer service setup."
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/android/installreferrer/api/InstallReferrerClientImpl;",
+        "startConnection",
+        "(Lcom/android/installreferrer/api/InstallReferrerStateListener;)V"
+      ],
+      "string": "com.google.android.finsky.BIND_GET_INSTALL_REFERRER_SERVICE"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/android/installreferrer/api/InstallReferrerClientImpl;",
+        "startConnection",
+        "(Lcom/android/installreferrer/api/InstallReferrerStateListener;)V"
+      ],
+      "string": "com.google.android.finsky.externalreferrer.GetInstallReferrerService"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/android/installreferrer/api/InstallReferrerClientImpl;",
+        "startConnection",
+        "(Lcom/android/installreferrer/api/InstallReferrerStateListener;)V"
+      ],
+      "string": "Install Referrer service unavailable on device."
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lx45;",
+        "f",
+        "(Ljava/lang/String;Landroid/app/Application;)Lx45;"
+      ],
+      "string": "mytracker_"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lx45;",
+        "f",
+        "(Ljava/lang/String;Landroid/app/Application;)Lx45;"
+      ],
+      "string": "MyTrackerDatabase error: can't open database"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lx45;",
+        "f",
+        "(Ljava/lang/String;Landroid/app/Application;)Lx45;"
+      ],
+      "string": "MyTrackerDatabase error: exception occurred while initialization database"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/google/android/gms/ads/identifier/AdvertisingIdClient;",
+        "getAdvertisingIdInfo",
+        "(Landroid/content/Context;)Lcom/google/android/gms/ads/identifier/AdvertisingIdClient$Info;"
+      ],
+      "string": "AdvertisingIdClient"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/google/android/gms/ads/identifier/AdvertisingIdClient;",
+        "getAdvertisingIdInfo",
+        "(Landroid/content/Context;)Lcom/google/android/gms/ads/identifier/AdvertisingIdClient$Info;"
+      ],
+      "string": "Creating AdvertisingIdClient"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/google/android/gms/ads/identifier/AdvertisingIdClient;",
+        "getAdvertisingIdInfo",
+        "(Landroid/content/Context;)Lcom/google/android/gms/ads/identifier/AdvertisingIdClient$Info;"
+      ],
+      "string": "AdvertisingIdClient"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/google/android/gms/ads/identifier/AdvertisingIdClient;",
+        "getAdvertisingIdInfo",
+        "(Landroid/content/Context;)Lcom/google/android/gms/ads/identifier/AdvertisingIdClient$Info;"
+      ],
+      "string": "AdvertisingIdClient already created."
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/google/android/gms/ads/identifier/AdvertisingIdClient;",
+        "getAdvertisingIdInfo",
+        "(Landroid/content/Context;)Lcom/google/android/gms/ads/identifier/AdvertisingIdClient$Info;"
+      ],
+      "string": "AdvertisingIdClient"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/google/android/gms/ads/identifier/AdvertisingIdClient;",
+        "getIsAdIdFakeForDebugLogging",
+        "(Landroid/content/Context;)Z"
+      ],
+      "string": "AdvertisingIdClient"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/google/android/gms/ads/identifier/AdvertisingIdClient;",
+        "zzf",
+        "(I)Lcom/google/android/gms/ads/identifier/AdvertisingIdClient$Info;"
+      ],
+      "string": "AdvertisingIdClient"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/google/android/gms/ads/identifier/AdvertisingIdClient;",
+        "zza",
+        "()V"
+      ],
+      "string": "AdvertisingIdClient"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/google/android/gms/ads/identifier/AdvertisingIdClient;",
+        "zza",
+        "()V"
+      ],
+      "string": "AdvertisingIdClient unbindService failed."
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/google/android/gms/ads/identifier/AdvertisingIdClient;",
+        "zzd",
+        "()V"
+      ],
+      "string": "AdvertisingIdClient"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/google/android/gms/ads/identifier/AdvertisingIdClient;",
+        "zzd",
+        "()V"
+      ],
+      "string": "AdvertisingIdClient is not bounded. Starting to bind it..."
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/google/android/gms/ads/identifier/AdvertisingIdClient;",
+        "zzd",
+        "()V"
+      ],
+      "string": "AdvertisingIdClient"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/google/android/gms/ads/identifier/AdvertisingIdClient;",
+        "zzd",
+        "()V"
+      ],
+      "string": "AdvertisingIdClient is bounded"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/google/android/gms/ads/identifier/AdvertisingIdClient;",
+        "zzd",
+        "()V"
+      ],
+      "string": "AdvertisingIdClient cannot reconnect."
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/google/android/gms/ads/identifier/AdvertisingIdClient;",
+        "zzd",
+        "()V"
+      ],
+      "string": "AdvertisingIdClient cannot reconnect."
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/google/android/gms/ads/identifier/AdvertisingIdClient;",
+        "zze",
+        "(Lcom/google/android/gms/ads/identifier/AdvertisingIdClient$Info;ZFJLjava/lang/String;Ljava/lang/Throwable;)Z"
+      ],
+      "string": "AdvertisingIdClient"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/google/android/gms/ads/identifier/zzd;",
+        "zzb",
+        "(Lcom/google/android/gms/ads/identifier/zzd;JLjava/lang/Exception;)V"
+      ],
+      "string": "AdvertisingIdClient"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/google/android/gms/ads/identifier/zzd;",
+        "zzc",
+        "(IIJJI)V"
+      ],
+      "string": "AdvertisingIdClient"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lp8o;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "ClientTelemetry.API"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lq8o;",
+        "a",
+        "(Landroid/os/IBinder;)Landroid/os/IInterface;"
+      ],
+      "string": "com.google.android.gms.common.internal.service.IClientTelemetryService"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lq8o;",
+        "i",
+        "()Ljava/lang/String;"
+      ],
+      "string": "com.google.android.gms.common.internal.service.IClientTelemetryService"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lq8o;",
+        "j",
+        "()Ljava/lang/String;"
+      ],
+      "string": "com.google.android.gms.common.telemetry.service.START"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/my/tracker/MyTracker;",
+        "a",
+        "()V"
+      ],
+      "string": "com.my.tracker.applifecycle.MyTrackerAppLifecycle"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/my/tracker/MyTracker;",
+        "a",
+        "()V"
+      ],
+      "string": "com.my.tracker.ads.MyTrackerAds"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/my/tracker/MyTracker;",
+        "a",
+        "()V"
+      ],
+      "string": "com.my.tracker.antifraud.MyTrackerAntifraud"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/my/tracker/MyTracker;",
+        "a",
+        "()V"
+      ],
+      "string": "com.my.tracker.environment.MyTrackerEnvironment"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/my/tracker/MyTracker;",
+        "a",
+        "()V"
+      ],
+      "string": "com.my.tracker.game.MyTrackerGame"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/my/tracker/MyTracker;",
+        "a",
+        "()V"
+      ],
+      "string": "com.my.tracker.miniapps.MyTrackerMiniApps"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/my/tracker/MyTracker;",
+        "a",
+        "()V"
+      ],
+      "string": "com.my.tracker.purchase.MyTrackerPurchase"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/my/tracker/MyTracker;",
+        "a",
+        "()V"
+      ],
+      "string": "com.my.tracker.remoteconfig.MyTrackerRemoteConfig"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/my/tracker/MyTracker;",
+        "a",
+        "()V"
+      ],
+      "string": "com.my.tracker.timespent.MyTrackerTimespent"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/my/tracker/MyTracker;",
+        "a",
+        "()V"
+      ],
+      "string": "com.my.tracker.userlifecycle.MyTrackerUserLifecycle"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/my/tracker/MyTracker;",
+        "a",
+        "(Ljava/lang/String;JLjava/util/Map;Ldh7;)V"
+      ],
+      "string": "MyTracker hasn't been initialized yet. You should call MyTracker.initTracker() method first"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/my/tracker/MyTracker;",
+        "a",
+        "(Ljava/lang/String;JLjava/util/Map;Ldh7;)V"
+      ],
+      "string": "MyTrackerRepository error: event serialization failed, type: custom"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/my/tracker/MyTracker;",
+        "a",
+        "(Ljava/lang/String;JLjava/util/Map;Ldh7;)V"
+      ],
+      "string": "MyTrackerRepository: skipped custom events count: "
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/my/tracker/MyTracker;",
+        "a",
+        "(Ljava/lang/String;JLjava/util/Map;Ldh7;)V"
+      ],
+      "string": "MyTrackerRepository: maximum count of custom events is exceeded, event has been skipped"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/my/tracker/MyTracker;",
+        "a",
+        "(Ljava/lang/String;JLjava/util/Map;Ldh7;)V"
+      ],
+      "string": "MyTrackerRepository error: event insertion failed, type: 6"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/my/tracker/MyTracker;",
+        "a",
+        "(Ljava/util/concurrent/Semaphore;Landroid/app/Application;Lo7l;Lrln;Le0o;Lskn;Lz3o;Lbmn;)V"
+      ],
+      "string": "MyTrackerRepository error: failed to create MyTrackerRepository instance"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/my/tracker/MyTracker;",
+        "a",
+        "(Ljava/util/concurrent/Semaphore;Landroid/app/Application;Lo7l;Lrln;Le0o;Lskn;Lz3o;Lbmn;)V"
+      ],
+      "string": "MyTracker error: repository is null"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/my/tracker/MyTracker;",
+        "a",
+        "(Ljava/util/concurrent/Semaphore;Landroid/app/Application;Lo7l;Lrln;Le0o;Lskn;Lz3o;Lbmn;)V"
+      ],
+      "string": "MyTracker init failed, version: "
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/my/tracker/MyTracker;",
+        "flush",
+        "()V"
+      ],
+      "string": "MyTracker hasn't been initialized yet. You should call MyTracker.initTracker() method first"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/my/tracker/MyTracker;",
+        "handleDeeplink",
+        "(Landroid/content/Intent;)Ljava/lang/String;"
+      ],
+      "string": "MyTracker hasn't been initialized yet. You should call MyTracker.initTracker() method first. InitState="
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/my/tracker/MyTracker;",
+        "handleDeeplink",
+        "(Landroid/content/Intent;)Ljava/lang/String;"
+      ],
+      "string": "MyTracker hasn't been initialized yet. You should call MyTracker.initTracker() method first. engine is null"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/my/tracker/MyTracker;",
+        "initTracker",
+        "(Ljava/lang/String;Landroid/app/Application;)V"
+      ],
+      "string": "MyTracker init OK, version: "
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/my/tracker/MyTracker;",
+        "initTracker",
+        "(Ljava/lang/String;Landroid/app/Application;)V"
+      ],
+      "string": "MyTracker is initialized with id: "
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/my/tracker/MyTracker;",
+        "initTracker",
+        "(Ljava/lang/String;Landroid/app/Application;)V"
+      ],
+      "string": "MyTracker initialization failed: id can't be empty"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/my/tracker/MyTracker;",
+        "initTracker",
+        "(Ljava/lang/String;Landroid/app/Application;)V"
+      ],
+      "string": "MyTracker has already been initialized"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/my/tracker/MyTracker;",
+        "trackEvent",
+        "(Ljava/lang/String;Ljava/util/Map;)V"
+      ],
+      "string": "MyTracker hasn't been initialized yet. You should call MyTracker.initTracker() method first"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/my/tracker/MyTrackerConfig;",
+        "setProxyHost",
+        "(Ljava/lang/String;)Lcom/my/tracker/MyTrackerConfig;"
+      ],
+      "string": "tracker-api.vk-analytics.ru"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/my/tracker/MyTrackerConfig;",
+        "setProxyHost",
+        "(Ljava/lang/String;)Lcom/my/tracker/MyTrackerConfig;"
+      ],
+      "string": "setProxyHost: reset proxy host to default = tracker-api.vk-analytics.ru"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/my/tracker/MyTrackerConfig;",
+        "setProxyHost",
+        "(Ljava/lang/String;)Lcom/my/tracker/MyTrackerConfig;"
+      ],
+      "string": " (reason: invalid url), using default = tracker-api.vk-analytics.ru,\norig error = "
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/my/tracker/applifecycle/MyTrackerAppLifecycle;",
+        "a",
+        "(Landroid/app/Activity;Lo0l;Ldh7;)V"
+      ],
+      "string": "MyTracker hasn't been initialized yet. You should call MyTracker.initTracker() method first"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/my/tracker/applifecycle/MyTrackerAppLifecycle;",
+        "trackLaunchManually",
+        "(Landroid/app/Activity;)V"
+      ],
+      "string": "MyTracker hasn't been initialized yet. You should call MyTracker.initTracker() method first"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Liln;",
+        "a",
+        "(Lakn;)V"
+      ],
+      "string": "ReferrerHandler: InstallReferrerClient is null"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Liln;",
+        "a",
+        "(Lakn;)V"
+      ],
+      "string": "ReferrerHandler: error occurred while connection InstallReferrerClient"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lakn;",
+        "onInstallReferrerServiceDisconnected",
+        "()V"
+      ],
+      "string": "ReferrerHandler: install referrer service is disconnected. Connection attempts: "
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lakn;",
+        "onInstallReferrerSetupFinished",
+        "(I)V"
+      ],
+      "string": "ReferrerHandler: install referrer setup is finished"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lakn;",
+        "onInstallReferrerSetupFinished",
+        "(I)V"
+      ],
+      "string": "ReferrerHandler: InstallReferrerResponse code: "
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lakn;",
+        "onInstallReferrerSetupFinished",
+        "(I)V"
+      ],
+      "string": "ReferrerHandler: install referrer client is null"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lakn;",
+        "onInstallReferrerSetupFinished",
+        "(I)V"
+      ],
+      "string": "ReferrerHandler: retrieving install referrer"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lakn;",
+        "onInstallReferrerSetupFinished",
+        "(I)V"
+      ],
+      "string": "ReferrerHandler: error occurred while retrieving install referrer"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lspn;",
+        "a",
+        "()V"
+      ],
+      "string": "HuaweiReferrerHandler: initialize InstallReferrerClient"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lspn;",
+        "a",
+        "()V"
+      ],
+      "string": "HuaweiReferrerHandler: InstallReferrerClient is not found"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lspn;",
+        "a",
+        "()V"
+      ],
+      "string": "HuaweiReferrerHandler: error occurred while initialization InstallReferrerClient"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lspn;",
+        "b",
+        "(Lcom/huawei/hms/ads/installreferrer/api/InstallReferrerStateListener;)V"
+      ],
+      "string": "HuaweiReferrerHandler: InstallReferrerClient is null"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lspn;",
+        "b",
+        "(Lcom/huawei/hms/ads/installreferrer/api/InstallReferrerStateListener;)V"
+      ],
+      "string": "HuaweiReferrerHandler: error occurred while connection InstallReferrerClient"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lw4d;",
+        "a",
+        "(Lrln;)V"
+      ],
+      "string": "MyTracker error: module "
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lw4d;",
+        "b",
+        "(Lzpn;Lskn;)V"
+      ],
+      "string": "MyTracker error: module "
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lw4d;",
+        "c",
+        "(Ljava/lang/String;Lee5;Ls4d;)V"
+      ],
+      "string": "MyTracker error: too late init, ignore module "
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lw4d;",
+        "c",
+        "(Ljava/lang/String;Lee5;Ls4d;)V"
+      ],
+      "string": "MyTracker error: too late init, ignore module "
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lo7l;",
+        "<init>",
+        "()V"
+      ],
+      "string": "tracker-api.vk-analytics.ru"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lrln;",
+        "b",
+        "(Ldh7;Ly45;)V"
+      ],
+      "string": "MyTrackerRepository error: "
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lrln;",
+        "b",
+        "(Ldh7;Ly45;)V"
+      ],
+      "string": "MyTracker: unexpected engineCore - "
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lzpn;",
+        "c",
+        "()V"
+      ],
+      "string": "MyTracker: no network connection"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lzpn;",
+        "c",
+        "()V"
+      ],
+      "string": "MyTrackerRepository error: "
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lzpn;",
+        "c",
+        "()V"
+      ],
+      "string": "MyTrackerEngine error: iterator is null"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lzpn;",
+        "c",
+        "()V"
+      ],
+      "string": "MyTrackerEngine error: "
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lzpn;",
+        "e",
+        "(Ljava/lang/String;)V"
+      ],
+      "string": "https://tracker-api.vk-analytics.ru/?"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lzpn;",
+        "f",
+        "(JIZZJLch7;)V"
+      ],
+      "string": "MyTrackerRepository error: event serialization failed, type: "
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "La5o;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "com.google.firebase.analytics.FirebaseAnalytics"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "La5o;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "FirebaseHelper: FirebaseAnalytics is not found"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "La5o;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "FirebaseHelper: error occurred while working with FirebaseAnalytics"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/my/tracker/userlifecycle/MyTrackerUserLifecycle;",
+        "trackInviteEvent",
+        "(Ljava/util/Map;)V"
+      ],
+      "string": "MyTracker hasn't been initialized yet. You should call MyTracker.initTracker() method first"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/my/tracker/userlifecycle/MyTrackerUserLifecycle;",
+        "trackLoginEvent",
+        "(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V"
+      ],
+      "string": "MyTracker hasn't been initialized yet. You should call MyTracker.initTracker() method first"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lcom/my/tracker/userlifecycle/MyTrackerUserLifecycle;",
+        "trackRegistrationEvent",
+        "(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V"
+      ],
+      "string": "MyTracker hasn't been initialized yet. You should call MyTracker.initTracker() method first"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lyfg;",
+        "f",
+        "()Lyfa;"
+      ],
+      "string": "Kotlin reflection is not yet supported for synthetic Java properties. Please follow/upvote https://youtrack.jetbrains.com/issue/KT-55980"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lone/me/android/DailyAnalyticsWorker;",
+        "e",
+        "()Ldta;"
+      ],
+      "string": "one.me.android.DailyAnalyticsWorker"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lone/me/android/OneMeApplication;",
+        "attachBaseContext",
+        "(Landroid/content/Context;)V"
+      ],
+      "string": "HostReachabilityChecker"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lone/me/android/OneMeApplication;",
+        "attachBaseContext",
+        "(Landroid/content/Context;)V"
+      ],
+      "string": "OneLog"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lstd;",
+        "b",
+        "()V"
+      ],
+      "string": "AppTracerCrashService"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lstd;",
+        "b",
+        "()V"
+      ],
+      "string": "Mytracker"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lstd;",
+        "c",
+        "()V"
+      ],
+      "string": "DailyAnalytics"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lstd;",
+        "c",
+        "()V"
+      ],
+      "string": "HostReachabilityTask"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lc6e;",
+        "b",
+        "(Lm5;)Ljava/lang/Object;"
+      ],
+      "string": "perf-metrics"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Ly6;",
+        "v",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "GET_INSTALL_REFERRER"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lhmh;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "ru.ok.android.externcalls.analytics.internal.upload.UploadWorker"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lhmh;",
+        "a",
+        "(Landroid/content/Context;Ljava/lang/String;Landroidx/work/WorkerParameters;)Leta;"
+      ],
+      "string": "ru.ok.messages.analytics.DailyAnalyticsWorker"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lg4d;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "https://api.mycdn.me"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Latd;",
+        "<init>",
+        "(Lhyl;Lrn6;Ljava/util/concurrent/ExecutorService;Lcxa;Lvt5;Ljhm;Lj4d;Lfif;Lot6;)V"
+      ],
+      "string": "https://api.mycdn.me"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Latd;",
+        "<init>",
+        "(Lhyl;Lrn6;Ljava/util/concurrent/ExecutorService;Lcxa;Lvt5;Ljhm;Lj4d;Lfif;Lot6;)V"
+      ],
+      "string": "https://api2.ok.ru"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Latd;",
+        "<init>",
+        "(Lhyl;Lrn6;Ljava/util/concurrent/ExecutorService;Lcxa;Lvt5;Ljhm;Lj4d;Lfif;Lot6;)V"
+      ],
+      "string": "OneLogger initialized!!!!!"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Latd;",
+        "<init>",
+        "(Lhyl;Lrn6;Ljava/util/concurrent/ExecutorService;Lcxa;Lvt5;Ljhm;Lj4d;Lfif;Lot6;)V"
+      ],
+      "string": "OneLogger was initialized later."
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lb5d;",
+        "a",
+        "(Landroid/app/Application;Lfu5;Loia;Ld1i;)V"
+      ],
+      "string": "fail to fetch mytracker instance id"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lz0e;",
+        "v",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "https://st.max.ru/emojis_sprites/emoji_sprite_"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Li3e;",
+        "b",
+        "(Ljava/lang/CharSequence;ZZZZLjava/util/List;ZZ)Ljava/lang/CharSequence;"
+      ],
+      "string": "http://"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Li3e;",
+        "b",
+        "(Ljava/lang/CharSequence;ZZZZLjava/util/List;ZZ)Ljava/lang/CharSequence;"
+      ],
+      "string": "https://"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lhy0;",
+        "a",
+        "(Lfu5;Lvd9;)V"
+      ],
+      "string": "reachabilityCheck: push="
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lhy0;",
+        "a",
+        "(Lfu5;Lvd9;)V"
+      ],
+      "string": "reachabilityCheck: ENTERING foreground"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lhy0;",
+        "a",
+        "(Lfu5;Lvd9;)V"
+      ],
+      "string": "reachabilityCheck: EXITING foreground (if active)"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lhy0;",
+        "a",
+        "(Lfu5;Lvd9;)V"
+      ],
+      "string": "reachabilityCheck"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lhy0;",
+        "c",
+        "(Ldo5;)Ljava/lang/Object;"
+      ],
+      "string": "handleBackground: fgs fix enabled, skip service start and reachability check"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lhy0;",
+        "g",
+        "(Ldo5;)Ljava/lang/Object;"
+      ],
+      "string": "reachabilityCheck: fail by timeout, keeping current state"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lgb0;",
+        "v",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "observe: checking reachability..."
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lone/me/chats/list/ChatsListWidget;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "chatsListRecyclerViewAnalyticsListener"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lone/me/chats/list/ChatsListWidget;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "getChatsListRecyclerViewAnalyticsListener()Lone/me/chats/list/ChatsListRecyclerViewAnalyticsListener;"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lpr9;",
+        "d",
+        "(Ljava/lang/Integer;)V"
+      ],
+      "string": "Early return in sendAnalytics cuz of currentCondition is null"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lpr9;",
+        "d",
+        "(Ljava/lang/Integer;)V"
+      ],
+      "string": "Early return in sendAnalytics cuz of currentCondition == InAppReviewConditionKey.PARTICIPATED_IN_CALL"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lpra;",
+        "c",
+        "(JJLjava/lang/String;Z)Ljava/lang/String;"
+      ],
+      "string": "https://max.ru/"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lpra;",
+        "g",
+        "(Landroid/net/Uri;)Landroid/net/Uri;"
+      ],
+      "string": "https://"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lv5e;",
+        "v",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "fail to clear fcmAnalyticsDao"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lx5e;",
+        "b",
+        "(Lbsh;)V"
+      ],
+      "string": "ALTER TABLE `fcm_notifications_analytics` ADD COLUMN `event_key` TEXT DEFAULT NULL"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lx5e;",
+        "b",
+        "(Lbsh;)V"
+      ],
+      "string": "ALTER TABLE `notifications_tracker_messages` ADD COLUMN `show_analytics_sent` INTEGER NOT NULL DEFAULT 0"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lupc;",
+        "b",
+        "(Lbsh;)V"
+      ],
+      "string": "INSERT INTO `_notifications_tracker_messages`(`chat_id`,`message_id`,`time`,`drop_reason`,`push_type`,`show_analytics_sent`) SELECT `chat_id`,`message_id`,`time`,`drop_reason`,`push_type`,`show_analytics_sent` FROM `notifications_tracker_messages`"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lone/me/sdk/database/OneMeRoomDatabase_Impl;",
+        "f",
+        "()Lp4a;"
+      ],
+      "string": "fcm_notifications_analytics"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lone/me/sdk/database/OneMeRoomDatabase_Impl;",
+        "f",
+        "()Lp4a;"
+      ],
+      "string": "call_notifications_analytics"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lone/me/sdk/database/OneMeRoomDatabase_Impl;",
+        "f",
+        "()Lp4a;"
+      ],
+      "string": "perf_snapshots"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lq2e;",
+        "b",
+        "(Ldo5;)V"
+      ],
+      "string": "OneMeLogcatLogger"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lq2e;",
+        "b",
+        "(Ldo5;)V"
+      ],
+      "string": "logcat"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lq2e;",
+        "c",
+        "(Lj2e;Ljava/nio/file/Path;Ldo5;)V"
+      ],
+      "string": "logcat"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lu2e;",
+        "h",
+        "(Lw48;Lq88;ILyza;Ltz;Lb7;)V"
+      ],
+      "string": "LOGCAT"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lot6;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "https://common.dot.dns.yandex.net/dns-query"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lot6;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "https://dns.google/dns-query"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lot6;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "https://cloudflare-dns.com/dns-query"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfif;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "android-use-logcat-logger"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfif;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "androidUseLogcatLogger()Lone/me/sdk/prefs/PmsProperty;"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfif;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "mytracker-enabled"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfif;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "mytrackerEnabled()Lone/me/sdk/prefs/PmsProperty;"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfif;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "analytics-enabled"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfif;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "analyticsEnabled()Lone/me/sdk/prefs/PmsProperty;"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfif;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "mytracker-log-level"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfif;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "mytrackerLogLevel()Lone/me/sdk/prefs/PmsProperty;"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfif;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "host-reachability"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfif;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "hostReachability()Lone/me/sdk/prefs/PmsProperty;"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfif;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "rustore-host-analytics"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfif;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "getRustore-host-analytics()Lone/me/sdk/prefs/PmsProperty;"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfif;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "host-reachability-period"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfif;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "getHost-reachability-period()Lone/me/sdk/prefs/PmsProperty;"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfif;",
+        "<init>",
+        "(Lbnk;Lbnk;Lbnk;Loia;)V"
+      ],
+      "string": "https://download.cdn.oneme.ru/android/patch/%vendor%/%abi%/%version%/%file%"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfif;",
+        "<init>",
+        "(Lbnk;Lbnk;Lbnk;Loia;)V"
+      ],
+      "string": "https://max.ru"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfif;",
+        "<init>",
+        "(Lbnk;Lbnk;Lbnk;Loia;)V"
+      ],
+      "string": "https://vkvideo.ru/live"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfif;",
+        "<init>",
+        "(Lbnk;Lbnk;Lbnk;Loia;)V"
+      ],
+      "string": "https://st.max.ru/images/disclaimers/medical_high.png"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfif;",
+        "<init>",
+        "(Lbnk;Lbnk;Lbnk;Loia;)V"
+      ],
+      "string": "https://st.max.ru/images/disclaimers/medical_wide.png"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfif;",
+        "<init>",
+        "(Lbnk;Lbnk;Lbnk;Loia;)V"
+      ],
+      "string": "https://st.max.ru/images/disclaimers/drugs_high.png"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfif;",
+        "<init>",
+        "(Lbnk;Lbnk;Lbnk;Loia;)V"
+      ],
+      "string": "https://st.max.ru/images/disclaimers/drugs_wide.png"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfif;",
+        "<init>",
+        "(Lbnk;Lbnk;Lbnk;Loia;)V"
+      ],
+      "string": "https://st.max.ru/images/disclaimers/declaration_high.png"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfif;",
+        "<init>",
+        "(Lbnk;Lbnk;Lbnk;Loia;)V"
+      ],
+      "string": "https://st.max.ru/images/disclaimers/declaration_wide.png"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfif;",
+        "<init>",
+        "(Lbnk;Lbnk;Lbnk;Loia;)V"
+      ],
+      "string": "https://st.max.ru/images/disclaimers/credit_high.png"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfif;",
+        "<init>",
+        "(Lbnk;Lbnk;Lbnk;Loia;)V"
+      ],
+      "string": "https://st.max.ru/images/disclaimers/credit_wide.png"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfif;",
+        "<init>",
+        "(Lbnk;Lbnk;Lbnk;Loia;)V"
+      ],
+      "string": "https://st.max.ru/images/disclaimers/bankruptcy_high.png"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfif;",
+        "<init>",
+        "(Lbnk;Lbnk;Lbnk;Loia;)V"
+      ],
+      "string": "https://st.max.ru/images/disclaimers/bankruptcy_wide.png"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfif;",
+        "<init>",
+        "(Lbnk;Lbnk;Lbnk;Loia;)V"
+      ],
+      "string": "https://st.max.ru/images/disclaimers/alcohol_high.png"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfif;",
+        "<init>",
+        "(Lbnk;Lbnk;Lbnk;Loia;)V"
+      ],
+      "string": "https://st.max.ru/images/disclaimers/alcohol_wide.png"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lfif;",
+        "<init>",
+        "(Lbnk;Lbnk;Lbnk;Loia;)V"
+      ],
+      "string": "https://download.max.ru/android/release/%vendor%/%abi%/MAX.apk"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lhc4;",
+        "l",
+        "()Ljava/lang/String;"
+      ],
+      "string": "INSERT OR ABORT INTO `perf_snapshots` (`id`,`sliceTime`,`payload`,`type`) VALUES (nullif(?, 0),?,?,?)"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lm19;",
+        "v",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "getAdvertisingId: io error"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lm19;",
+        "v",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "getAdvertisingId: play services repairable error"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lm19;",
+        "v",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "getAdvertisingId: play services not available"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lone/video/player/BaseVideoPlayer;",
+        "<init>",
+        "()V"
+      ],
+      "string": "one.video.player.BaseVideoPlayer.addAnalyticsListener"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Litd;",
+        "f",
+        "(Lrce;)V"
+      ],
+      "string": "one.video.player.BaseVideoPlayer.removeAnalyticsListener"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Litd;",
+        "f",
+        "(Lrce;)V"
+      ],
+      "string": "one.video.player.BaseVideoPlayer.addAnalyticsListener"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lgtd;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "https://uvapi.okcdn.ru/uv/stat/externalLog"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lgtd;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "https://uvapi.okcdn.ru/uv/stat/logUvStat"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lw48;",
+        "w",
+        "(Landroid/content/Context;)V"
+      ],
+      "string": "logcat_logs"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Ljw7;",
+        "b",
+        "(Ljava/util/List;Lmnd;)Ljava/lang/Object;"
+      ],
+      "string": "SELECT * FROM fcm_notifications_analytics WHERE chat_id||'_'||post_id||'_'||msg_id IN ("
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Ljw7;",
+        "b",
+        "(Ljava/util/List;Lmnd;)Ljava/lang/Object;"
+      ],
+      "string": ") AND analytics_status = ("
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lsnd;",
+        "q",
+        "(Ljava/util/List;Ldo5;)Ljava/lang/Object;"
+      ],
+      "string": "getAnalyticsEntries: failed"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lsnd;",
+        "v",
+        "(Ljava/util/List;Ldo5;)Ljava/lang/Object;"
+      ],
+      "string": "putAnalyticsEntries: failed"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lyji;",
+        "run",
+        "()V"
+      ],
+      "string": "ms, perf_metrics="
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lru/ok/tamtam/workmanager/BacklogWorker;",
+        "p",
+        "(Ldo5;)Ljava/lang/Object;"
+      ],
+      "string": "ru.ok.messages.analytics.DailyAnalyticsWorker"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lru/ok/tamtam/workmanager/BacklogWorker;",
+        "p",
+        "(Ldo5;)Ljava/lang/Object;"
+      ],
+      "string": "one.me.android.DailyAnalyticsWorker"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lkt5;",
+        "b",
+        "()Ljava/lang/String;"
+      ],
+      "string": "https://sdk-api.apptracer.ru"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "La89;",
+        "b",
+        "(Ljava/lang/String;)Z"
+      ],
+      "string": "dump-tmp.hprof"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "La89;",
+        "b",
+        "(Ljava/lang/String;)Z"
+      ],
+      "string": "dump.hprof"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "La89;",
+        "c",
+        "(Z)V"
+      ],
+      "string": "HEAP_DUMP_"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "La89;",
+        "c",
+        "(Z)V"
+      ],
+      "string": "dump.hprof"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Le5l;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "io.opentelemetry.api.trace.Span"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Le5l;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "io.opentelemetry.api.trace.SpanContext"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Le5l;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "io.opentelemetry.api.trace.TraceFlags"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Ljtf;",
+        "run",
+        "()V"
+      ],
+      "string": "ReferrerHandler: initialize InstallReferrerClient"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Ljtf;",
+        "run",
+        "()V"
+      ],
+      "string": "ReferrerHandler: InstallReferrerClient not found"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Ljtf;",
+        "run",
+        "()V"
+      ],
+      "string": "ReferrerHandler: error occurred while initialization InstallReferrerClient"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lipm;",
+        "run",
+        "()V"
+      ],
+      "string": "ReferrerHandler: retrieving install referrer is completed. Referrer: "
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lg2;",
+        "d",
+        "()Ljava/lang/Object;"
+      ],
+      "string": "host-reachability"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lxp;",
+        "b",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "DELETE FROM perf_snapshots WHERE type = ?"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Ls4d;",
+        "accept",
+        "(Ljava/lang/Object;Ljava/lang/Object;)V"
+      ],
+      "string": "MyTrackerRepository error: session insertion failed "
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Ls4d;",
+        "accept",
+        "(Ljava/lang/Object;Ljava/lang/Object;)V"
+      ],
+      "string": "MyTrackerRepository: maximum count of session timestamps is exceeded, remove oldest timestamps, count: "
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Ls4d;",
+        "accept",
+        "(Ljava/lang/Object;Ljava/lang/Object;)V"
+      ],
+      "string": "MyTrackerRepository: session timestamps count: "
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Ls4d;",
+        "accept",
+        "(Ljava/lang/Object;Ljava/lang/Object;)V"
+      ],
+      "string": "MyTrackerRepository: finish previous session"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Ls4d;",
+        "accept",
+        "(Ljava/lang/Object;Ljava/lang/Object;)V"
+      ],
+      "string": "MyTrackerRepository: start new session"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Ls4d;",
+        "accept",
+        "(Ljava/lang/Object;Ljava/lang/Object;)V"
+      ],
+      "string": "MyTrackerRepository: insert session"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Ls4d;",
+        "accept",
+        "(Ljava/lang/Object;Ljava/lang/Object;)V"
+      ],
+      "string": "MyTrackerRepository error: event serialization failed, type: 3"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Le6;",
+        "d",
+        "()Ljava/lang/Object;"
+      ],
+      "string": "https://www.rustore.ru/catalog/app/ru.oneme.app"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Ll6;",
+        "d",
+        "()Ljava/lang/Object;"
+      ],
+      "string": "logcat_logs"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lh6;",
+        "d",
+        "()Ljava/lang/Object;"
+      ],
+      "string": "MyTrackerInit"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lm6;",
+        "d",
+        "()Ljava/lang/Object;"
+      ],
+      "string": "ru.ok.messages.analytics.DailyAnalyticsWorker"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lm6;",
+        "d",
+        "()Ljava/lang/Object;"
+      ],
+      "string": "one.me.android.DailyAnalyticsWorker"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lm6;",
+        "d",
+        "()Ljava/lang/Object;"
+      ],
+      "string": " try to add one.me.android.DailyAnalyticsWorker request"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Le00;",
+        "d",
+        "()Ljava/lang/Object;"
+      ],
+      "string": "https://download.max.ru/#android?version=26.43.0"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lbf4;",
+        "b",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "\n        SELECT *\n        FROM perf_snapshots\n        WHERE id > ? AND type = ?\n        ORDER BY id ASC\n        LIMIT ?\n        "
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Ljl1;",
+        "b",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "analytics_status"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lznd;",
+        "b",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "show_analytics_sent"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lznd;",
+        "b",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "socket_drop_analytics_sent"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lznd;",
+        "b",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "UPDATE notifications_tracker_messages SET show_analytics_sent=1 WHERE chat_id=? AND message_id=? AND post_id=?"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lir6;",
+        "run",
+        "()V"
+      ],
+      "string": "dump-tmp.hprof"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lir6;",
+        "run",
+        "()V"
+      ],
+      "string": "dump.hprof"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lyq0;",
+        "l",
+        "()Ljava/lang/String;"
+      ],
+      "string": "INSERT OR REPLACE INTO `fcm_notifications_analytics` (`push_id`,`msg_id`,`analytics_status`,`suid`,`content_length`,`sent_time`,`event_key`,`fcm_sent_time`,`received_time`,`push_type`,`time`,`created_time`,`chat_id`,`post_id`) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)"
+    },
+    {
+      "dex": "classes.dex",
+      "method": [
+        "Lyq0;",
+        "l",
+        "()Ljava/lang/String;"
+      ],
+      "string": "INSERT OR IGNORE INTO `call_notifications_analytics` (`call_id`,`chat_id`,`push_source`,`received_time`,`push_id`,`event_key`,`suid`,`sent_time`,`fcm_sent_time`,`drop_reason`,`created_time`) VALUES (?,?,?,?,?,?,?,?,?,?,?)"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "La99;",
+        "v",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "CallAnalyticsDbHelper"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Landroidx/media3/datasource/HttpDataSource$HttpDataSourceException;",
+        "a",
+        "(ILjava/io/IOException;)Landroidx/media3/datasource/HttpDataSource$HttpDataSourceException;"
+      ],
+      "string": "Cleartext HTTP traffic not permitted. See https://developer.android.com/guide/topics/media/issues/cleartext-not-permitted"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Layi;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "https://apps.rustore.ru"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Layi;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "https://backapi.rustore.ru"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Layi;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "http://play.google.com"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Layi;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "https://play.google.com"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Layi;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "http://market.android.com"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Layi;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "https://market.android.com"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Layi;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "https://appgallery.huawei.com/"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Layi;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "https://appgallery.cloud.huawei.com/"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lb7o;",
+        "a",
+        "(Landroid/os/IBinder;)Landroid/os/IInterface;"
+      ],
+      "string": "com.google.android.gms.common.internal.service.IClientNotificationTelemetryService"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lb7o;",
+        "i",
+        "()Ljava/lang/String;"
+      ],
+      "string": "com.google.android.gms.common.internal.service.IClientNotificationTelemetryService"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lb7o;",
+        "j",
+        "()Ljava/lang/String;"
+      ],
+      "string": "com.google.android.gms.common.telemetry.notification.service.START"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lbq0;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "analyticsLabel"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lby0;",
+        "A",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "HOST_REACHABILITY"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lby0;",
+        "A",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "GET_HOST_REACHABILITY"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lby0;",
+        "M",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "CallAnalyticsUploaderImpl"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lc2j;",
+        "onClick",
+        "(Landroid/view/View;)V"
+      ],
+      "string": "https://www.google.com/maps/dir/?api=1&destination="
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lcom/android/installreferrer/api/InstallReferrerClientImpl$InstallReferrerServiceConnection;",
+        "onServiceConnected",
+        "(Landroid/content/ComponentName;Landroid/os/IBinder;)V"
+      ],
+      "string": "InstallReferrerClient"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lcom/android/installreferrer/api/InstallReferrerClientImpl$InstallReferrerServiceConnection;",
+        "onServiceConnected",
+        "(Landroid/content/ComponentName;Landroid/os/IBinder;)V"
+      ],
+      "string": "Install Referrer service connected."
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lcom/android/installreferrer/api/InstallReferrerClientImpl$InstallReferrerServiceConnection;",
+        "onServiceConnected",
+        "(Landroid/content/ComponentName;Landroid/os/IBinder;)V"
+      ],
+      "string": "com.google.android.finsky.externalreferrer.IGetInstallReferrerService"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lcom/android/installreferrer/api/InstallReferrerClientImpl$InstallReferrerServiceConnection;",
+        "onServiceDisconnected",
+        "(Landroid/content/ComponentName;)V"
+      ],
+      "string": "InstallReferrerClient"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lcom/android/installreferrer/api/InstallReferrerClientImpl$InstallReferrerServiceConnection;",
+        "onServiceDisconnected",
+        "(Landroid/content/ComponentName;)V"
+      ],
+      "string": "Install Referrer service disconnected."
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lcom/android/installreferrer/api/ReferrerDetails;",
+        "getInstallReferrer",
+        "()Ljava/lang/String;"
+      ],
+      "string": "install_referrer"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lcom/facebook/soloader/SoLoader;",
+        "l",
+        "(ILjava/lang/String;)Z"
+      ],
+      "string": "http://www.android.com/"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lcom/google/android/gms/ads/identifier/zza;",
+        "run",
+        "()V"
+      ],
+      "string": "https://pagead2.googlesyndication.com/pagead/gen_204?id=gmob-apps"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lcom/google/android/gms/auth/api/signin/GoogleSignInOptions;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "https://www.googleapis.com/auth/games_lite"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lcom/google/android/gms/auth/api/signin/GoogleSignInOptions;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "https://www.googleapis.com/auth/games"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lcom/google/android/play/core/install/InstallException;",
+        "<init>",
+        "(I)V"
+      ],
+      "string": " (https://developer.android.com/reference/com/google/android/play/core/install/model/InstallErrorCode#"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lcom/my/tracker/campaign/MultipleInstallReceiver;",
+        "onReceive",
+        "(Landroid/content/Context;Landroid/content/Intent;)V"
+      ],
+      "string": "com.android.vending.INSTALL_REFERRER"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lcw7;",
+        "b",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "DELETE FROM fcm_notifications_analytics"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lf26;",
+        "r",
+        "(Ljava/util/ArrayList;)I"
+      ],
+      "string": "http://dashif.org/guidelines/trickmode"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lf26;",
+        "u",
+        "(Lorg/xmlpull/v1/XmlPullParser;Lr6i;Ljava/util/List;JJJJJ)Lr6i;"
+      ],
+      "string": "http://dashif.org/guidelines/last-segment-number"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lf26;",
+        "o",
+        "(Lorg/xmlpull/v1/XmlPullParser;Ljava/util/ArrayList;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIFIILjava/lang/String;Ljava/util/ArrayList;Ljava/util/ArrayList;Ljava/util/ArrayList;Ljava/util/ArrayList;Lu6i;JJJJJZ)Le26;"
+      ],
+      "string": "http://dashif.org/thumbnail_tile"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lf26;",
+        "o",
+        "(Lorg/xmlpull/v1/XmlPullParser;Ljava/util/ArrayList;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIFIILjava/lang/String;Ljava/util/ArrayList;Ljava/util/ArrayList;Ljava/util/ArrayList;Ljava/util/ArrayList;Lu6i;JJJJJZ)Le26;"
+      ],
+      "string": "http://dashif.org/guidelines/thumbnail_tile"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Ldfo;",
+        "P0",
+        "()Z"
+      ],
+      "string": "com.google.android.gms.ads.identifier.internal.IAdvertisingIdService"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Ldfo;",
+        "a0",
+        "()Z"
+      ],
+      "string": "com.google.android.gms.ads.identifier.internal.IAdvertisingIdService"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Ldfo;",
+        "o",
+        "()Ljava/lang/String;"
+      ],
+      "string": "com.google.android.gms.ads.identifier.internal.IAdvertisingIdService"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Ldkl;",
+        "v",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "CallAnalyticsUploaderImpl"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Ldo8;",
+        "i",
+        "(Landroid/content/res/Resources;ILandroid/content/res/Resources$Theme;)Ldo8;"
+      ],
+      "string": "http://schemas.android.com/apk/res/android"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Ldo8;",
+        "v",
+        "([BLjava/util/List;ILjava/util/HashMap;)Lln7;"
+      ],
+      "string": "<LA_URL>https://x</LA_URL>"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Ldo8;",
+        "v",
+        "([BLjava/util/List;ILjava/util/HashMap;)Lln7;"
+      ],
+      "string": "https://default.url"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lejo;",
+        "c",
+        "(Landroid/content/Context;)V"
+      ],
+      "string": "ru.ok.android.onelog.action.UPLOAD_NEXT"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lejo;",
+        "c",
+        "(Landroid/content/Context;)V"
+      ],
+      "string": "CallAnalyticsUploaderWorker"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lf68;",
+        "a",
+        "(Ljava/lang/String;)Ljava/net/URL;"
+      ],
+      "string": "https://firebaseinstallations.googleapis.com/v1/"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lfel;",
+        "c",
+        "(Lorg/xmlpull/v1/XmlPullParser;)I"
+      ],
+      "string": "http://www.w3.org/ns/ttml#parameter"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lfel;",
+        "e",
+        "(Lorg/xmlpull/v1/XmlPullParser;)Leel;"
+      ],
+      "string": "http://www.w3.org/ns/ttml#parameter"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lfp8;",
+        "e",
+        "(Ljava/util/UUID;Lln7;)Loib;"
+      ],
+      "string": "http://schemas.microsoft.com/DRM/2007/03/protocols/AcquireLicense"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lg56;",
+        "v",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "CallAnalyticsEVC"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lg56;",
+        "v",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "CallAnalyticsDbHelper"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lh26;",
+        "<init>",
+        "(ILc26;Ltfi;ILt16;Lpal;Lw07;Ls07;Llm4;Ldo8;JLvua;Lbj;Lm9e;Lo41;Lmgf;)V"
+      ],
+      "string": "http://dashif.org/guidelines/trickmode"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lh68;",
+        "f",
+        "()V"
+      ],
+      "string": "Please set your Application ID. A valid Firebase App ID is required to communicate with Firebase server APIs: It identifies your application with Firebase.Please refer to https://firebase.google.com/support/privacy/init-options."
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lh68;",
+        "f",
+        "()V"
+      ],
+      "string": "Please set your Project ID. A valid Firebase Project ID is required to communicate with Firebase server APIs: It identifies your application with Firebase.Please refer to https://firebase.google.com/support/privacy/init-options."
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lh68;",
+        "f",
+        "()V"
+      ],
+      "string": "Please set a valid API key. A Firebase API key is required to communicate with Firebase server APIs: It authenticates your project with Google.Please refer to https://firebase.google.com/support/privacy/init-options."
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lhx8;",
+        "y",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "perf_trace_"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Li14;",
+        "b",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "UPDATE notifications_tracker_messages SET socket_drop_analytics_sent = 1 WHERE chat_id=? AND message_id=? AND post_id=?"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Li14;",
+        "b",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "SELECT chat_id, msg_id, post_id FROM fcm_notifications_analytics WHERE analytics_status=? AND chat_id=? AND post_id=? AND time<=?"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Li14;",
+        "b",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "SELECT * FROM fcm_notifications_analytics WHERE chat_id = ? AND post_id = ? AND time <= ? AND analytics_status = ?"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Li14;",
+        "b",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "analytics_status"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Li14;",
+        "b",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "DELETE FROM fcm_notifications_analytics WHERE analytics_status=? AND chat_id=? AND post_id=? AND time<=?"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Li16;",
+        "b",
+        "()Lajn;"
+      ],
+      "string": "Exception thrown while retrieving the value for CameraCharacteristics.CONTROL_ZOOM_RATIO_RANGE on devices not known to throw exceptions during this operation. Please file an issue at https://issuetracker.google.com/issues/new?component=618491&template=1257717 with this error message [Manufacturer: "
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Li56;",
+        "v",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "CallAnalyticsDbHelper"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Li8o;",
+        "<init>",
+        "(Landroid/os/IBinder;)V"
+      ],
+      "string": "com.google.android.gms.common.internal.service.IClientTelemetryService"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lii5;",
+        "v",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "cleanUpToTime: failed to remove sent analytics entries"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lii5;",
+        "v",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": " analyticsEntries, "
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lil;",
+        "b",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "SELECT * FROM call_notifications_analytics WHERE call_id=?"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lk18;",
+        "v",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "Ошибка завершения процесса чтения logcat"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lk18;",
+        "v",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "heap_dumps"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lk18;",
+        "v",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "oneme_heap_dump.hprof"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lki9;",
+        "d",
+        "(Landroid/os/Bundle;)Landroid/os/Bundle;"
+      ],
+      "string": "com.google.android.finsky.externalreferrer.IGetInstallReferrerService"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lko1;",
+        "Q",
+        "(Ltt5;Ljava/lang/Throwable;)V"
+      ],
+      "string": "CallAnalyticsComponent"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lkql;",
+        "b",
+        "(Lm46;)V"
+      ],
+      "string": "Calling updateData inside updateData on the same DataStore instance is not supported\nsince updates made in the parent updateData call will not be visible to the nested\nupdateData call. See https://issuetracker.google.com/issues/241760537 for details."
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lkw7;",
+        "toString",
+        "()Ljava/lang/String;"
+      ],
+      "string": "FcmAnalyticsEntryDb(pushId="
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lkw7;",
+        "toString",
+        "()Ljava/lang/String;"
+      ],
+      "string": ", analyticsStatus="
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Llmg;",
+        "e",
+        "(Ljava/util/Map;JJLtlg;Ldo5;)Ljava/lang/Object;"
+      ],
+      "string": "parseNotification: failed to parse analytics data"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Llro;",
+        "d",
+        "(Landroid/content/Intent;)V"
+      ],
+      "string": "Failed to send big query analytics payload."
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Llro;",
+        "e",
+        "(Ljava/lang/String;Landroid/os/Bundle;)V"
+      ],
+      "string": "Unable to log event: analytics library is missing"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lm46;",
+        "g",
+        "(ZLbo5;)Ljava/lang/Object;"
+      ],
+      "string": "This is a bug in DataStore. Please file a bug at: https://issuetracker.google.com/issues/new?component=907884&template=1466542"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lmxi;",
+        "b",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "https://play.google.com/store/apps/details?id=ru.oneme.app"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lne0;",
+        "h",
+        "(Lz8b;Ldo5;)Ljava/lang/Object;"
+      ],
+      "string": "https://static-maps.yandex.ru/v1?lang=ru_RU&maptype=future_map&scale=1.5&size="
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lno1;",
+        "toString",
+        "()Ljava/lang/String;"
+      ],
+      "string": "CallAnalyticsEntryDb(callId="
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lone/me/android/deeplink/LinkInterceptorActivity;",
+        "onCreate",
+        "(Landroid/os/Bundle;)V"
+      ],
+      "string": "before MyTracker.handleDeeplink uri: "
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lone/me/android/deeplink/LinkInterceptorActivity;",
+        "onCreate",
+        "(Landroid/os/Bundle;)V"
+      ],
+      "string": "MyTracker"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lone/me/android/deeplink/LinkInterceptorActivity;",
+        "onCreate",
+        "(Landroid/os/Bundle;)V"
+      ],
+      "string": "after MyTracker.handleDeeplink: "
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lone/me/android/deeplink/LinkInterceptorActivity;",
+        "onCreate",
+        "(Landroid/os/Bundle;)V"
+      ],
+      "string": "after clear myTrackerLink: "
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lone/me/android/deeplink/LinkInterceptorActivity;",
+        "onCreate",
+        "(Landroid/os/Bundle;)V"
+      ],
+      "string": "don't need clear myTrackerLink"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lone/me/messages/list/ui/MessagesListWidget;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "messagesListRecyclerViewAnalyticsListener"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lone/me/messages/list/ui/MessagesListWidget;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "getMessagesListRecyclerViewAnalyticsListener()Lone/me/messages/list/ui/recycler/MessagesListRecyclerViewAnalyticsListener;"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lou2;",
+        "r",
+        "(Lfc2;Li17;Ldo5;)Ljava/lang/Object;"
+      ],
+      "string": "markDroppedAndSend: drop reason wasn't persisted, skip sending analytics"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lov5;",
+        "onClick",
+        "(Landroid/view/View;)V"
+      ],
+      "string": "https://yandex.ru/maps"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Loz4;",
+        "c",
+        "(Ljava/lang/Object;Lbo5;)Ljava/lang/Object;"
+      ],
+      "string": "This is a bug in DataStore. Please file a bug at: https://issuetracker.google.com/issues/new?component=907884&template=1466542"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lpnd;",
+        "v",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": " analyticsEntries, "
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lpnd;",
+        "v",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "onSelfReadMarkChanged: failed to remove sent analytics entries"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lpnd;",
+        "v",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "onSelfReadMarkChanged: failed to get not sent analytics"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lppa;",
+        "j",
+        "(Lb0g;Landroid/net/Uri;Ldo5;)Ljava/lang/Object;"
+      ],
+      "string": "http://max.ru"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lppa;",
+        "j",
+        "(Lb0g;Landroid/net/Uri;Ldo5;)Ljava/lang/Object;"
+      ],
+      "string": "https://max.ru"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lppa;",
+        "j",
+        "(Lb0g;Landroid/net/Uri;Ldo5;)Ljava/lang/Object;"
+      ],
+      "string": "https://max.ru/:share-self-out"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lpu2;",
+        "b",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "DELETE FROM call_notifications_analytics WHERE received_time<=?"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lq3m;",
+        "c",
+        "(Landroid/content/res/Resources;Lorg/xmlpull/v1/XmlPullParser;Landroid/util/AttributeSet;Landroid/content/res/Resources$Theme;)V"
+      ],
+      "string": "http://schemas.android.com/apk/res/android"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lq8p;",
+        "b",
+        "(Ll23;)Z"
+      ],
+      "string": "Exception thrown while checking for flash availability on device not known to throw exceptions during this check. Please file an issue at https://issuetracker.google.com/issues/new?component=618491&template=1257717 with this error message [Manufacturer: "
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lqbo;",
+        "d",
+        "(Landroid/content/res/TypedArray;Lorg/xmlpull/v1/XmlPullParser;Z)Z"
+      ],
+      "string": "http://schemas.android.com/apk/res/android"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lqbo;",
+        "e",
+        "(Landroid/content/res/TypedArray;Lorg/xmlpull/v1/XmlPullParser;Landroid/content/res/Resources$Theme;)Landroid/content/res/ColorStateList;"
+      ],
+      "string": "http://schemas.android.com/apk/res/android"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lqbo;",
+        "f",
+        "(Landroid/content/res/TypedArray;Lorg/xmlpull/v1/XmlPullParser;Landroid/content/res/Resources$Theme;Ljava/lang/String;I)Ldo8;"
+      ],
+      "string": "http://schemas.android.com/apk/res/android"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lqbo;",
+        "g",
+        "(Landroid/content/res/TypedArray;Lorg/xmlpull/v1/XmlPullParser;Ljava/lang/String;IF)F"
+      ],
+      "string": "http://schemas.android.com/apk/res/android"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lqbo;",
+        "i",
+        "(Lorg/xmlpull/v1/XmlPullParser;Ljava/lang/String;)Z"
+      ],
+      "string": "http://schemas.android.com/apk/res/android"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lqko;",
+        "e",
+        "(Ljava/lang/String;)Ljava/lang/String;"
+      ],
+      "string": "https://max.ru/joincall/"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lr3m;",
+        "c",
+        "(Landroid/content/res/Resources;Lorg/xmlpull/v1/XmlPullParser;Landroid/util/AttributeSet;Landroid/content/res/Resources$Theme;)V"
+      ],
+      "string": "http://schemas.android.com/apk/res/android"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lr8a;",
+        "doInBackground",
+        "([Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "ru.ok.android.onelog.action.UPLOAD"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lrba;",
+        "G",
+        "(Los7;Lt8;)I"
+      ],
+      "string": "http://ns.adobe.com/xap/1.0/"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lrba;",
+        "a",
+        "(Los7;)Z"
+      ],
+      "string": "http://ns.adobe.com/xap/1.0/"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lrgo;",
+        "d",
+        "(Landroid/os/IBinder;)Lhio;"
+      ],
+      "string": "com.google.android.gms.ads.identifier.internal.IAdvertisingIdService"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Ls3m;",
+        "c",
+        "(Landroid/content/res/Resources;Lorg/xmlpull/v1/XmlPullParser;Landroid/util/AttributeSet;Landroid/content/res/Resources$Theme;)V"
+      ],
+      "string": "http://schemas.android.com/apk/res/android"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lsgc;",
+        "v",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "serverMessageId is null. Unable to send inline keyboard analytics"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lss1;",
+        "v",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "CallAnalyticsUploaderImpl"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lsth;",
+        "A",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "CallAnalyticsDbHelper"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lu8;",
+        "onClick",
+        "(Landroid/view/View;)V"
+      ],
+      "string": "Skip recommended channel click analytics: invalid position="
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lum9;",
+        "v",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "logcat"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lum9;",
+        "v",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "Ошибка чтения logcat"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lum9;",
+        "v",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "Ошибка инициализации чтения logcat"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lur9;",
+        "b",
+        "(Lone/me/android/MainActivity;Llnh;)V"
+      ],
+      "string": " (https://developer.android.com/reference/com/google/android/play/core/review/model/ReviewErrorCode.html#"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lusg;",
+        "n",
+        "(Ls36;)J"
+      ],
+      "string": "Package in android.resource:// URI not found. Check http://g.co/dev/packagevisibility."
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Luxk;",
+        "a",
+        "(III)Ld0l;"
+      ],
+      "string": "https://tiles.api-maps.yandex.ru/v1/tiles/?lang=ru_RU&l=map&projection=web_mercator&maptype=future_map&"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lvf3;",
+        "v",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "Skip recommended channel follow analytics: invalid position="
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lvf;",
+        "G",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "This is a bug in DataStore. Please file a bug at: https://issuetracker.google.com/issues/new?component=907884&template=1466542"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lvgo;",
+        "run",
+        "()V"
+      ],
+      "string": "https://accounts.google.com/o/oauth2/revoke?token="
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lvin;",
+        "d",
+        "(DDLdo5;)Ljava/lang/Object;"
+      ],
+      "string": "https://geocode-maps.yandex.ru/v1?lang=ru_RU&results=1&format=json&geocode="
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lwk7;",
+        "a",
+        "()Lsi8;"
+      ],
+      "string": "https://developer.apple.com/streaming/emsg-id3"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lwk7;",
+        "a",
+        "()Lsi8;"
+      ],
+      "string": "https://aomedia.org/emsg/ID3"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lx5a;",
+        "a",
+        "(Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "string": "Early return in sendAnalytics cuz of navigationStats.currentScreenCode() is null"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lxx5;",
+        "v",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "CallAnalyticsDbHelper"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lxx5;",
+        "v",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "CallAnalyticsDbHelper"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lz22;",
+        "K",
+        "(Landroid/content/Context;Lhco;)V"
+      ],
+      "string": "ru.vk.store.provider.analytics.RemoteAnalyticsProvider"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lz22;",
+        "K",
+        "(Landroid/content/Context;Lhco;)V"
+      ],
+      "string": "AnalyticsEventProvider"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lz22;",
+        "K",
+        "(Landroid/content/Context;Lhco;)V"
+      ],
+      "string": "postAnalyticsEvent"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lz9;",
+        "onActivityCreated",
+        "(Landroid/app/Activity;Landroid/os/Bundle;)V"
+      ],
+      "string": "gcm.n.analytics_data"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lz9;",
+        "onActivityCreated",
+        "(Landroid/app/Activity;Landroid/os/Bundle;)V"
+      ],
+      "string": "Failed trying to get analytics data from Intent extras."
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lz9;",
+        "onActivityCreated",
+        "(Landroid/app/Activity;Landroid/os/Bundle;)V"
+      ],
+      "string": "Unable to set user property for conversion tracking:  analytics library is missing"
+    },
+    {
+      "dex": "classes2.dex",
+      "method": [
+        "Lzm7;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "http://ns.adobe.com/xap/1.0/��"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lal7;",
+        "get",
+        "()Ljava/lang/Object;"
+      ],
+      "string": "calls-sdk-analytics"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lamn;",
+        "toString",
+        "()Ljava/lang/String;"
+      ],
+      "string": "ExchangePushTokenAnalyticsEvent(result="
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lapi;",
+        "v",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "Cannot track an empty source file for analytics"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lax1;",
+        "e",
+        "(Lg2o;Ljava/lang/String;Ljava/lang/String;Lzl4;)V"
+      ],
+      "string": "vchat.clientStats"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lcca;",
+        "o",
+        "(Lukd;ILgne;Lohd;Ldo5;)Ljava/lang/Object;"
+      ],
+      "string": "vkpns.analytics_payload.push_token_part"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lcca;",
+        "o",
+        "(Lukd;ILgne;Lohd;Ldo5;)Ljava/lang/Object;"
+      ],
+      "string": "vkpns.analytics_payload.message_id"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lcmn;",
+        "<init>",
+        "(Lipc;Lksn;Lpj;Liy7;)V"
+      ],
+      "string": "ClientAnalyticsSender"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Ldl7;",
+        "v",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "CallAnalyticsEVC"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Ldmn;",
+        "v",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "vkpns.analytics_payload.push_token_part"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Ldmn;",
+        "v",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "vkpns.analytics_payload.message_id"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Ldq9;",
+        "toString",
+        "()Ljava/lang/String;"
+      ],
+      "string": ", isInCallAnalyticsUploadEnabled="
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Ldq9;",
+        "toString",
+        "()Ljava/lang/String;"
+      ],
+      "string": ", callAnalyticsUploadMaxLoss="
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Ldq9;",
+        "toString",
+        "()Ljava/lang/String;"
+      ],
+      "string": ", callAnalyticsUploadMinBitrate="
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Le56;",
+        "a",
+        "()V"
+      ],
+      "string": "CallAnalyticsDbHelper"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Le56;",
+        "b",
+        "(Ldo5;)Ljava/lang/Object;"
+      ],
+      "string": "CallAnalyticsDbHelper"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Le56;",
+        "c",
+        "(Lpgk;Ldo5;)Ljava/lang/Object;"
+      ],
+      "string": "CallAnalyticsDbHelper"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Le56;",
+        "d",
+        "(Ljava/lang/String;Ldo5;)Ljava/lang/Object;"
+      ],
+      "string": "CallAnalyticsDbHelper"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lekl;",
+        "L0",
+        "()V"
+      ],
+      "string": "https://uvapi.okcdn.ru/uv/stat/token"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lel7;",
+        "a",
+        "(Lvqo;Ldo5;)Ljava/lang/Object;"
+      ],
+      "string": "CallAnalyticsEVC"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lel7;",
+        "b",
+        "(Ljava/lang/String;Ljava/lang/String;Ldo5;)Ljava/lang/Object;"
+      ],
+      "string": "CallAnalyticsEVC"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lf56;",
+        "next",
+        "()Ljava/lang/Object;"
+      ],
+      "string": "CallAnalyticsDbHelper"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lffg;",
+        "d",
+        "()Ljava/lang/Object;"
+      ],
+      "string": "logcat_logs"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lft4;",
+        "get",
+        "()Ljava/lang/Object;"
+      ],
+      "string": "onelog-v3"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lft4;",
+        "get",
+        "()Ljava/lang/Object;"
+      ],
+      "string": "onelog-v2"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lft4;",
+        "get",
+        "()Ljava/lang/Object;"
+      ],
+      "string": "onelog"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lfw8;",
+        "<init>",
+        "(Lnj;)V"
+      ],
+      "string": "ru.vk.store.provider.analytics.AnalyticsProviderCallback"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lfw8;",
+        "onTransact",
+        "(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z"
+      ],
+      "string": "ru.vk.store.provider.analytics.AnalyticsProviderCallback"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lgoo;",
+        "j",
+        "(Lwpb;Landroid/content/ComponentName;)V"
+      ],
+      "string": "caught IllegalArgumentException on a motorola device when attempting to set the media button broadcast receiver. See https://github.com/androidx/media/issues/1730 for details."
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lgv;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "https://api2.ok.ru"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lgvo;",
+        "a",
+        "(Ljava/lang/String;Lugf;Lj3a;Ljava/lang/Object;Ljava/lang/Long;)Lftd;"
+      ],
+      "string": "setCustom(Ljava/lang/Object;Ljava/lang/Object;)Lru/ok/android/onelog/OneLogItem$Builder;"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lh7p;",
+        "d",
+        "(Ljava/lang/String;)Z"
+      ],
+      "string": "https://"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lhhn;",
+        "d",
+        "()V"
+      ],
+      "string": "ru.ok.android.onelog.action.UPLOAD"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lho1;",
+        "b",
+        "(Loea;)Ljava/lang/Object;"
+      ],
+      "string": "CallAnalyticsApiRequest"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lhsn;",
+        "toString",
+        "()Ljava/lang/String;"
+      ],
+      "string": "PushShowAnalyticsEvent(message="
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Li2d;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "isInCallAnalyticsUploadEnabled"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Li2d;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "isInCallAnalyticsUploadEnabled()Z"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Li2d;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "callAnalyticsUploadMaxLoss"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Li2d;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "getCallAnalyticsUploadMaxLoss()Ljava/lang/Double;"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Li2d;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "callAnalyticsUploadMinBitrate"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Li2d;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "getCallAnalyticsUploadMinBitrate()Ljava/lang/Double;"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lip0;",
+        "v",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "failed to prepareAnalytics for messageId "
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lisn;",
+        "toString",
+        "()Ljava/lang/String;"
+      ],
+      "string": "GetIntermediateTokenStartAnalyticsEvent(masterPackageName="
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Liw7;",
+        "b",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "DELETE FROM fcm_notifications_analytics WHERE received_time<=?"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lj3a;",
+        "toString",
+        "()Ljava/lang/String;"
+      ],
+      "string": "ExtraAnalyticsData("
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lj56;",
+        "<init>",
+        "(Landroid/content/Context;Lqo1;Lvt5;Ljava/lang/Integer;IZZ)V"
+      ],
+      "string": "calls-sdk-internal-analytics.db"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lj56;",
+        "F",
+        "(Landroid/database/sqlite/SQLiteDatabase;)V"
+      ],
+      "string": "CallAnalyticsDbHelper"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lj56;",
+        "G",
+        "()V"
+      ],
+      "string": "CallAnalyticsDbHelper"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lj56;",
+        "I",
+        "(ILjava/lang/String;)V"
+      ],
+      "string": "CallAnalyticsDbHelper"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lj56;",
+        "P",
+        "(I)V"
+      ],
+      "string": "CallAnalyticsDbHelper"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lj56;",
+        "a",
+        "(Lvqo;Ldo5;)Ljava/lang/Object;"
+      ],
+      "string": "CallAnalyticsDbHelper"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lj56;",
+        "h",
+        "(Lvqo;)Z"
+      ],
+      "string": "CallAnalyticsDbHelper"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lj56;",
+        "onCreate",
+        "(Landroid/database/sqlite/SQLiteDatabase;)V"
+      ],
+      "string": "CallAnalyticsDbHelper"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lj56;",
+        "onDowngrade",
+        "(Landroid/database/sqlite/SQLiteDatabase;II)V"
+      ],
+      "string": "CallAnalyticsDbHelper"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lj56;",
+        "onUpgrade",
+        "(Landroid/database/sqlite/SQLiteDatabase;II)V"
+      ],
+      "string": "CallAnalyticsDbHelper"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lj56;",
+        "s",
+        "(Landroid/database/Cursor;ILandroid/database/sqlite/SQLiteDatabase;Ljava/lang/String;)I"
+      ],
+      "string": "CallAnalyticsDbHelper"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Ljo1;",
+        "<init>",
+        "(Ljava/lang/String;Ljava/lang/String;Lb7a;Lqo1;)V"
+      ],
+      "string": "vchat.clientStats"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Ljxa;",
+        "N",
+        "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "string": "https://fcmregistrations.googleapis.com/v1/projects/"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Llj;",
+        "d",
+        "(Ljava/lang/String;Ljava/lang/String;Landroid/os/Bundle;Lfw8;)V"
+      ],
+      "string": "ru.vk.store.provider.analytics.AnalyticsProvider"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Llvl;",
+        "a",
+        "(Ljava/lang/String;Ldo5;)Ljava/lang/Object;"
+      ],
+      "string": "CallAnalyticsUploaderImpl"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Llvl;",
+        "b",
+        "(ILdo5;)Ljava/lang/Object;"
+      ],
+      "string": "CallAnalyticsUploaderImpl"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Llvl;",
+        "c",
+        "(Luf9;ILdo5;)Ljava/lang/Object;"
+      ],
+      "string": "CallAnalyticsUploaderImpl"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Llw7;",
+        "toString",
+        "()Ljava/lang/String;"
+      ],
+      "string": "FcmAnalyticsRemovedEntry(chatId="
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lmai;",
+        "b",
+        "(ILjava/lang/String;)Landroid/net/Uri;"
+      ],
+      "string": "https://go.max.ru/recovery"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lmwn;",
+        "<init>",
+        "(Ljava/net/URI;Ljava/lang/String;Lxwn;)V"
+      ],
+      "string": "https://"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lni4;",
+        "v",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "CallAnalyticsDbHelper"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lnj;",
+        "onServiceConnected",
+        "(Landroid/content/ComponentName;Landroid/os/IBinder;)V"
+      ],
+      "string": "ru.vk.store.provider.analytics.AnalyticsProvider"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lnmf;",
+        "f",
+        "(I)Lmxn;"
+      ],
+      "string": "ro.mytracker.preinstall.path"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lnmf;",
+        "l",
+        "(Lzvn;Ljava/lang/String;)V"
+      ],
+      "string": "_mytracker"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lohd;",
+        "toString",
+        "()Ljava/lang/String;"
+      ],
+      "string": "NotificationAnalyticsPayload(pushTokenPart="
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lone/me/stories/edit/link/AddStoryLinkBottomSheet;",
+        "onViewCreated",
+        "(Landroid/view/View;)V"
+      ],
+      "string": "https://"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Loo4;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "vkcm_sdk_analytics_events_black_list"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Loo4;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "vkcm_sdk_external_master_host_analytics_config"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lorg/chromium/support_lib_boundary/PrefetchOperationCallbackBoundaryInterface;",
+        "onSuccess",
+        "()V"
+      ],
+      "string": "http://crbug.com/483041824 Replaced by onResult."
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lp4o;",
+        "d",
+        "(Lw2o;Ljava/lang/String;Lv50;Lfeg;)Z"
+      ],
+      "string": "https://example.com"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lpqa;",
+        "a",
+        "(Ljava/lang/String;Lxpa;)Loqa;"
+      ],
+      "string": "https://"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lpqa;",
+        "a",
+        "(Ljava/lang/String;Lxpa;)Loqa;"
+      ],
+      "string": "http://"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lps9;",
+        "b",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "https://"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lps9;",
+        "b",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "http://"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lpxn;",
+        "a",
+        "()Ljava/lang/String;"
+      ],
+      "string": "https://stats-dg.rustore.ru"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lpxn;",
+        "a",
+        "()Ljava/lang/String;"
+      ],
+      "string": "/v1/send_custom_event_batch"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lvpd;",
+        "y",
+        "()Z"
+      ],
+      "string": "gcm.n.analytics_data"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lq57;",
+        "v",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "http://"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lq57;",
+        "v",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "https://"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lqu2;",
+        "b",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "UPDATE call_notifications_analytics SET drop_reason=? WHERE call_id=?"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lru/ok/android/externcalls/analytics/internal/upload/UploadWorker;",
+        "e",
+        "(Lbo5;)Ljava/lang/Object;"
+      ],
+      "string": "CallAnalyticsUploaderWorker"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lru/ok/android/externcalls/analytics/internal/upload/UploadWorker;",
+        "e",
+        "(Lbo5;)Ljava/lang/Object;"
+      ],
+      "string": "ru.ok.android.onelog.action.UPLOAD_NEXT"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lru/ok/android/externcalls/analytics/internal/upload/UploadWorker;",
+        "f",
+        "(Ldo5;)Ljava/lang/Object;"
+      ],
+      "string": "CallAnalyticsUploaderWorker"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lru/ok/tracer/lite/crash/report/TracerCrashReportLite;",
+        "reportException$lambda$2",
+        "(Lru/ok/tracer/lite/crash/report/TracerCrashReportLite;Ljava/lang/String;Ljava/lang/Throwable;Ljava/lang/String;)V"
+      ],
+      "string": "https://sdk-api.apptracer.ru"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Ls3n;",
+        "v",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "https://appassets.androidplatform.net/normalized-qr/"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lt0o;",
+        "toString",
+        "()Ljava/lang/String;"
+      ],
+      "string": "AppUpdateAnalyticsEvent(eventName="
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lt67;",
+        "b",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "CallAnalyticsEVC"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Ltc5;",
+        "<init>",
+        "(Lgo1;Lerg;Lsc5;)V"
+      ],
+      "string": "CallAnalyticsLoggerConnectivityTracker"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Ltc5;",
+        "a",
+        "()V"
+      ],
+      "string": "Enable upload analytics"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Ltc5;",
+        "a",
+        "()V"
+      ],
+      "string": "Disable upload analytics"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Ltc5;",
+        "b",
+        "(Ljava/lang/String;)V"
+      ],
+      "string": "CallAnalyticsLoggerConnectivityTracker"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Ltjb;",
+        "v",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "failed to send analytics"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Ltp5;",
+        "toString",
+        "()Ljava/lang/String;"
+      ],
+      "string": "ConversationAnalyticsUploadConfig(minEventCountToStartUploadInCall="
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Ltqm;",
+        "toString",
+        "()Ljava/lang/String;"
+      ],
+      "string": "WebAppAnalyticsParam(botId="
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lu6c;",
+        "T",
+        "(Ld36;Lya6;)Lwgh;"
+      ],
+      "string": "mytracker_id"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lvh6;",
+        "a",
+        "()Ljava/lang/String;"
+      ],
+      "string": "https://uvapi.okcdn.ru/uv/stat/token"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lvxn;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "clientAnalyticsContextDataStore"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lvxn;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "getClientAnalyticsContextDataStore$client_release(Landroid/content/Context;)Lcom/vk/push/core/filedatastore/FileDataStore;"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lvxn;",
+        "<clinit>",
+        "()V"
+      ],
+      "string": "vkcm_client_analytics_context"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lw5l;",
+        "get",
+        "()Ljava/lang/Object;"
+      ],
+      "string": "https://sdk-api.apptracer.ru"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lwln;",
+        "toString",
+        "()Ljava/lang/String;"
+      ],
+      "string": "ClientAnalyticsContextData(externalId="
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lwvn;",
+        "a",
+        "(Lbo5;)Ljava/lang/Object;"
+      ],
+      "string": "installed_apps"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lxln;",
+        "toString",
+        "()Ljava/lang/String;"
+      ],
+      "string": "ClientSdkInitAnalyticsEvent(pushToken="
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lxpn;",
+        "toString",
+        "()Ljava/lang/String;"
+      ],
+      "string": "PushReceiveAnalyticsEvent(message="
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lyjn;",
+        "toString",
+        "()Ljava/lang/String;"
+      ],
+      "string": "ExternalMasterHostAnalyticsConfig(isEnabled="
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lyk7;",
+        "d",
+        "()Ljava/lang/Object;"
+      ],
+      "string": "calls-sdk-internal-analytics.db_m_vchat.clientStats_c_"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lyk7;",
+        "d",
+        "()Ljava/lang/Object;"
+      ],
+      "string": "calls-sdk-internal-analytics.db"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lyk7;",
+        "d",
+        "()Ljava/lang/Object;"
+      ],
+      "string": "CallAnalyticsDbHelper"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lyo0;",
+        "j",
+        "(Lvqo;)V"
+      ],
+      "string": "CallAnalyticsSender"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lyo0;",
+        "j",
+        "(Lvqo;)V"
+      ],
+      "string": "CallAnalyticsSender is not initialized, event="
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lyo0;",
+        "s",
+        "(ZZ)V"
+      ],
+      "string": "CallAnalyticsSender setIdle(isIdle="
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lyo0;",
+        "s",
+        "(ZZ)V"
+      ],
+      "string": "CallAnalyticsSender"
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lypn;",
+        "toString",
+        "()Ljava/lang/String;"
+      ],
+      "string": "GetIntermediateTokenFinishAnalyticsEvent(masterPackageName="
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lyvn;",
+        "toString",
+        "()Ljava/lang/String;"
+      ],
+      "string": "RegisterForPushesAnalyticsEvent(pushToken="
+    },
+    {
+      "dex": "classes3.dex",
+      "method": [
+        "Lzf6;",
+        "v",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "string": "CallAnalyticsEVC"
+    }
+  ],
+  "sha256": "4773087c0410cbbe58350b0099882ffbaa5cc0cd257a12c38a81e9d806a55629",
+  "strings": [
+    "\n        SELECT *\n        FROM perf_snapshots\n        WHERE id > ? AND type = ?\n        ORDER BY id ASC\n        LIMIT ?\n        ",
+    " (https://developer.android.com/reference/com/google/android/play/core/install/model/InstallErrorCode#",
+    " (https://developer.android.com/reference/com/google/android/play/core/review/model/ReviewErrorCode.html#",
+    " (reason: invalid url), using default = tracker-api.vk-analytics.ru,\norig error = ",
+    " analyticsEntries, ",
+    " try to add one.me.android.DailyAnalyticsWorker request",
+    " which is not an existing directory. See https://issuetracker.google.com/issues/36918154",
+    "'\nSee https://developer.android.com/guide/topics/media/issues/player-accessed-on-wrong-thread",
+    ") AND analytics_status = (",
+    ", analyticsStatus=",
+    ", callAnalyticsUploadMaxLoss=",
+    ", callAnalyticsUploadMinBitrate=",
+    ", isInCallAnalyticsUploadEnabled=",
+    "/v1/send_custom_event_batch",
+    "<LA_URL>https://x</LA_URL>",
+    "ALTER TABLE `fcm_notifications_analytics` ADD COLUMN `event_key` TEXT DEFAULT NULL",
+    "ALTER TABLE `notifications_tracker_messages` ADD COLUMN `show_analytics_sent` INTEGER NOT NULL DEFAULT 0",
+    "ALTER TABLE `notifications_tracker_messages` ADD COLUMN `socket_drop_analytics_sent` INTEGER NOT NULL DEFAULT 0",
+    "ALTER TABLE fcm_notifications_analytics_new RENAME TO fcm_notifications_analytics",
+    "AdvertisingIdClient",
+    "AdvertisingIdClient already created.",
+    "AdvertisingIdClient cannot reconnect.",
+    "AdvertisingIdClient is bounded",
+    "AdvertisingIdClient is not bounded. Starting to bind it...",
+    "AdvertisingIdClient unbindService failed.",
+    "AnalyticsEventProvider",
+    "AppTracerCrashService",
+    "AppUpdateAnalyticsEvent(eventName=",
+    "CLIENT_NOTIFICATION_TELEMETRY",
+    "CLIENT_TELEMETRY",
+    "CREATE INDEX IF NOT EXISTS `index_perf_snapshots_type_sliceTime`\nON `perf_snapshots` (`type`)",
+    "CREATE INDEX IF NOT EXISTS `index_perf_snapshots_type` ON `perf_snapshots` (`type`)",
+    "CREATE TABLE IF NOT EXISTS `perf_snapshots` (\n    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,\n    `sliceTime` INTEGER NOT NULL,\n    `payload` BLOB NOT NULL,\n    `type` INTEGER NOT NULL\n)",
+    "CREATE TABLE IF NOT EXISTS `perf_snapshots` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `sliceTime` INTEGER NOT NULL, `payload` BLOB NOT NULL, `type` INTEGER NOT NULL)",
+    "CallAnalyticsApiRequest",
+    "CallAnalyticsComponent",
+    "CallAnalyticsDbHelper",
+    "CallAnalyticsEVC",
+    "CallAnalyticsEntryDb(callId=",
+    "CallAnalyticsLoggerConnectivityTracker",
+    "CallAnalyticsSender",
+    "CallAnalyticsSender is not initialized, event=",
+    "CallAnalyticsSender setIdle(isIdle=",
+    "CallAnalyticsUploaderImpl",
+    "CallAnalyticsUploaderWorker",
+    "Calling updateData inside updateData on the same DataStore instance is not supported\nsince updates made in the parent updateData call will not be visible to the nested\nupdateData call. See https://issuetracker.google.com/issues/241760537 for details.",
+    "Cannot track an empty source file for analytics",
+    "Cleartext HTTP traffic not permitted. See https://developer.android.com/guide/topics/media/issues/cleartext-not-permitted",
+    "ClientAnalyticsContextData(externalId=",
+    "ClientAnalyticsSender",
+    "ClientSdkInitAnalyticsEvent(pushToken=",
+    "ClientTelemetry.API",
+    "ConversationAnalyticsUploadConfig(minEventCountToStartUploadInCall=",
+    "Creating AdvertisingIdClient",
+    "DELETE FROM call_notifications_analytics WHERE received_time<=?",
+    "DELETE FROM fcm_notifications_analytics",
+    "DELETE FROM fcm_notifications_analytics WHERE analytics_status=? AND chat_id=? AND post_id=? AND time<=?",
+    "DELETE FROM fcm_notifications_analytics WHERE received_time<=?",
+    "DELETE FROM perf_snapshots WHERE type = ?",
+    "DROP TABLE IF EXISTS `call_notifications_analytics`",
+    "DROP TABLE IF EXISTS `fcm_notifications_analytics`",
+    "DROP TABLE IF EXISTS `perf_snapshots`",
+    "DROP TABLE fcm_notifications_analytics",
+    "DailyAnalytics",
+    "Disable upload analytics",
+    "Early return in sendAnalytics cuz of currentCondition == InAppReviewConditionKey.PARTICIPATED_IN_CALL",
+    "Early return in sendAnalytics cuz of currentCondition is null",
+    "Early return in sendAnalytics cuz of navigationStats.currentScreenCode() is null",
+    "Enable upload analytics",
+    "Exception thrown while checking for flash availability on device not known to throw exceptions during this check. Please file an issue at https://issuetracker.google.com/issues/new?component=618491&template=1257717 with this error message [Manufacturer: ",
+    "Exception thrown while retrieving the value for CameraCharacteristics.CONTROL_ZOOM_RATIO_RANGE on devices not known to throw exceptions during this operation. Please file an issue at https://issuetracker.google.com/issues/new?component=618491&template=1257717 with this error message [Manufacturer: ",
+    "ExchangePushTokenAnalyticsEvent(result=",
+    "ExternalMasterHostAnalyticsConfig(isEnabled=",
+    "ExtraAnalyticsData(",
+    "Failed to send big query analytics payload.",
+    "Failed trying to get analytics data from Intent extras.",
+    "FcmAnalyticsEntryDb(pushId=",
+    "FcmAnalyticsRemovedEntry(chatId=",
+    "FirebaseAppInstanceIdProvider: firebase analytics is not available, use cached value '",
+    "FirebaseHelper: FirebaseAnalytics is not found",
+    "FirebaseHelper: error occurred while working with FirebaseAnalytics",
+    "GET_HOST_REACHABILITY",
+    "GET_INSTALL_REFERRER",
+    "GetIntermediateTokenFinishAnalyticsEvent(masterPackageName=",
+    "GetIntermediateTokenStartAnalyticsEvent(masterPackageName=",
+    "HEAP_DUMP",
+    "HEAP_DUMP_",
+    "HOST_REACHABILITY",
+    "HostReachabilityChecker",
+    "HostReachabilityTask",
+    "HuaweiReferrerHandler: InstallReferrerClient is not found",
+    "HuaweiReferrerHandler: InstallReferrerClient is null",
+    "HuaweiReferrerHandler: error occurred while connection InstallReferrerClient",
+    "HuaweiReferrerHandler: error occurred while initialization InstallReferrerClient",
+    "HuaweiReferrerHandler: initialize InstallReferrerClient",
+    "INSERT INTO `_notifications_tracker_messages`(`chat_id`,`message_id`,`time`,`drop_reason`,`push_type`,`show_analytics_sent`) SELECT `chat_id`,`message_id`,`time`,`drop_reason`,`push_type`,`show_analytics_sent` FROM `notifications_tracker_messages`",
+    "INSERT INTO `perf_snapshots` (`id`, `sliceTime`, `payload`, `type`)\nSELECT `id`, `sliceTime`, `payload`, 1\nFROM `battery`",
+    "INSERT OR ABORT INTO `perf_snapshots` (`id`,`sliceTime`,`payload`,`type`) VALUES (nullif(?, 0),?,?,?)",
+    "INSERT OR IGNORE INTO `call_notifications_analytics` (`call_id`,`chat_id`,`push_source`,`received_time`,`push_id`,`event_key`,`suid`,`sent_time`,`fcm_sent_time`,`drop_reason`,`created_time`) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+    "INSERT OR IGNORE INTO `notifications_tracker_messages` (`message_id`,`time`,`push_source`,`drop_reason`,`push_type`,`show_analytics_sent`,`socket_drop_analytics_sent`,`chat_id`,`post_id`) VALUES (?,?,?,?,?,?,?,?,?)",
+    "INSERT OR REPLACE INTO `fcm_notifications_analytics` (`push_id`,`msg_id`,`analytics_status`,`suid`,`content_length`,`sent_time`,`event_key`,`fcm_sent_time`,`received_time`,`push_type`,`time`,`created_time`,`chat_id`,`post_id`) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+    "Install Referrer service connected.",
+    "Install Referrer service disconnected.",
+    "Install Referrer service unavailable on device.",
+    "InstallReferrerClient",
+    "Kotlin reflection is not yet supported for synthetic Java properties. Please follow/upvote https://youtrack.jetbrains.com/issue/KT-55980",
+    "LOGCAT",
+    "MyTracker",
+    "MyTracker error: module ",
+    "MyTracker error: repository is null",
+    "MyTracker error: too late init, ignore module ",
+    "MyTracker has already been initialized",
+    "MyTracker hasn't been initialized yet. You should call MyTracker.initTracker() method first",
+    "MyTracker hasn't been initialized yet. You should call MyTracker.initTracker() method first. InitState=",
+    "MyTracker hasn't been initialized yet. You should call MyTracker.initTracker() method first. engine is null",
+    "MyTracker init OK, version: ",
+    "MyTracker init failed, version: ",
+    "MyTracker initialization failed: id can't be empty",
+    "MyTracker is initialized with id: ",
+    "MyTracker: no network connection",
+    "MyTracker: unexpected engineCore - ",
+    "MyTrackerDatabase error: can't open database",
+    "MyTrackerDatabase error: exception occurred while initialization database",
+    "MyTrackerEngine error: ",
+    "MyTrackerEngine error: iterator is null",
+    "MyTrackerInit",
+    "MyTrackerRepository error: ",
+    "MyTrackerRepository error: event insertion failed, type: ",
+    "MyTrackerRepository error: event insertion failed, type: 6",
+    "MyTrackerRepository error: event serialization failed, type: ",
+    "MyTrackerRepository error: event serialization failed, type: 3",
+    "MyTrackerRepository error: event serialization failed, type: custom",
+    "MyTrackerRepository error: failed to create MyTrackerRepository instance",
+    "MyTrackerRepository error: session insertion failed ",
+    "MyTrackerRepository: aggregate ",
+    "MyTrackerRepository: event timestamps count: ",
+    "MyTrackerRepository: finish previous session",
+    "MyTrackerRepository: insert ",
+    "MyTrackerRepository: insert session",
+    "MyTrackerRepository: maximum count of custom events is exceeded, event has been skipped",
+    "MyTrackerRepository: maximum count of event timestamps is exceeded, remove oldest timestamps, count: ",
+    "MyTrackerRepository: maximum count of mini-app custom events is exceeded, event has been skipped",
+    "MyTrackerRepository: maximum count of session timestamps is exceeded, remove oldest timestamps, count: ",
+    "MyTrackerRepository: session timestamps count: ",
+    "MyTrackerRepository: skipped custom events count: ",
+    "MyTrackerRepository: start new session",
+    "Mytracker",
+    "NotificationAnalyticsPayload(pushTokenPart=",
+    "OneLog",
+    "OneLogger initialized!!!!!",
+    "OneLogger was initialized later.",
+    "OneMeLogcatLogger",
+    "OneMeMyTracker",
+    "Package in android.resource:// URI not found. Check http://g.co/dev/packagevisibility.",
+    "Please set a valid API key. A Firebase API key is required to communicate with Firebase server APIs: It authenticates your project with Google.Please refer to https://firebase.google.com/support/privacy/init-options.",
+    "Please set your Application ID. A valid Firebase App ID is required to communicate with Firebase server APIs: It identifies your application with Firebase.Please refer to https://firebase.google.com/support/privacy/init-options.",
+    "Please set your Project ID. A valid Firebase Project ID is required to communicate with Firebase server APIs: It identifies your application with Firebase.Please refer to https://firebase.google.com/support/privacy/init-options.",
+    "PushReceiveAnalyticsEvent(message=",
+    "PushShowAnalyticsEvent(message=",
+    "ReferrerHandler: InstallReferrerClient is null",
+    "ReferrerHandler: InstallReferrerClient not found",
+    "ReferrerHandler: InstallReferrerResponse code: ",
+    "ReferrerHandler: error occurred while connection InstallReferrerClient",
+    "ReferrerHandler: error occurred while initialization InstallReferrerClient",
+    "ReferrerHandler: error occurred while retrieving install referrer",
+    "ReferrerHandler: initialize InstallReferrerClient",
+    "ReferrerHandler: install referrer client is null",
+    "ReferrerHandler: install referrer service is disconnected. Connection attempts: ",
+    "ReferrerHandler: install referrer setup is finished",
+    "ReferrerHandler: retrieving install referrer",
+    "ReferrerHandler: retrieving install referrer is completed. Referrer: ",
+    "RegisterForPushesAnalyticsEvent(pushToken=",
+    "RemoteException getting install referrer information",
+    "SELECT * FROM call_notifications_analytics WHERE call_id=?",
+    "SELECT * FROM fcm_notifications_analytics WHERE chat_id = ? AND post_id = ? AND time <= ? AND analytics_status = ?",
+    "SELECT * FROM fcm_notifications_analytics WHERE chat_id||'_'||post_id||'_'||msg_id IN (",
+    "SELECT chat_id, msg_id, post_id FROM fcm_notifications_analytics WHERE analytics_status=? AND chat_id=? AND post_id=? AND time<=?",
+    "Skip recommended channel click analytics: invalid position=",
+    "Skip recommended channel follow analytics: invalid position=",
+    "Starting install referrer service setup.",
+    "This is a bug in DataStore. Please file a bug at: https://issuetracker.google.com/issues/new?component=907884&template=1466542",
+    "UPDATE call_notifications_analytics SET drop_reason=? WHERE call_id=?",
+    "UPDATE notifications_tracker_messages SET show_analytics_sent=1 WHERE chat_id=? AND message_id=? AND post_id=?",
+    "UPDATE notifications_tracker_messages SET socket_drop_analytics_sent = 1 WHERE chat_id=? AND message_id=? AND post_id=?",
+    "Unable to log event: analytics library is missing",
+    "Unable to set user property for conversion tracking:  analytics library is missing",
+    "WebAppAnalyticsParam(botId=",
+    "WorkManager can't be accessed from direct boot, because credential encrypted storage isn't accessible.\nDon't access or initialise WorkManager from directAware components. See https://developer.android.com/training/articles/direct-boot",
+    "[myTracker]",
+    "_mytracker",
+    "_mytracker_debug",
+    "after MyTracker.handleDeeplink: ",
+    "after clear myTrackerLink: ",
+    "analytics-enabled",
+    "analyticsEnabled()Lone/me/sdk/prefs/PmsProperty;",
+    "analyticsLabel",
+    "analytics_status",
+    "android-use-logcat-logger",
+    "androidUseLogcatLogger()Lone/me/sdk/prefs/PmsProperty;",
+    "before MyTracker.handleDeeplink uri: ",
+    "callAnalyticsUploadMaxLoss",
+    "callAnalyticsUploadMinBitrate",
+    "call_notifications_analytics",
+    "call_notifications_analytics(one.me.calls.database.entity.CallAnalyticsEntryDb).\n Expected:\n",
+    "calls-sdk-analytics",
+    "calls-sdk-internal-analytics.db",
+    "calls-sdk-internal-analytics.db_m_vchat.clientStats_c_",
+    "caught IllegalArgumentException on a motorola device when attempting to set the media button broadcast receiver. See https://github.com/androidx/media/issues/1730 for details.",
+    "chatsListRecyclerViewAnalyticsListener",
+    "cleanUpToTime: failed to remove sent analytics entries",
+    "clientAnalyticsContextDataStore",
+    "com.android.vending.INSTALL_REFERRER",
+    "com.google.android.finsky.BIND_GET_INSTALL_REFERRER_SERVICE",
+    "com.google.android.finsky.externalreferrer.GetInstallReferrerService",
+    "com.google.android.finsky.externalreferrer.IGetInstallReferrerService",
+    "com.google.android.gms.ads.identifier.internal.IAdvertisingIdService",
+    "com.google.android.gms.common.internal.service.IClientNotificationTelemetryService",
+    "com.google.android.gms.common.internal.service.IClientTelemetryService",
+    "com.google.android.gms.common.telemetry.notification.service.START",
+    "com.google.android.gms.common.telemetry.service.START",
+    "com.google.firebase.analytics.FirebaseAnalytics",
+    "com.my.tracker.ads.MyTrackerAds",
+    "com.my.tracker.antifraud.MyTrackerAntifraud",
+    "com.my.tracker.applifecycle.MyTrackerAppLifecycle",
+    "com.my.tracker.environment.MyTrackerEnvironment",
+    "com.my.tracker.game.MyTrackerGame",
+    "com.my.tracker.miniapps.MyTrackerMiniApps",
+    "com.my.tracker.purchase.MyTrackerPurchase",
+    "com.my.tracker.remoteconfig.MyTrackerRemoteConfig",
+    "com.my.tracker.timespent.MyTrackerTimespent",
+    "com.my.tracker.userlifecycle.MyTrackerUserLifecycle",
+    "don't need clear myTrackerLink",
+    "dump-tmp.hprof",
+    "dump.hprof",
+    "fail to clear fcmAnalyticsDao",
+    "fail to fetch mytracker instance id",
+    "failed to prepareAnalytics for messageId ",
+    "failed to send analytics",
+    "fcm_notifications_analytics",
+    "fcm_notifications_analytics(ru.ok.tamtam.android.notifications.messages.newpush.fcm.analytics.model.FcmAnalyticsEntryDb).\n Expected:\n",
+    "gcm.n.analytics_data",
+    "getAdvertisingId: io error",
+    "getAdvertisingId: play services not available",
+    "getAdvertisingId: play services repairable error",
+    "getAnalyticsEntries: failed",
+    "getCallAnalyticsUploadMaxLoss()Ljava/lang/Double;",
+    "getCallAnalyticsUploadMinBitrate()Ljava/lang/Double;",
+    "getChatsListRecyclerViewAnalyticsListener()Lone/me/chats/list/ChatsListRecyclerViewAnalyticsListener;",
+    "getClientAnalyticsContextDataStore$client_release(Landroid/content/Context;)Lcom/vk/push/core/filedatastore/FileDataStore;",
+    "getHost-reachability-period()Lone/me/sdk/prefs/PmsProperty;",
+    "getMessagesListRecyclerViewAnalyticsListener()Lone/me/messages/list/ui/recycler/MessagesListRecyclerViewAnalyticsListener;",
+    "getRustore-host-analytics()Lone/me/sdk/prefs/PmsProperty;",
+    "handle mytracker link ",
+    "handleBackground: fgs fix enabled, skip service start and reachability check",
+    "heap_dumps",
+    "host-reachability",
+    "host-reachability-period",
+    "hostReachability()Lone/me/sdk/prefs/PmsProperty;",
+    "http://",
+    "http://crbug.com/483041824 Replaced by onResult.",
+    "http://dashif.org/guidelines/last-segment-number",
+    "http://dashif.org/guidelines/thumbnail_tile",
+    "http://dashif.org/guidelines/trickmode",
+    "http://dashif.org/thumbnail_tile",
+    "http://market.android.com",
+    "http://max.ru",
+    "http://ns.adobe.com/xap/1.0/",
+    "http://ns.adobe.com/xap/1.0/��",
+    "http://play.google.com",
+    "http://schemas.android.com/apk/res/android",
+    "http://schemas.microsoft.com/DRM/2007/03/protocols/AcquireLicense",
+    "http://www.android.com/",
+    "http://www.w3.org/ns/ttml#parameter",
+    "https://",
+    "https://accounts.google.com/o/oauth2/revoke?token=",
+    "https://aomedia.org/emsg/ID3",
+    "https://api.mycdn.me",
+    "https://api2.ok.ru",
+    "https://appassets.androidplatform.net/normalized-qr/",
+    "https://appgallery.cloud.huawei.com/",
+    "https://appgallery.huawei.com/",
+    "https://apps.rustore.ru",
+    "https://backapi.rustore.ru",
+    "https://cloudflare-dns.com/dns-query",
+    "https://common.dot.dns.yandex.net/dns-query",
+    "https://default.url",
+    "https://developer.apple.com/streaming/emsg-id3",
+    "https://dns.google/dns-query",
+    "https://download.cdn.oneme.ru/android/patch/%vendor%/%abi%/%version%/%file%",
+    "https://download.max.ru/#android?version=26.43.0",
+    "https://download.max.ru/android/release/%vendor%/%abi%/MAX.apk",
+    "https://example.com",
+    "https://fcmregistrations.googleapis.com/v1/projects/",
+    "https://firebaseinstallations.googleapis.com/v1/",
+    "https://geocode-maps.yandex.ru/v1?lang=ru_RU&results=1&format=json&geocode=",
+    "https://go.max.ru/recovery",
+    "https://market.android.com",
+    "https://max.ru",
+    "https://max.ru/",
+    "https://max.ru/:share-self-out",
+    "https://max.ru/joincall/",
+    "https://pagead2.googlesyndication.com/pagead/gen_204?id=gmob-apps",
+    "https://play.google.com",
+    "https://play.google.com/store/apps/details?id=ru.oneme.app",
+    "https://sdk-api.apptracer.ru",
+    "https://st.max.ru/emojis_sprites/emoji_sprite_",
+    "https://st.max.ru/images/disclaimers/alcohol_high.png",
+    "https://st.max.ru/images/disclaimers/alcohol_wide.png",
+    "https://st.max.ru/images/disclaimers/bankruptcy_high.png",
+    "https://st.max.ru/images/disclaimers/bankruptcy_wide.png",
+    "https://st.max.ru/images/disclaimers/credit_high.png",
+    "https://st.max.ru/images/disclaimers/credit_wide.png",
+    "https://st.max.ru/images/disclaimers/declaration_high.png",
+    "https://st.max.ru/images/disclaimers/declaration_wide.png",
+    "https://st.max.ru/images/disclaimers/drugs_high.png",
+    "https://st.max.ru/images/disclaimers/drugs_wide.png",
+    "https://st.max.ru/images/disclaimers/medical_high.png",
+    "https://st.max.ru/images/disclaimers/medical_wide.png",
+    "https://static-maps.yandex.ru/v1?lang=ru_RU&maptype=future_map&scale=1.5&size=",
+    "https://stats-dg.rustore.ru",
+    "https://tiles.api-maps.yandex.ru/v1/tiles/?lang=ru_RU&l=map&projection=web_mercator&maptype=future_map&",
+    "https://tracker-api.vk-analytics.ru/?",
+    "https://uvapi.okcdn.ru/uv/stat/externalLog",
+    "https://uvapi.okcdn.ru/uv/stat/logUvStat",
+    "https://uvapi.okcdn.ru/uv/stat/token",
+    "https://vkvideo.ru/live",
+    "https://www.google.com/maps/dir/?api=1&destination=",
+    "https://www.googleapis.com/auth/games",
+    "https://www.googleapis.com/auth/games_lite",
+    "https://www.rustore.ru/catalog/app/ru.oneme.app",
+    "https://yandex.ru/maps",
+    "index_perf_snapshots_type",
+    "initialize: advertisingId=",
+    "initialize: failed to fetch advertisingId",
+    "install_referrer",
+    "installed_apps",
+    "io.opentelemetry.api.trace.Span",
+    "io.opentelemetry.api.trace.SpanContext",
+    "io.opentelemetry.api.trace.TraceFlags",
+    "isInCallAnalyticsUploadEnabled",
+    "isInCallAnalyticsUploadEnabled()Z",
+    "logcat",
+    "logcat_logs",
+    "markDroppedAndSend: drop reason wasn't persisted, skip sending analytics",
+    "messagesListRecyclerViewAnalyticsListener",
+    "ms, perf_metrics=",
+    "mytracker-enabled",
+    "mytracker-log-level",
+    "mytrackerEnabled()Lone/me/sdk/prefs/PmsProperty;",
+    "mytrackerLogLevel()Lone/me/sdk/prefs/PmsProperty;",
+    "mytracker_",
+    "mytracker_id",
+    "mytracker_prefs",
+    "notifBuffer: handle analytics ",
+    "observe: checking reachability...",
+    "onSelfReadMarkChanged: failed to get not sent analytics",
+    "onSelfReadMarkChanged: failed to remove sent analytics entries",
+    "one.me.android.DailyAnalyticsWorker",
+    "one.me.android.media.analytics.AudioMessageAnalyticsListener",
+    "one.me.android.tasks.HostReachabilityTask",
+    "one.me.android.vendor.AppTracerCrashService",
+    "one.me.calls.analytics.CallSdkAnalyticsDelegate",
+    "one.me.calls.analytics.CallsNotificationsTracker",
+    "one.me.calls.impl.core.analytics.CallsStatsBackgroundTrigger",
+    "one.me.calls.impl.core.provider.CallsAnalyticsUploadConfigProvider",
+    "one.me.calls.impl.statistics.perf.CallFsiAnalyticsRegistrar",
+    "one.me.calls.impl.statistics.perf.CallRingtoneAnalyticsRegistrar",
+    "one.me.login.analytics.AuthEventStats",
+    "one.me.messages.list.analytics.MessageClickableElementActionsStats",
+    "one.me.messages.list.analytics.PromotedStats",
+    "one.me.messages.list.analytics.TranscriptionAnalytics",
+    "one.me.profile.telemetry.OrganizationStats",
+    "one.me.reachability.HostReachabilityChecker",
+    "one.me.sdk.media.player.analytics.ProcessTrackerListener",
+    "one.me.sdk.media.player.analytics.VideoAnalyticsListener",
+    "one.me.sdk.phoneutils.InputPhoneLogic",
+    "one.me.sdk.vendor.AdvertisingIdManager",
+    "one.me.sdk.vendor.AdvertisingIdProvider",
+    "one.me.selfservice.analytics.SelfServiceAnalytics",
+    "one.me.settings.media.autosave.analytics.AutoSaveMediaStats",
+    "one.me.settings.ringtone.RingtoneAnalyticsDelegate",
+    "one.video.player.BaseVideoPlayer.addAnalyticsListener",
+    "one.video.player.BaseVideoPlayer.removeAnalyticsListener",
+    "onelog",
+    "onelog-v2",
+    "onelog-v3",
+    "oneme_heap_dump.hprof",
+    "parseNotification: failed to parse analytics data",
+    "perf-metrics",
+    "perf_snapshots",
+    "perf_snapshots(one.me.sdk.statistics.perf.database.snapshots.SnapshotEntity).\n Expected:\n",
+    "perf_trace_",
+    "postAnalyticsEvent",
+    "putAnalyticsEntries: failed",
+    "reachabilityCheck",
+    "reachabilityCheck: ENTERING foreground",
+    "reachabilityCheck: EXITING foreground (if active)",
+    "reachabilityCheck: fail by timeout, keeping current state",
+    "reachabilityCheck: push=",
+    "ro.mytracker.preinstall.path",
+    "ru.ok.android.externcalls.analytics.internal.upload.UploadWorker",
+    "ru.ok.android.externcalls.sdk.events.AnalyticsEventListener",
+    "ru.ok.android.onelog.action.UPLOAD",
+    "ru.ok.android.onelog.action.UPLOAD_NEXT",
+    "ru.ok.messages.analytics.DailyAnalyticsWorker",
+    "ru.ok.tamtam.android.notifications.messages.newpush.fcm.analytics.FcmAnalyticsDao",
+    "ru.ok.tamtam.android.notifications.messages.tracker.NotificationsAnalytics",
+    "ru.ok.tamtam.filecache.FileCacheControllerAnalyticsListener",
+    "ru.ok.tamtam.stats.Analytics",
+    "ru.ok.tamtam.stats.AnalyticsEventEnricher",
+    "ru.ok.tamtam.upload.AnalyticsAttachUploadResultConsumer",
+    "ru.vk.store.provider.analytics.AnalyticsProvider",
+    "ru.vk.store.provider.analytics.AnalyticsProviderCallback",
+    "ru.vk.store.provider.analytics.RemoteAnalyticsProvider",
+    "rustore-host-analytics",
+    "serverMessageId is null. Unable to send inline keyboard analytics",
+    "setCustom(Ljava/lang/Object;Ljava/lang/Object;)Lru/ok/android/onelog/OneLogItem$Builder;",
+    "setProxyHost: reset proxy host to default = tracker-api.vk-analytics.ru",
+    "show_analytics_sent",
+    "socket_drop_analytics_sent",
+    "tracker-api.vk-analytics.ru",
+    "vchat.clientStats",
+    "vkcm_client_analytics_context",
+    "vkcm_sdk_analytics_events_black_list",
+    "vkcm_sdk_external_master_host_analytics_config",
+    "vkpns.analytics_payload.message_id",
+    "vkpns.analytics_payload.push_token_part",
+    "Ошибка завершения процесса чтения logcat",
+    "Ошибка инициализации чтения logcat",
+    "Ошибка чтения logcat"
+  ]
+}

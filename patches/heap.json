@@ -1,0 +1,23 @@
+[
+  {
+    "id": "heap.auto_create",
+    "mode": "false",
+    "purpose": "Tracer automatic HPROF creation",
+    "risk": "Runtime and side effects not yet verified",
+    "status": "static_only"
+  },
+  {
+    "id": "heap.process",
+    "mode": "void",
+    "purpose": "Tracer automatic heap dump processing",
+    "risk": "Runtime and side effects not yet verified",
+    "status": "static_only"
+  },
+  {
+    "id": "heap.manual_export",
+    "mode": "void",
+    "purpose": "Disable developer-only HPROF handler: both manual chooser and Tracer export entry paths",
+    "risk": "Developer dump action is unavailable; verify ordinary settings and calls. No claim that all diagnostic routes are covered.",
+    "status": "experimental"
+  }
+]

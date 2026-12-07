@@ -1,0 +1,1950 @@
+{
+  "api_sites": {
+    "call_rpc": [
+      {
+        "caller": [
+          "Lby0;",
+          "v",
+          "(Ljava/lang/Object;)Ljava/lang/Object;"
+        ],
+        "caller_rule": null,
+        "dex": "classes2.dex",
+        "offset": "0x270e90",
+        "target": [
+          "Lvw8;",
+          "<init>",
+          "(Ljava/lang/String;Ljava/lang/String;Lmy1;)V"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lo4g;",
+          "x",
+          "(Ljava/lang/Object;)Ljava/lang/Object;"
+        ],
+        "caller_rule": null,
+        "dex": "classes2.dex",
+        "offset": "0x658942",
+        "target": [
+          "Lvw8;",
+          "<init>",
+          "(Ljava/util/LinkedHashSet;)V"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lo4g;",
+          "y",
+          "(Ljava/lang/Object;)Ljava/lang/Object;"
+        ],
+        "caller_rule": null,
+        "dex": "classes2.dex",
+        "offset": "0x658a8e",
+        "target": [
+          "Lvw8;",
+          "<init>",
+          "(Ljava/util/LinkedHashSet;)V"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lss1;",
+          "v",
+          "(Ljava/lang/Object;)Ljava/lang/Object;"
+        ],
+        "caller_rule": null,
+        "dex": "classes2.dex",
+        "offset": "0x2b550e",
+        "target": [
+          "Ljo1;",
+          "<init>",
+          "(Ljava/lang/String;Ljava/lang/String;Lb7a;Lqo1;)V"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lvf;",
+          "E",
+          "(Ljava/lang/Object;)Ljava/lang/Object;"
+        ],
+        "caller_rule": null,
+        "dex": "classes2.dex",
+        "offset": "0x1f52a0",
+        "target": [
+          "Lvw8;",
+          "<init>",
+          "()V"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lbfh;",
+          "v",
+          "(Ljava/lang/Object;)Ljava/lang/Object;"
+        ],
+        "caller_rule": null,
+        "dex": "classes3.dex",
+        "offset": "0x384598",
+        "target": [
+          "Lvw8;",
+          "<init>",
+          "(BLjava/lang/String;)V"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lbfh;",
+          "v",
+          "(Ljava/lang/Object;)Ljava/lang/Object;"
+        ],
+        "caller_rule": null,
+        "dex": "classes3.dex",
+        "offset": "0x38461e",
+        "target": [
+          "Lvw8;",
+          "<init>",
+          "(BLjava/lang/String;)V"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lbgc;",
+          "v",
+          "(Ljava/lang/Object;)Ljava/lang/Object;"
+        ],
+        "caller_rule": null,
+        "dex": "classes3.dex",
+        "offset": "0x2c5d42",
+        "target": [
+          "Lvw8;",
+          "<init>",
+          "(BLjava/util/List;)V"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lbgc;",
+          "v",
+          "(Ljava/lang/Object;)Ljava/lang/Object;"
+        ],
+        "caller_rule": null,
+        "dex": "classes3.dex",
+        "offset": "0x2c5e76",
+        "target": [
+          "Lvw8;",
+          "<init>",
+          "(BLjava/util/List;)V"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lip0;",
+          "v",
+          "(Ljava/lang/Object;)Ljava/lang/Object;"
+        ],
+        "caller_rule": null,
+        "dex": "classes3.dex",
+        "offset": "0x16c294",
+        "target": [
+          "Lvw8;",
+          "<init>",
+          "(Ljava/lang/String;JLogj;)V"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lm69;",
+          "a",
+          "(Lg69;Ldo5;)Ljava/lang/Object;"
+        ],
+        "caller_rule": null,
+        "dex": "classes3.dex",
+        "offset": "0x252536",
+        "target": [
+          "Lvw8;",
+          "<init>",
+          "(Ljava/lang/String;Ljava/lang/String;Lmy1;)V"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lms5;",
+          "c",
+          "(Lgs5;)Lzg2;"
+        ],
+        "caller_rule": null,
+        "dex": "classes3.dex",
+        "offset": "0x1f171e",
+        "target": [
+          "Lvw8;",
+          "<init>",
+          "(Ljava/lang/String;Ljava/lang/String;ZLes5;Ljava/util/ArrayList;Logj;Ld19;)V"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lsr5;",
+          "accept",
+          "(Ljava/lang/Object;)V"
+        ],
+        "caller_rule": null,
+        "dex": "classes3.dex",
+        "offset": "0x1ea9fe",
+        "target": [
+          "Lvw8;",
+          "<init>",
+          "(Ljava/lang/String;JLogj;Lz99;)V"
+        ],
+        "target_rule": null
+      }
+    ],
+    "cct_producer": [
+      {
+        "caller": [
+          "Layo;",
+          "a",
+          "(Le3h;)V"
+        ],
+        "caller_rule": "cct.ml_logger_a",
+        "dex": "classes2.dex",
+        "offset": "0x836af0",
+        "target": [
+          "Locl;",
+          "a",
+          "(Lyr0;)V"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lg9p;",
+          "a",
+          "(Lyk;)V"
+        ],
+        "caller_rule": "cct.ml_logger_b",
+        "dex": "classes2.dex",
+        "offset": "0x84d950",
+        "target": [
+          "Locl;",
+          "a",
+          "(Lyr0;)V"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lg9p;",
+          "a",
+          "(Lyk;)V"
+        ],
+        "caller_rule": "cct.ml_logger_b",
+        "dex": "classes2.dex",
+        "offset": "0x84d996",
+        "target": [
+          "Locl;",
+          "a",
+          "(Lyr0;)V"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Llro;",
+          "d",
+          "(Landroid/content/Intent;)V"
+        ],
+        "caller_rule": "fcm.delivery_metrics",
+        "dex": "classes2.dex",
+        "offset": "0x827c16",
+        "target": [
+          "Locl;",
+          "a",
+          "(Lyr0;)V"
+        ],
+        "target_rule": null
+      }
+    ],
+    "cellular_routing": [
+      {
+        "caller": [
+          "Lf5n;",
+          "<init>",
+          "(JLkqm;Ljava/lang/Long;Ljava/lang/String;Lk5n;Ljava/lang/String;Lbnk;Lwf0;Lq9n;Lxo4;Ljv5;Lny8;Ljy7;Loia;Lbca;Loia;Loia;Loia;Loia;Loia;Loia;Loia;Loia;Loia;Loia;Loia;Loia;Loia;Loia;Loia;Lnb5;Loia;Loia;Lazm;)V"
+        ],
+        "caller_rule": null,
+        "dex": "classes3.dex",
+        "offset": "0x4b1c5c",
+        "target": [
+          "Landroid/net/ConnectivityManager;",
+          "requestNetwork",
+          "(Landroid/net/NetworkRequest;Landroid/net/ConnectivityManager$NetworkCallback;)V"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Ll8d;",
+          "<init>",
+          "(Lh2o;Landroid/content/Context;)V"
+        ],
+        "caller_rule": null,
+        "dex": "classes3.dex",
+        "offset": "0x2dbec2",
+        "target": [
+          "Landroid/net/ConnectivityManager;",
+          "requestNetwork",
+          "(Landroid/net/NetworkRequest;Landroid/net/ConnectivityManager$NetworkCallback;)V"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Losc;",
+          "onAvailable",
+          "(Landroid/net/Network;)V"
+        ],
+        "caller_rule": null,
+        "dex": "classes3.dex",
+        "offset": "0x2cc2a0",
+        "target": [
+          "Landroid/net/Network;",
+          "getSocketFactory",
+          "()Ljavax/net/SocketFactory;"
+        ],
+        "target_rule": null
+      }
+    ],
+    "device_id_provider": [
+      {
+        "caller": [
+          "Lcom/vk/push/core/deviceid/contentprovider/VkpnsDeviceIdContentProvider;",
+          "query",
+          "(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;"
+        ],
+        "caller_rule": null,
+        "dex": "classes.dex",
+        "offset": "0x5459e0",
+        "target": [
+          "Lbo6;",
+          "b",
+          "()Ljava/lang/String;"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lsn6;",
+          "a",
+          "(Ljava/util/HashMap;)V"
+        ],
+        "caller_rule": null,
+        "dex": "classes2.dex",
+        "offset": "0x43d2e8",
+        "target": [
+          "Lbo6;",
+          "b",
+          "()Ljava/lang/String;"
+        ],
+        "target_rule": null
+      }
+    ],
+    "dynamic_code": [
+      {
+        "caller": [
+          "Lmdd;",
+          "d",
+          "(Ljava/lang/String;)Z"
+        ],
+        "caller_rule": null,
+        "dex": "classes.dex",
+        "offset": "0x18c9d0",
+        "target": [
+          "Ljava/lang/System;",
+          "loadLibrary",
+          "(Ljava/lang/String;)V"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lhx0;",
+          "E",
+          "()Ljava/lang/Object;"
+        ],
+        "caller_rule": null,
+        "dex": "classes.dex",
+        "offset": "0x2136e0",
+        "target": [
+          "Ljava/lang/System;",
+          "loadLibrary",
+          "(Ljava/lang/String;)V"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lm6;",
+          "d",
+          "()Ljava/lang/Object;"
+        ],
+        "caller_rule": null,
+        "dex": "classes.dex",
+        "offset": "0x340c5a",
+        "target": [
+          "Ljava/lang/System;",
+          "loadLibrary",
+          "(Ljava/lang/String;)V"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Landroidx/camera/core/ImageProcessingUtil;",
+          "<clinit>",
+          "()V"
+        ],
+        "caller_rule": null,
+        "dex": "classes2.dex",
+        "offset": "0x770d24",
+        "target": [
+          "Ljava/lang/System;",
+          "loadLibrary",
+          "(Ljava/lang/String;)V"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lcom/facebook/soloader/SoLoader;",
+          "l",
+          "(ILjava/lang/String;)Z"
+        ],
+        "caller_rule": null,
+        "dex": "classes2.dex",
+        "offset": "0x7824b4",
+        "target": [
+          "Ljava/lang/System;",
+          "loadLibrary",
+          "(Ljava/lang/String;)V"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lnet/jpountz/lz4/LZ4JNI;",
+          "<clinit>",
+          "()V"
+        ],
+        "caller_rule": null,
+        "dex": "classes2.dex",
+        "offset": "0x78dcc2",
+        "target": [
+          "Ljava/lang/System;",
+          "loadLibrary",
+          "(Ljava/lang/String;)V"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lnet/jpountz/lz4/LZ4JNI;",
+          "<clinit>",
+          "()V"
+        ],
+        "caller_rule": null,
+        "dex": "classes2.dex",
+        "offset": "0x78dd7e",
+        "target": [
+          "Ljava/lang/System;",
+          "load",
+          "(Ljava/lang/String;)V"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lsnk;",
+          "c",
+          "(Ljava/lang/String;ILandroid/os/StrictMode$ThreadPolicy;)I"
+        ],
+        "caller_rule": null,
+        "dex": "classes2.dex",
+        "offset": "0x703138",
+        "target": [
+          "Ljava/lang/System;",
+          "loadLibrary",
+          "(Ljava/lang/String;)V"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Ls7i;",
+          "a",
+          "()V"
+        ],
+        "caller_rule": null,
+        "dex": "classes3.dex",
+        "offset": "0x39df4a",
+        "target": [
+          "Ljava/lang/System;",
+          "loadLibrary",
+          "(Ljava/lang/String;)V"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lu6c;",
+          "K",
+          "(ILjava/lang/String;)V"
+        ],
+        "caller_rule": null,
+        "dex": "classes3.dex",
+        "offset": "0x2abb20",
+        "target": [
+          "Ljava/lang/System;",
+          "load",
+          "(Ljava/lang/String;)V"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Ly5d;",
+          "a",
+          "(Lx5d;)Z"
+        ],
+        "caller_rule": null,
+        "dex": "classes3.dex",
+        "offset": "0x2dacda",
+        "target": [
+          "Ljava/lang/System;",
+          "loadLibrary",
+          "(Ljava/lang/String;)V"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Ly5d;",
+          "a",
+          "(Lx5d;)Z"
+        ],
+        "caller_rule": null,
+        "dex": "classes3.dex",
+        "offset": "0x2dace8",
+        "target": [
+          "Ljava/lang/System;",
+          "loadLibrary",
+          "(Ljava/lang/String;)V"
+        ],
+        "target_rule": null
+      }
+    ],
+    "heap_dump": [
+      {
+        "caller": [
+          "La89;",
+          "b",
+          "(Ljava/lang/String;)Z"
+        ],
+        "caller_rule": "heap.auto_create",
+        "dex": "classes.dex",
+        "offset": "0x457b36",
+        "target": [
+          "Landroid/os/Debug;",
+          "dumpHprofData",
+          "(Ljava/lang/String;)V"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lk18;",
+          "v",
+          "(Ljava/lang/Object;)Ljava/lang/Object;"
+        ],
+        "caller_rule": null,
+        "dex": "classes2.dex",
+        "offset": "0x489b22",
+        "target": [
+          "Landroid/os/Debug;",
+          "dumpHprofData",
+          "(Ljava/lang/String;)V"
+        ],
+        "target_rule": null
+      }
+    ],
+    "ipc_identity": [
+      {
+        "caller": [
+          "Lhbo;",
+          "g",
+          "(Landroid/content/Context;Ljava/lang/String;)I"
+        ],
+        "caller_rule": null,
+        "dex": "classes.dex",
+        "offset": "0x13235c",
+        "target": [
+          "Landroid/os/Binder;",
+          "getCallingUid",
+          "()I"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Liib;",
+          "P0",
+          "(ILjava/lang/Object;)V"
+        ],
+        "caller_rule": null,
+        "dex": "classes.dex",
+        "offset": "0x47e564",
+        "target": [
+          "Landroid/os/Binder;",
+          "clearCallingIdentity",
+          "()J"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Liib;",
+          "o",
+          "(Lhib;)V"
+        ],
+        "caller_rule": null,
+        "dex": "classes.dex",
+        "offset": "0x156e2c",
+        "target": [
+          "Landroid/os/Binder;",
+          "clearCallingIdentity",
+          "()J"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lprb;",
+          "T0",
+          "(Ljpb;IILnrb;)V"
+        ],
+        "caller_rule": null,
+        "dex": "classes.dex",
+        "offset": "0x48b358",
+        "target": [
+          "Landroid/os/Binder;",
+          "clearCallingIdentity",
+          "()J"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lprb;",
+          "f",
+          "(Loi9;ILandroid/os/Bundle;)V"
+        ],
+        "caller_rule": null,
+        "dex": "classes.dex",
+        "offset": "0x48afe2",
+        "target": [
+          "Landroid/os/Binder;",
+          "clearCallingIdentity",
+          "()J"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lprb;",
+          "o",
+          "(Loi9;ILbki;ILnrb;)V"
+        ],
+        "caller_rule": null,
+        "dex": "classes.dex",
+        "offset": "0x48ad5c",
+        "target": [
+          "Landroid/os/Binder;",
+          "clearCallingIdentity",
+          "()J"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lprb;",
+          "p0",
+          "(Loi9;I)V"
+        ],
+        "caller_rule": null,
+        "dex": "classes.dex",
+        "offset": "0x48b3e2",
+        "target": [
+          "Landroid/os/Binder;",
+          "clearCallingIdentity",
+          "()J"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lprb;",
+          "u0",
+          "(Loi9;ILandroid/os/Bundle;)V"
+        ],
+        "caller_rule": null,
+        "dex": "classes.dex",
+        "offset": "0x15979e",
+        "target": [
+          "Landroid/os/Binder;",
+          "getCallingUid",
+          "()I"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lprb;",
+          "u0",
+          "(Loi9;ILandroid/os/Bundle;)V"
+        ],
+        "caller_rule": null,
+        "dex": "classes.dex",
+        "offset": "0x1597a6",
+        "target": [
+          "Landroid/os/Binder;",
+          "getCallingPid",
+          "()I"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lprb;",
+          "u0",
+          "(Loi9;ILandroid/os/Bundle;)V"
+        ],
+        "caller_rule": null,
+        "dex": "classes.dex",
+        "offset": "0x1597e2",
+        "target": [
+          "Landroid/os/Binder;",
+          "clearCallingIdentity",
+          "()J"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lprb;",
+          "w",
+          "(Loi9;ILandroid/os/Bundle;Landroid/os/Bundle;Z)V"
+        ],
+        "caller_rule": null,
+        "dex": "classes.dex",
+        "offset": "0x48b118",
+        "target": [
+          "Landroid/os/Binder;",
+          "clearCallingIdentity",
+          "()J"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lprb;",
+          "x0",
+          "(Loi9;)V"
+        ],
+        "caller_rule": null,
+        "dex": "classes.dex",
+        "offset": "0x48ae12",
+        "target": [
+          "Landroid/os/Binder;",
+          "clearCallingIdentity",
+          "()J"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lwqb;",
+          "q0",
+          "(Loi9;Landroid/os/Bundle;)V"
+        ],
+        "caller_rule": null,
+        "dex": "classes.dex",
+        "offset": "0x15961a",
+        "target": [
+          "Landroid/os/Binder;",
+          "getCallingPid",
+          "()I"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lwqb;",
+          "q0",
+          "(Loi9;Landroid/os/Bundle;)V"
+        ],
+        "caller_rule": null,
+        "dex": "classes.dex",
+        "offset": "0x159622",
+        "target": [
+          "Landroid/os/Binder;",
+          "getCallingUid",
+          "()I"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lwqb;",
+          "q0",
+          "(Loi9;Landroid/os/Bundle;)V"
+        ],
+        "caller_rule": null,
+        "dex": "classes.dex",
+        "offset": "0x15962a",
+        "target": [
+          "Landroid/os/Binder;",
+          "clearCallingIdentity",
+          "()J"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lqpb;",
+          "g0",
+          "(Lqi9;)V"
+        ],
+        "caller_rule": null,
+        "dex": "classes.dex",
+        "offset": "0x4859c8",
+        "target": [
+          "Landroid/os/Binder;",
+          "getCallingPid",
+          "()I"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lqpb;",
+          "g0",
+          "(Lqi9;)V"
+        ],
+        "caller_rule": null,
+        "dex": "classes.dex",
+        "offset": "0x4859ce",
+        "target": [
+          "Landroid/os/Binder;",
+          "getCallingUid",
+          "()I"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lqpb;",
+          "r0",
+          "(Lqi9;)V"
+        ],
+        "caller_rule": null,
+        "dex": "classes.dex",
+        "offset": "0x48594e",
+        "target": [
+          "Landroid/os/Binder;",
+          "getCallingPid",
+          "()I"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lqpb;",
+          "r0",
+          "(Lqi9;)V"
+        ],
+        "caller_rule": null,
+        "dex": "classes.dex",
+        "offset": "0x485956",
+        "target": [
+          "Landroid/os/Binder;",
+          "getCallingUid",
+          "()I"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lcom/google/firebase/messaging/FirebaseMessaging;",
+          "j",
+          "()Z"
+        ],
+        "caller_rule": null,
+        "dex": "classes2.dex",
+        "offset": "0x787a3e",
+        "target": [
+          "Landroid/os/Binder;",
+          "getCallingUid",
+          "()I"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lhz8;",
+          "<init>",
+          "(IIILjava/lang/String;Landroid/os/IBinder;[Lcom/google/android/gms/common/api/Scope;Landroid/os/Bundle;Landroid/accounts/Account;[Lsx7;[Lsx7;ZIZLjava/lang/String;)V"
+        ],
+        "caller_rule": null,
+        "dex": "classes2.dex",
+        "offset": "0x4c1250",
+        "target": [
+          "Landroid/os/Binder;",
+          "clearCallingIdentity",
+          "()J"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lkfn;",
+          "a",
+          "(Llfn;)V"
+        ],
+        "caller_rule": null,
+        "dex": "classes2.dex",
+        "offset": "0x763f98",
+        "target": [
+          "Landroid/os/Binder;",
+          "getCallingUid",
+          "()I"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lsq;",
+          "run",
+          "()V"
+        ],
+        "caller_rule": null,
+        "dex": "classes2.dex",
+        "offset": "0x21704c",
+        "target": [
+          "Landroid/os/Binder;",
+          "getCallingUid",
+          "()I"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lui;",
+          "sendMessageAtTime",
+          "(Landroid/os/Message;J)Z"
+        ],
+        "caller_rule": null,
+        "dex": "classes2.dex",
+        "offset": "0x1fd930",
+        "target": [
+          "Landroid/os/Binder;",
+          "getCallingUid",
+          "()I"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lui;",
+          "sendMessageAtTime",
+          "(Landroid/os/Message;J)Z"
+        ],
+        "caller_rule": null,
+        "dex": "classes2.dex",
+        "offset": "0x1fd93e",
+        "target": [
+          "Landroid/os/Binder;",
+          "getCallingPid",
+          "()I"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lw7p;",
+          "U0",
+          "()V"
+        ],
+        "caller_rule": null,
+        "dex": "classes2.dex",
+        "offset": "0x84c750",
+        "target": [
+          "Landroid/os/Binder;",
+          "getCallingUid",
+          "()I"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lw7p;",
+          "U0",
+          "()V"
+        ],
+        "caller_rule": null,
+        "dex": "classes2.dex",
+        "offset": "0x84c8b4",
+        "target": [
+          "Landroid/os/Binder;",
+          "getCallingUid",
+          "()I"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lp0o;",
+          "onTransact",
+          "(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z"
+        ],
+        "caller_rule": null,
+        "dex": "classes3.dex",
+        "offset": "0x4e89f8",
+        "target": [
+          "Landroid/os/Binder;",
+          "getCallingUid",
+          "()I"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lp0o;",
+          "onTransact",
+          "(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z"
+        ],
+        "caller_rule": null,
+        "dex": "classes3.dex",
+        "offset": "0x4e8a00",
+        "target": [
+          "Landroid/os/Binder;",
+          "getCallingPid",
+          "()I"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lp0o;",
+          "onTransact",
+          "(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z"
+        ],
+        "caller_rule": null,
+        "dex": "classes3.dex",
+        "offset": "0x4e8b0e",
+        "target": [
+          "Landroid/os/Binder;",
+          "getCallingUid",
+          "()I"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lp0o;",
+          "onTransact",
+          "(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z"
+        ],
+        "caller_rule": null,
+        "dex": "classes3.dex",
+        "offset": "0x4e8b16",
+        "target": [
+          "Landroid/os/Binder;",
+          "getCallingPid",
+          "()I"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lp0o;",
+          "onTransact",
+          "(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z"
+        ],
+        "caller_rule": null,
+        "dex": "classes3.dex",
+        "offset": "0x4e8bb8",
+        "target": [
+          "Landroid/os/Binder;",
+          "getCallingUid",
+          "()I"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lp0o;",
+          "onTransact",
+          "(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z"
+        ],
+        "caller_rule": null,
+        "dex": "classes3.dex",
+        "offset": "0x4e8bc0",
+        "target": [
+          "Landroid/os/Binder;",
+          "getCallingPid",
+          "()I"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lp0o;",
+          "onTransact",
+          "(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z"
+        ],
+        "caller_rule": null,
+        "dex": "classes3.dex",
+        "offset": "0x4e8c76",
+        "target": [
+          "Landroid/os/Binder;",
+          "getCallingUid",
+          "()I"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lp0o;",
+          "onTransact",
+          "(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z"
+        ],
+        "caller_rule": null,
+        "dex": "classes3.dex",
+        "offset": "0x4e8c7e",
+        "target": [
+          "Landroid/os/Binder;",
+          "getCallingPid",
+          "()I"
+        ],
+        "target_rule": null
+      }
+    ],
+    "mytracker_api": [
+      {
+        "caller": [
+          "Lcom/my/tracker/MyTracker;",
+          "trackEvent",
+          "(Ljava/lang/String;)V"
+        ],
+        "caller_rule": null,
+        "dex": "classes.dex",
+        "offset": "0x545722",
+        "target": [
+          "Lcom/my/tracker/MyTracker;",
+          "trackEvent",
+          "(Ljava/lang/String;Ljava/util/Map;)V"
+        ],
+        "target_rule": "mytracker.event"
+      },
+      {
+        "caller": [
+          "Lcom/my/tracker/MyTrackerParams;",
+          "setCustomUserId",
+          "(Ljava/lang/String;)Lcom/my/tracker/MyTrackerParams;"
+        ],
+        "caller_rule": "mytracker.user_id",
+        "dex": "classes.dex",
+        "offset": "0x19b49c",
+        "target": [
+          "Lcom/my/tracker/MyTrackerParams;",
+          "setCustomUserIds",
+          "([Ljava/lang/String;)Lcom/my/tracker/MyTrackerParams;"
+        ],
+        "target_rule": "mytracker.user_ids"
+      },
+      {
+        "caller": [
+          "Lcom/my/tracker/userlifecycle/MyTrackerUserLifecycle;",
+          "trackInviteEvent",
+          "()V"
+        ],
+        "caller_rule": null,
+        "dex": "classes.dex",
+        "offset": "0x54581a",
+        "target": [
+          "Lcom/my/tracker/userlifecycle/MyTrackerUserLifecycle;",
+          "trackInviteEvent",
+          "(Ljava/util/Map;)V"
+        ],
+        "target_rule": "mytracker.invite"
+      },
+      {
+        "caller": [
+          "Lcom/my/tracker/userlifecycle/MyTrackerUserLifecycle;",
+          "trackLoginEvent",
+          "(Ljava/lang/String;Ljava/lang/String;)V"
+        ],
+        "caller_rule": null,
+        "dex": "classes.dex",
+        "offset": "0x1a0a22",
+        "target": [
+          "Lcom/my/tracker/userlifecycle/MyTrackerUserLifecycle;",
+          "trackLoginEvent",
+          "(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V"
+        ],
+        "target_rule": "mytracker.login"
+      },
+      {
+        "caller": [
+          "Lcom/my/tracker/userlifecycle/MyTrackerUserLifecycle;",
+          "trackRegistrationEvent",
+          "(Ljava/lang/String;Ljava/lang/String;)V"
+        ],
+        "caller_rule": null,
+        "dex": "classes.dex",
+        "offset": "0x5458a2",
+        "target": [
+          "Lcom/my/tracker/userlifecycle/MyTrackerUserLifecycle;",
+          "trackRegistrationEvent",
+          "(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V"
+        ],
+        "target_rule": "mytracker.registration"
+      },
+      {
+        "caller": [
+          "Lb5d;",
+          "a",
+          "(Landroid/app/Application;Lfu5;Loia;Ld1i;)V"
+        ],
+        "caller_rule": "mytracker.wrapper",
+        "dex": "classes.dex",
+        "offset": "0x1df676",
+        "target": [
+          "Lcom/my/tracker/MyTrackerParams;",
+          "setCustomUserId",
+          "(Ljava/lang/String;)Lcom/my/tracker/MyTrackerParams;"
+        ],
+        "target_rule": "mytracker.user_id"
+      },
+      {
+        "caller": [
+          "Lb5d;",
+          "a",
+          "(Landroid/app/Application;Lfu5;Loia;Ld1i;)V"
+        ],
+        "caller_rule": "mytracker.wrapper",
+        "dex": "classes.dex",
+        "offset": "0x1df686",
+        "target": [
+          "Lcom/my/tracker/MyTrackerParams;",
+          "setCustomUserId",
+          "(Ljava/lang/String;)Lcom/my/tracker/MyTrackerParams;"
+        ],
+        "target_rule": "mytracker.user_id"
+      },
+      {
+        "caller": [
+          "Lb5d;",
+          "a",
+          "(Landroid/app/Application;Lfu5;Loia;Ld1i;)V"
+        ],
+        "caller_rule": "mytracker.wrapper",
+        "dex": "classes.dex",
+        "offset": "0x1df706",
+        "target": [
+          "Lcom/my/tracker/MyTracker;",
+          "initTracker",
+          "(Ljava/lang/String;Landroid/app/Application;)V"
+        ],
+        "target_rule": "mytracker.init"
+      },
+      {
+        "caller": [
+          "La5d;",
+          "v",
+          "(Ljava/lang/Object;)Ljava/lang/Object;"
+        ],
+        "caller_rule": null,
+        "dex": "classes.dex",
+        "offset": "0x38e59a",
+        "target": [
+          "Lcom/my/tracker/userlifecycle/MyTrackerUserLifecycle;",
+          "trackLoginEvent",
+          "(Ljava/lang/String;Ljava/lang/String;)V"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "La5d;",
+          "v",
+          "(Ljava/lang/Object;)Ljava/lang/Object;"
+        ],
+        "caller_rule": null,
+        "dex": "classes.dex",
+        "offset": "0x38e5b8",
+        "target": [
+          "Lcom/my/tracker/MyTrackerParams;",
+          "setCustomUserId",
+          "(Ljava/lang/String;)Lcom/my/tracker/MyTrackerParams;"
+        ],
+        "target_rule": "mytracker.user_id"
+      },
+      {
+        "caller": [
+          "Lnd;",
+          "y",
+          "(Ljava/lang/Object;)Ljava/lang/Object;"
+        ],
+        "caller_rule": null,
+        "dex": "classes2.dex",
+        "offset": "0x1eb86c",
+        "target": [
+          "Lcom/my/tracker/userlifecycle/MyTrackerUserLifecycle;",
+          "trackRegistrationEvent",
+          "(Ljava/lang/String;Ljava/lang/String;)V"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lone/me/android/deeplink/LinkInterceptorActivity;",
+          "onCreate",
+          "(Landroid/os/Bundle;)V"
+        ],
+        "caller_rule": null,
+        "dex": "classes2.dex",
+        "offset": "0x790932",
+        "target": [
+          "Lcom/my/tracker/MyTracker;",
+          "handleDeeplink",
+          "(Landroid/content/Intent;)Ljava/lang/String;"
+        ],
+        "target_rule": null
+      }
+    ],
+    "package_install": [
+      {
+        "caller": [
+          "Lkv;",
+          "v",
+          "(Ljava/lang/Object;)Ljava/lang/Object;"
+        ],
+        "caller_rule": null,
+        "dex": "classes3.dex",
+        "offset": "0x15692c",
+        "target": [
+          "Landroid/content/pm/PackageInstaller;",
+          "createSession",
+          "(Landroid/content/pm/PackageInstaller$SessionParams;)I"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lmv;",
+          "v",
+          "(Ljava/lang/Object;)Ljava/lang/Object;"
+        ],
+        "caller_rule": null,
+        "dex": "classes3.dex",
+        "offset": "0x156f34",
+        "target": [
+          "Landroid/content/pm/PackageInstaller$Session;",
+          "commit",
+          "(Landroid/content/IntentSender;)V"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lov;",
+          "a",
+          "(Landroid/content/pm/PackageInstaller;Landroid/content/pm/PackageInstaller$Session;IZLlq8;Ldo5;)Ljava/lang/Object;"
+        ],
+        "caller_rule": null,
+        "dex": "classes3.dex",
+        "offset": "0x15723a",
+        "target": [
+          "Landroid/content/pm/PackageInstaller$Session;",
+          "requestUserPreapproval",
+          "(Landroid/content/pm/PackageInstaller$PreapprovalDetails;Landroid/content/IntentSender;)V"
+        ],
+        "target_rule": null
+      }
+    ],
+    "process_start": [
+      {
+        "caller": [
+          "Lm2o;",
+          "<clinit>",
+          "()V"
+        ],
+        "caller_rule": null,
+        "dex": "classes.dex",
+        "offset": "0x19e764",
+        "target": [
+          "Ljava/lang/Runtime;",
+          "exec",
+          "(Ljava/lang/String;)Ljava/lang/Process;"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lq2e;",
+          "b",
+          "(Ldo5;)V"
+        ],
+        "caller_rule": "logcat.collect",
+        "dex": "classes.dex",
+        "offset": "0x4bb67c",
+        "target": [
+          "Ljava/lang/ProcessBuilder;",
+          "start",
+          "()Ljava/lang/Process;"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lq2e;",
+          "c",
+          "(Lj2e;Ljava/nio/file/Path;Ldo5;)V"
+        ],
+        "caller_rule": "logcat.rotate",
+        "dex": "classes.dex",
+        "offset": "0x4bb90e",
+        "target": [
+          "Ljava/lang/ProcessBuilder;",
+          "start",
+          "()Ljava/lang/Process;"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lum9;",
+          "v",
+          "(Ljava/lang/Object;)Ljava/lang/Object;"
+        ],
+        "caller_rule": null,
+        "dex": "classes2.dex",
+        "offset": "0x4f7f6a",
+        "target": [
+          "Ljava/lang/Runtime;",
+          "exec",
+          "([Ljava/lang/String;)Ljava/lang/Process;"
+        ],
+        "target_rule": null
+      }
+    ],
+    "tls_proceed": [
+      {
+        "caller": [
+          "Ldce;",
+          "onReceivedSslError",
+          "(Landroid/webkit/WebView;Landroid/webkit/SslErrorHandler;Landroid/net/http/SslError;)V"
+        ],
+        "caller_rule": null,
+        "dex": "classes3.dex",
+        "offset": "0x30e346",
+        "target": [
+          "Landroid/webkit/SslErrorHandler;",
+          "proceed",
+          "()V"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Ldce;",
+          "onReceivedSslError",
+          "(Landroid/webkit/WebView;Landroid/webkit/SslErrorHandler;Landroid/net/http/SslError;)V"
+        ],
+        "caller_rule": null,
+        "dex": "classes3.dex",
+        "offset": "0x30e3e8",
+        "target": [
+          "Landroid/webkit/SslErrorHandler;",
+          "proceed",
+          "()V"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lnfg;",
+          "v",
+          "(Ljava/lang/Object;)Ljava/lang/Object;"
+        ],
+        "caller_rule": null,
+        "dex": "classes3.dex",
+        "offset": "0x34efcc",
+        "target": [
+          "Landroid/webkit/SslErrorHandler;",
+          "proceed",
+          "()V"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lofg;",
+          "onReceivedSslError",
+          "(Landroid/webkit/WebView;Landroid/webkit/SslErrorHandler;Landroid/net/http/SslError;)V"
+        ],
+        "caller_rule": null,
+        "dex": "classes3.dex",
+        "offset": "0x34f0c4",
+        "target": [
+          "Landroid/webkit/SslErrorHandler;",
+          "proceed",
+          "()V"
+        ],
+        "target_rule": null
+      }
+    ],
+    "uri_grants": [
+      {
+        "caller": [
+          "Lk18;",
+          "v",
+          "(Ljava/lang/Object;)Ljava/lang/Object;"
+        ],
+        "caller_rule": null,
+        "dex": "classes2.dex",
+        "offset": "0x489c6a",
+        "target": [
+          "Landroid/content/Context;",
+          "grantUriPermission",
+          "(Ljava/lang/String;Landroid/net/Uri;I)V"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lsze;",
+          "e",
+          "(Landroid/content/Context;Ljava/io/File;)V"
+        ],
+        "caller_rule": null,
+        "dex": "classes3.dex",
+        "offset": "0x32a58a",
+        "target": [
+          "Landroid/content/Context;",
+          "grantUriPermission",
+          "(Ljava/lang/String;Landroid/net/Uri;I)V"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Ltdh;",
+          "v",
+          "(Ljava/lang/Object;)Ljava/lang/Object;"
+        ],
+        "caller_rule": null,
+        "dex": "classes3.dex",
+        "offset": "0x3814d4",
+        "target": [
+          "Landroid/content/Context;",
+          "grantUriPermission",
+          "(Ljava/lang/String;Landroid/net/Uri;I)V"
+        ],
+        "target_rule": null
+      }
+    ],
+    "webview_bridge": [
+      {
+        "caller": [
+          "Lone/me/chatmedia/viewer/VideoWebViewScreen;",
+          "b2",
+          "(Lcmk;)V"
+        ],
+        "caller_rule": null,
+        "dex": "classes2.dex",
+        "offset": "0x7aa420",
+        "target": [
+          "Landroid/webkit/WebView;",
+          "setWebContentsDebuggingEnabled",
+          "(Z)V"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lo3n;",
+          "b",
+          "(Ljava/lang/Object;)Ljava/lang/Object;"
+        ],
+        "caller_rule": null,
+        "dex": "classes3.dex",
+        "offset": "0x4ac9a2",
+        "target": [
+          "Landroid/webkit/WebView;",
+          "setWebContentsDebuggingEnabled",
+          "(Z)V"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lo3n;",
+          "b",
+          "(Ljava/lang/Object;)Ljava/lang/Object;"
+        ],
+        "caller_rule": null,
+        "dex": "classes3.dex",
+        "offset": "0x4acaf8",
+        "target": [
+          "Landroid/webkit/WebView;",
+          "addJavascriptInterface",
+          "(Ljava/lang/Object;Ljava/lang/String;)V"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lo3n;",
+          "b",
+          "(Ljava/lang/Object;)Ljava/lang/Object;"
+        ],
+        "caller_rule": null,
+        "dex": "classes3.dex",
+        "offset": "0x4acb10",
+        "target": [
+          "Landroid/webkit/WebView;",
+          "addJavascriptInterface",
+          "(Ljava/lang/Object;Ljava/lang/String;)V"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lo3n;",
+          "b",
+          "(Ljava/lang/Object;)Ljava/lang/Object;"
+        ],
+        "caller_rule": null,
+        "dex": "classes3.dex",
+        "offset": "0x4acb3c",
+        "target": [
+          "Landroid/webkit/WebView;",
+          "addJavascriptInterface",
+          "(Ljava/lang/Object;Ljava/lang/String;)V"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lone/me/webview/FaqWebViewWidget;",
+          "onCreateView",
+          "(Landroid/view/ViewGroup;Landroid/os/Bundle;)Landroid/view/View;"
+        ],
+        "caller_rule": null,
+        "dex": "classes3.dex",
+        "offset": "0x5165de",
+        "target": [
+          "Landroid/webkit/WebView;",
+          "setWebContentsDebuggingEnabled",
+          "(Z)V"
+        ],
+        "target_rule": null
+      },
+      {
+        "caller": [
+          "Lone/me/webview/PromotedWebViewWidget;",
+          "onCreateView",
+          "(Landroid/view/ViewGroup;Landroid/os/Bundle;)Landroid/view/View;"
+        ],
+        "caller_rule": null,
+        "dex": "classes3.dex",
+        "offset": "0x516ae8",
+        "target": [
+          "Landroid/webkit/WebView;",
+          "setWebContentsDebuggingEnabled",
+          "(Z)V"
+        ],
+        "target_rule": null
+      }
+    ]
+  },
+  "direct_invokes": 798719,
+  "limitations": "Direct instructions only. Caller/target rule means descriptor match, not a proof of runtime reachability or suppression.",
+  "literal_sites": {
+    "FCM_CLIENT_EVENT_LOGGING": [
+      {
+        "dex": "classes2.dex",
+        "method": [
+          "Llro;",
+          "d",
+          "(Landroid/content/Intent;)V"
+        ],
+        "offset": "0x827bd2",
+        "rule": "fcm.delivery_metrics"
+      }
+    ],
+    "FIREBASE_ML_SDK": [
+      {
+        "dex": "classes2.dex",
+        "method": [
+          "Lwxo;",
+          "get",
+          "()Ljava/lang/Object;"
+        ],
+        "offset": "0x836744",
+        "rule": null
+      }
+    ],
+    "GDT_CLIENT_METRICS": [
+      {
+        "dex": "classes2.dex",
+        "method": [
+          "Lotb;",
+          "p",
+          "(Lzt0;I)V"
+        ],
+        "offset": "0x57323c",
+        "rule": null
+      }
+    ],
+    "GET_HOST_REACHABILITY": [
+      {
+        "dex": "classes2.dex",
+        "method": [
+          "Lby0;",
+          "A",
+          "(Ljava/lang/Object;)Ljava/lang/Object;"
+        ],
+        "offset": "0x26eebe",
+        "rule": "network.reachability_event"
+      }
+    ],
+    "HOST_REACHABILITY": [
+      {
+        "dex": "classes2.dex",
+        "method": [
+          "Lby0;",
+          "A",
+          "(Ljava/lang/Object;)Ljava/lang/Object;"
+        ],
+        "offset": "0x26eeba",
+        "rule": "network.reachability_event"
+      }
+    ],
+    "WebAppVerifyMobileId": [
+      {
+        "dex": "classes3.dex",
+        "method": [
+          "Le9n;",
+          "<init>",
+          "(Ljca;Loia;)V"
+        ],
+        "offset": "0x4b952e",
+        "rule": null
+      },
+      {
+        "dex": "classes3.dex",
+        "method": [
+          "Le9n;",
+          "a",
+          "(Ljava/lang/String;Ljava/lang/String;Lbo5;)Ljava/lang/Object;"
+        ],
+        "offset": "0x4b9220",
+        "rule": null
+      },
+      {
+        "dex": "classes3.dex",
+        "method": [
+          "Le9n;",
+          "b",
+          "(Ljava/lang/String;)Z"
+        ],
+        "offset": "0x4b9164",
+        "rule": null
+      },
+      {
+        "dex": "classes3.dex",
+        "method": [
+          "Ltfl;",
+          "v",
+          "(Ljava/lang/Object;)Ljava/lang/Object;"
+        ],
+        "offset": "0x44ae9c",
+        "rule": null
+      },
+      {
+        "dex": "classes3.dex",
+        "method": [
+          "Lz4m;",
+          "c",
+          "()Ljava/lang/String;"
+        ],
+        "offset": "0x47ae48",
+        "rule": null
+      }
+    ],
+    "analytics-enabled": [
+      {
+        "dex": "classes.dex",
+        "method": [
+          "Lfif;",
+          "<clinit>",
+          "()V"
+        ],
+        "offset": "0x26580a",
+        "rule": null
+      }
+    ],
+    "dps": [
+      {
+        "dex": "classes.dex",
+        "method": [
+          "Lone/me/android/initialization/AccountInitializer;",
+          "d",
+          "(Lone/me/android/OneMeApplication;Lone/me/android/initialization/AccountInitializer;)V"
+        ],
+        "offset": "0x1dd272",
+        "rule": "dps.account_init"
+      },
+      {
+        "dex": "classes.dex",
+        "method": [
+          "Lfif;",
+          "<clinit>",
+          "()V"
+        ],
+        "offset": "0x265f5c",
+        "rule": null
+      }
+    ],
+    "log.externalLog": [
+      {
+        "dex": "classes3.dex",
+        "method": [
+          "Lbtd;",
+          "<clinit>",
+          "()V"
+        ],
+        "offset": "0x2f1dd0",
+        "rule": null
+      },
+      {
+        "dex": "classes3.dex",
+        "method": [
+          "Lctd;",
+          "<init>",
+          "(Ljava/lang/String;Ljava/lang/String;Lftd;Ljava/lang/String;)V"
+        ],
+        "offset": "0x2f1ff2",
+        "rule": null
+      }
+    ],
+    "log.externalLog.upload": [
+      {
+        "dex": "classes3.dex",
+        "method": [
+          "Lbtd;",
+          "f",
+          "(La2;)V"
+        ],
+        "offset": "0x2f1eb2",
+        "rule": null
+      }
+    ],
+    "mytracker-enabled": [
+      {
+        "dex": "classes.dex",
+        "method": [
+          "Lfif;",
+          "<clinit>",
+          "()V"
+        ],
+        "offset": "0x26512a",
+        "rule": null
+      }
+    ],
+    "tracer_is_disabled": [
+      {
+        "dex": "classes.dex",
+        "method": [
+          "Li6l;",
+          "a",
+          "(Landroid/content/Context;)V"
+        ],
+        "offset": "0x327936",
+        "rule": "tracer.startup"
+      }
+    ],
+    "vchat.clientStats": [
+      {
+        "dex": "classes3.dex",
+        "method": [
+          "Lax1;",
+          "e",
+          "(Lg2o;Ljava/lang/String;Ljava/lang/String;Lzl4;)V"
+        ],
+        "offset": "0x193176",
+        "rule": "calls.send"
+      },
+      {
+        "dex": "classes3.dex",
+        "method": [
+          "Ljo1;",
+          "<init>",
+          "(Ljava/lang/String;Ljava/lang/String;Lb7a;Lqo1;)V"
+        ],
+        "offset": "0x18fb50",
+        "rule": null
+      }
+    ],
+    "vchat.getLogUploadUrl": [
+      {
+        "dex": "classes3.dex",
+        "method": [
+          "Lvw8;",
+          "<init>",
+          "(BLjava/lang/String;)V"
+        ],
+        "offset": "0x248f8a",
+        "rule": null
+      }
+    ],
+    "web_app:ssl_check": [
+      {
+        "dex": "classes.dex",
+        "method": [
+          "Lcxa;",
+          "<init>",
+          "(Landroid/content/Context;Lv18;Lfva;Loia;Loia;)V"
+        ],
+        "offset": "0x2b4fe0",
+        "rule": null
+      }
+    ]
+  },
+  "methods": 108431,
+  "sha256": "4773087c0410cbbe58350b0099882ffbaa5cc0cd257a12c38a81e9d806a55629"
+}

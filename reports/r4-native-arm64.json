@@ -1,0 +1,397 @@
+{
+  "apk_sha256": "4773087c0410cbbe58350b0099882ffbaa5cc0cd257a12c38a81e9d806a55629",
+  "architecture": "arm64-v8a",
+  "libraries": [
+    {
+      "bytes": 5774272,
+      "file": "lib/arm64-v8a/libEnhancementLibShared.so",
+      "import_count": 328,
+      "indicators": [
+        {
+          "offset": "0x6ccbd",
+          "text": "/proc/cpuinfo"
+        },
+        {
+          "offset": "0x6e0cc",
+          "text": "/sys/devices/system/cpu/kernel_max"
+        },
+        {
+          "offset": "0x6f246",
+          "text": "/sys/devices/system/cpu/cpu%u/cpufreq/cpuinfo_min_freq"
+        },
+        {
+          "offset": "0x6ff3a",
+          "text": "/sys/devices/system/cpu/cpu%u/topology/physical_package_id"
+        },
+        {
+          "offset": "0x704ec",
+          "text": "/proc/self/fd/"
+        },
+        {
+          "offset": "0x71809",
+          "text": "failed to parse processor information from /proc/cpuinfo"
+        },
+        {
+          "offset": "0x73cb3",
+          "text": "Select TensorFlow op(s), included in the given model, is(are) not supported by this interpreter. Make sure you apply/link the Flex delegate before inference. For the Android, it can be resolved by adding \"org.tensorflow:tensorflow-lite-select-tf-ops\" dependency. See instructions: https://www.tensorflow.org/lite/guide/ops_select"
+        },
+        {
+          "offset": "0x74b5c",
+          "text": "/sys/devices/system/cpu/cpu%u/topology/core_siblings_list"
+        },
+        {
+          "offset": "0x77c4a",
+          "text": "/sys/devices/system/cpu/cpu%u/cpufreq/cpuinfo_max_freq"
+        },
+        {
+          "offset": "0x7dff3",
+          "text": "/sys/devices/system/cpu/possible"
+        },
+        {
+          "offset": "0x83aec",
+          "text": "See instructions: https://www.tensorflow.org/lite/guide/ops_custom "
+        },
+        {
+          "offset": "0x86901",
+          "text": "/sys/devices/system/cpu/present"
+        },
+        {
+          "offset": "0x92ea6",
+          "text": "N6tflite9telemetry17TelemetryProfilerE"
+        },
+        {
+          "offset": "0x92ecd",
+          "text": "N6tflite9telemetry23TfLiteTelemetryProfilerE"
+        },
+        {
+          "offset": "0x581291",
+          "text": "Android (13691557, +pgo, +bolt, +lto, +mlgo, based on r522817d) clang version 18.0.4 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)"
+        }
+      ],
+      "watched_imports": [
+        "__system_property_get",
+        "dlopen",
+        "dlsym",
+        "fopen",
+        "open"
+      ]
+    },
+    {
+      "bytes": 1292904,
+      "file": "lib/arm64-v8a/libc++_shared.so",
+      "import_count": 161,
+      "indicators": [
+        {
+          "offset": "0x13b078",
+          "text": "Android (11695104, +pgo, +bolt, +lto, +mlgo, based on r522817) clang version 18.0.1 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)"
+        },
+        {
+          "offset": "0x13b130",
+          "text": "Android (13691557, +pgo, +bolt, +lto, +mlgo, based on r522817d) clang version 18.0.4 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)"
+        }
+      ],
+      "watched_imports": [
+        "__system_property_get",
+        "fopen",
+        "ioctl",
+        "open",
+        "openat",
+        "readlink"
+      ]
+    },
+    {
+      "bytes": 7112,
+      "file": "lib/arm64-v8a/libdatastore_shared_counter.so",
+      "import_count": 10,
+      "indicators": [
+        {
+          "offset": "0x143b",
+          "text": "Android (9352603, based on r450784d1) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6)"
+        }
+      ],
+      "watched_imports": [
+        "__system_property_get"
+      ]
+    },
+    {
+      "bytes": 1954384,
+      "file": "lib/arm64-v8a/libffmpg.so",
+      "import_count": 143,
+      "indicators": [
+        {
+          "offset": "0x68548",
+          "text": "If you want to help, upload a sample of this file to https://streams.videolan.org/upload/ and contact the ffmpeg-devel mailing list. (ffmpeg-devel@ffmpeg.org)"
+        },
+        {
+          "offset": "0x1dc900",
+          "text": "Android (7019983 based on r365631c3) clang version 9.0.9 (https://android.googlesource.com/toolchain/llvm-project a2a1e703c0edb03ba29944e529ccbf457742737b) (based on LLVM 9.0.9svn)"
+        },
+        {
+          "offset": "0x1dca02",
+          "text": "Android (7155654, based on r399163b1) clang version 11.0.5 (https://android.googlesource.com/toolchain/llvm-project 87f1315dfbea7c137aa2e6d362dbb457e388158d)"
+        }
+      ],
+      "watched_imports": [
+        "__android_log_print",
+        "fopen",
+        "open"
+      ]
+    },
+    {
+      "bytes": 318992,
+      "file": "lib/arm64-v8a/libgifimage.so",
+      "import_count": 65,
+      "indicators": [
+        {
+          "offset": "0x4d531",
+          "text": "Android (12285214, +pgo, +bolt, +lto, +mlgo, based on r522817b) clang version 18.0.2 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)"
+        }
+      ],
+      "watched_imports": [
+        "__android_log_print",
+        "__system_property_get"
+      ]
+    },
+    {
+      "bytes": 32528,
+      "file": "lib/arm64-v8a/libimage_processing_util_jni.so",
+      "import_count": 18,
+      "indicators": [
+        {
+          "offset": "0x7701",
+          "text": "Android (12027248, +pgo, +bolt, +lto, +mlgo, based on r522817) clang version 18.0.1 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)"
+        }
+      ],
+      "watched_imports": [
+        "__android_log_print"
+      ]
+    },
+    {
+      "bytes": 8760,
+      "file": "lib/arm64-v8a/libimagepipeline.so",
+      "import_count": 9,
+      "indicators": [
+        {
+          "offset": "0x1a39",
+          "text": "Android (12285214, +pgo, +bolt, +lto, +mlgo, based on r522817b) clang version 18.0.2 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)"
+        }
+      ],
+      "watched_imports": [
+        "__android_log_print"
+      ]
+    },
+    {
+      "bytes": 12793952,
+      "file": "lib/arm64-v8a/libjingle_peerconnection_so.so",
+      "import_count": 340,
+      "indicators": [
+        {
+          "offset": "0x81ac1",
+          "text": "the future. See https://crbug.com/1053756"
+        },
+        {
+          "offset": "0x8c217",
+          "text": "/proc/cpuinfo"
+        },
+        {
+          "offset": "0x8f1de",
+          "text": "). This is undefined behaviour. Application writers should ensure that the min delay is always less than or equals max delay. If trying to use the playout delay header extensions described in https://webrtc.googlesource.com/src/+/refs/heads/main/docs/native-code/rtp-hdrext/playout-delay/, be careful that a playout delay hint or A/V sync settings may have caused this conflict."
+        },
+        {
+          "offset": "0xb6352",
+          "text": "/sys/devices/system/cpu/possible"
+        },
+        {
+          "offset": "0xc9943",
+          "text": "/sys/devices/system/cpu/present"
+        },
+        {
+          "offset": "0xd475a",
+          "text": "http://www.webrtc.org/experiments/rtp-hdrext/abs-send-time"
+        },
+        {
+          "offset": "0xd4795",
+          "text": "http://www.webrtc.org/experiments/rtp-hdrext/abs-capture-time"
+        },
+        {
+          "offset": "0xd47ee",
+          "text": "http://www.webrtc.org/experiments/rtp-hdrext/video-content-type"
+        },
+        {
+          "offset": "0xd482e",
+          "text": "http://www.webrtc.org/experiments/rtp-hdrext/video-timing"
+        },
+        {
+          "offset": "0xd4868",
+          "text": "http://www.webrtc.org/experiments/rtp-hdrext/generic-frame-descriptor-00"
+        },
+        {
+          "offset": "0xd48b1",
+          "text": "https://aomediacodec.github.io/av1-rtp-spec/#dependency-descriptor-rtp-header-extension"
+        },
+        {
+          "offset": "0xd4909",
+          "text": "http://www.webrtc.org/experiments/rtp-hdrext/video-layers-allocation00"
+        },
+        {
+          "offset": "0xd4950",
+          "text": "http://www.ietf.org/id/draft-holmer-rmcat-transport-wide-cc-extensions-01"
+        },
+        {
+          "offset": "0xd499a",
+          "text": "http://www.webrtc.org/experiments/rtp-hdrext/transport-wide-cc-02"
+        },
+        {
+          "offset": "0xd49dc",
+          "text": "http://www.webrtc.org/experiments/rtp-hdrext/playout-delay"
+        },
+        {
+          "offset": "0xd4a17",
+          "text": "http://www.webrtc.org/experiments/rtp-hdrext/color-space"
+        },
+        {
+          "offset": "0xd4ad9",
+          "text": "http://www.webrtc.org/experiments/rtp-hdrext/video-frame-tracking-id"
+        },
+        {
+          "offset": "0xd4b4a",
+          "text": "http://www.webrtc.org/experiments/rtp-hdrext/corruption-detection"
+        },
+        {
+          "offset": "0x51a31a",
+          "text": "2http://crl.comodoca.com/AAACertificateServices.crl06"
+        },
+        {
+          "offset": "0x51a354",
+          "text": "0http://crl.comodo.net/AAACertificateServices.crl0"
+        },
+        {
+          "offset": "0x51a76d",
+          "text": "8http://crl.comodoca.com/COMODOCertificationAuthority.crl0"
+        },
+        {
+          "offset": "0x5294d5",
+          "text": "http://www.webrtc.org/experiments/rtp-hdrext/inband-cn"
+        }
+      ],
+      "watched_imports": [
+        "__android_log_print",
+        "__android_log_write",
+        "__system_property_get",
+        "connect",
+        "dlopen",
+        "dlsym",
+        "fopen",
+        "getaddrinfo",
+        "ioctl",
+        "open",
+        "recvfrom",
+        "recvmsg",
+        "sendto",
+        "socket"
+      ]
+    },
+    {
+      "bytes": 743336,
+      "file": "lib/arm64-v8a/libmax.so",
+      "import_count": 167,
+      "indicators": [
+        {
+          "offset": "0x1055b",
+          "text": "<svg xmlns=\"http://www.w3.org/2000/svg\" version=\"1.1\" viewBox=\"%d %d %d %d\" stroke=\"none\">"
+        },
+        {
+          "offset": "0x10dd5",
+          "text": "<!DOCTYPE svg PUBLIC \"-//W3C//DTD SVG 1.1//EN\" \"http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd\">"
+        },
+        {
+          "offset": "0x112ed",
+          "text": "<path xmlns=\"http://www.w3.org/2000/svg\" d=\"%s\" transform=\"rotate(-180 50 50)\"/>"
+        },
+        {
+          "offset": "0x1199f",
+          "text": "<path xmlns=\"http://www.w3.org/2000/svg\" d=\"%s\" transform=\"rotate(90 50 50)\"/>"
+        },
+        {
+          "offset": "0x122d3",
+          "text": "<path xmlns=\"http://www.w3.org/2000/svg\" d=\"%s\" />"
+        },
+        {
+          "offset": "0x138bf",
+          "text": "<path xmlns=\"http://www.w3.org/2000/svg\" d=\"%s\" transform=\"rotate(-90 50 50)\"/>"
+        },
+        {
+          "offset": "0xb4f08",
+          "text": "Android (7155654, based on r399163b1) clang version 11.0.5 (https://android.googlesource.com/toolchain/llvm-project 87f1315dfbea7c137aa2e6d362dbb457e388158d)"
+        }
+      ],
+      "watched_imports": [
+        "__android_log_print",
+        "dlopen",
+        "dlsym",
+        "fopen"
+      ]
+    },
+    {
+      "bytes": 23712,
+      "file": "lib/arm64-v8a/libnative-filters.so",
+      "import_count": 11,
+      "indicators": [
+        {
+          "offset": "0x54a1",
+          "text": "Android (12285214, +pgo, +bolt, +lto, +mlgo, based on r522817b) clang version 18.0.2 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)"
+        }
+      ],
+      "watched_imports": [
+        "__android_log_print"
+      ]
+    },
+    {
+      "bytes": 585376,
+      "file": "lib/arm64-v8a/libnative-imagetranscoder.so",
+      "import_count": 60,
+      "indicators": [
+        {
+          "offset": "0x10ecf",
+          "text": "/proc/cpuinfo"
+        },
+        {
+          "offset": "0x8e5c1",
+          "text": "Android (12285214, +pgo, +bolt, +lto, +mlgo, based on r522817b) clang version 18.0.2 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)"
+        }
+      ],
+      "watched_imports": [
+        "__android_log_print",
+        "__system_property_get",
+        "fopen"
+      ]
+    },
+    {
+      "bytes": 501856,
+      "file": "lib/arm64-v8a/libstatic-webp.so",
+      "import_count": 60,
+      "indicators": [
+        {
+          "offset": "0x79f81",
+          "text": "Android (12285214, +pgo, +bolt, +lto, +mlgo, based on r522817b) clang version 18.0.2 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)"
+        }
+      ],
+      "watched_imports": [
+        "__system_property_get"
+      ]
+    },
+    {
+      "bytes": 4896,
+      "file": "lib/arm64-v8a/libsurface_util_jni.so",
+      "import_count": 9,
+      "indicators": [
+        {
+          "offset": "0xbe9",
+          "text": "Android (12027248, +pgo, +bolt, +lto, +mlgo, based on r522817) clang version 18.0.1 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)"
+        }
+      ],
+      "watched_imports": []
+    }
+  ],
+  "limitations": "Imported functions and printable strings only. Does not resolve stripped symbols, indirect calls, runtime or native data flow. No malware or telemetry conclusions from imports alone."
+}

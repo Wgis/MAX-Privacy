@@ -1,0 +1,9 @@
+[
+  {
+    "id": "perf.file_write",
+    "mode": "void",
+    "purpose": "Experimental suppression of Tracer performance snapshot file writer (not whole Runnable)",
+    "risk": "Only direct caller observed in perf file rotation; storage lifecycle and runtime side effects untested",
+    "status": "experimental"
+  }
+]

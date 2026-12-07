@@ -1,0 +1,25 @@
+{
+  "version": "26.43.0",
+  "profile": "research",
+  "status": "unsigned_lab_candidate",
+  "source_sha256": "4773087c0410cbbe58350b0099882ffbaa5cc0cd257a12c38a81e9d806a55629",
+  "candidate_sha256": "652b841003a8aea2f52d3d2c5f7f68eac949a7f8e6a48d6f996ea682dab8adc1",
+  "active_rules": 53,
+  "unit_tests_passed": 60,
+  "selected_method_structure_issues": 0,
+  "manifest_unchanged": true,
+  "native_libraries_unchanged": 52,
+  "native_libraries_original": 52,
+  "zip_crc_ok": true,
+  "source_entries": 2678,
+  "candidate_entries": 2678,
+  "runtime_tested": false,
+  "signed": false,
+  "production_accepted": false,
+  "tools": {
+    "adb": null,
+    "apksigner": null,
+    "zipalign": null,
+    "kvm_exists": false
+  }
+}

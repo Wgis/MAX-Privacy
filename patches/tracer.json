@@ -1,0 +1,58 @@
+[
+  {
+    "id": "tracer.full_upload",
+    "mode": "void",
+    "purpose": "Full Tracer crash, ANR, tombstone and native report upload",
+    "risk": "Runtime and side effects not yet verified",
+    "status": "static_only"
+  },
+  {
+    "id": "tracer.startup",
+    "mode": "void",
+    "purpose": "Tracer startup dispatcher, including crash/performance/disk/heap collectors",
+    "risk": "Shared lifecycle or data flow requires review",
+    "status": "experimental"
+  },
+  {
+    "id": "tracer.lite_disabled",
+    "mode": "true",
+    "purpose": "Tracer Lite disable gate",
+    "risk": "Runtime and side effects not yet verified",
+    "status": "static_only"
+  },
+  {
+    "id": "tracer.lite_report",
+    "mode": "void",
+    "purpose": "Tracer Lite crash submission",
+    "risk": "Runtime and side effects not yet verified",
+    "status": "static_only"
+  },
+  {
+    "id": "tracer.lite_http",
+    "mode": "void",
+    "purpose": "Tracer Lite HTTP crash submission",
+    "risk": "Runtime and side effects not yet verified",
+    "status": "static_only"
+  },
+  {
+    "id": "tracer.lite_log",
+    "mode": "void",
+    "purpose": "Tracer Lite diagnostic log accumulation",
+    "risk": "Runtime and side effects not yet verified",
+    "status": "static_only"
+  },
+  {
+    "id": "tracer.sample_url",
+    "mode": "empty-string",
+    "purpose": "Do not obtain diagnostic upload URL; leave worker cleanup intact",
+    "risk": "Runtime and side effects not yet verified",
+    "status": "static_only"
+  },
+  {
+    "id": "tracer.sample_upload",
+    "mode": "void",
+    "purpose": "Block diagnostic file upload",
+    "risk": "Runtime and side effects not yet verified",
+    "status": "static_only"
+  }
+]

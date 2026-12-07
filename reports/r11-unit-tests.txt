@@ -1,0 +1,55 @@
+test_bad_version (test_catalog.Catalog.test_bad_version) ... ok
+test_daily_has_no_experimental_rules (test_catalog.Catalog.test_daily_has_no_experimental_rules) ... ok
+test_profiles (test_catalog.Catalog.test_profiles) ... ok
+test_unreviewed (test_catalog.Catalog.test_unreviewed) ... ok
+test_invalid (test_dps.Dps.test_invalid) ... ok
+test_known (test_dps.Dps.test_known) ... ok
+test_roundtrip (test_dps.Dps.test_roundtrip) ... ok
+test_metrics_producer_contract (test_r10.R10.test_metrics_producer_contract) ... ok
+test_research_only (test_r10.R10.test_research_only) ... ok
+test_tls_gate_contract (test_r10.R10.test_tls_gate_contract) ... ok
+test_daily_still_unchanged (test_r11.R11.test_daily_still_unchanged) ... ok
+test_ml_rules_scoped (test_r11.R11.test_ml_rules_scoped) ... ok
+test_branch (test_r5.EntryTests.test_branch) ... ok
+test_protected (test_r5.EntryTests.test_protected) ... ok
+test_return (test_r5.EntryTests.test_return) ... ok
+test_try_after_return (test_r5.EntryTests.test_try_after_return) ... ok
+test_unprotected_string (test_r5.EntryTests.test_unprotected_string) ... ok
+test_compression (test_r5.PayloadTests.test_compression) ... ok
+test_extra_member (test_r5.PayloadTests.test_extra_member) ... ok
+test_payload_and_signature (test_r5.PayloadTests.test_payload_and_signature) ... ok
+test_array_result_kind (test_r6.Bytecode.test_array_result_kind) ... ok
+test_expanded_prefix_rejects_target (test_r6.Bytecode.test_expanded_prefix_rejects_target) ... ok
+test_invalid_boundary (test_r6.Bytecode.test_invalid_boundary) ... ok
+test_invoke_result_pair_replaced (test_r6.Bytecode.test_invoke_result_pair_replaced) ... ok
+test_orphan_detected (test_r6.Bytecode.test_orphan_detected) ... ok
+test_changed_apk (test_r6.Gate.test_changed_apk) ... ok
+test_complete (test_r6.Gate.test_complete) ... ok
+test_missing_check (test_r6.Gate.test_missing_check) ... ok
+test_pending_rejected (test_r6.Gate.test_pending_rejected) ... ok
+test_symlink (test_r6.Gate.test_symlink) ... ok
+test_tampered_evidence (test_r6.Gate.test_tampered_evidence) ... ok
+test_traversal (test_r6.Gate.test_traversal) ... ok
+test_bad_input (test_r6.Network.test_bad_input) ... ok
+test_compare (test_r6.Network.test_compare) ... ok
+test_filter (test_r6.Smoke.test_filter) ... ok
+test_no_physical (test_r6.Smoke.test_no_physical) ... ok
+test_changed_payload (test_r7.Evidence.test_changed_payload) ... ok
+test_changed_report (test_r7.Evidence.test_changed_report) ... ok
+test_changed_unsigned (test_r7.Evidence.test_changed_unsigned) ... ok
+test_complete (test_r7.Evidence.test_complete) ... ok
+test_empty_metadata (test_r7.Evidence.test_empty_metadata) ... ok
+test_failed_check (test_r7.Evidence.test_failed_check) ... ok
+test_missing_api (test_r7.Evidence.test_missing_api) ... ok
+test_missing_check (test_r7.Evidence.test_missing_check) ... ok
+test_wrong_abi (test_r7.Evidence.test_wrong_abi) ... ok
+test_wrong_sdk (test_r7.Evidence.test_wrong_sdk) ... ok
+test_exact_signer (test_r7.Signature.test_exact_signer) ... ok
+test_multiple_signers_rejected (test_r7.Signature.test_multiple_signers_rejected) ... ok
+test_narrow_targets (test_r9.R9.test_narrow_targets) ... ok
+test_new_rules_research_only (test_r9.R9.test_new_rules_research_only) ... ok
+
+----------------------------------------------------------------------
+Ran 50 tests in 0.036s
+
+OK

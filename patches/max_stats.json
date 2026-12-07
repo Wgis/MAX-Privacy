@@ -1,0 +1,23 @@
+[
+  {
+    "id": "max_stats.enqueue",
+    "mode": "void",
+    "purpose": "MAX LogController event enrichment and enqueue",
+    "risk": "Runtime and side effects not yet verified",
+    "status": "static_only"
+  },
+  {
+    "id": "max_stats.enabled",
+    "mode": "false",
+    "purpose": "MAX LogController analytics enable gate",
+    "risk": "Runtime and side effects not yet verified",
+    "status": "static_only"
+  },
+  {
+    "id": "max_stats.schedule",
+    "mode": "false",
+    "purpose": "MAX LogController send scheduling",
+    "risk": "Runtime and side effects not yet verified",
+    "status": "static_only"
+  }
+]

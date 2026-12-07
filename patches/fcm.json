@@ -1,0 +1,16 @@
+[
+  {
+    "id": "fcm.delivery_metrics",
+    "mode": "void",
+    "purpose": "Suppress optional FCM delivery and message analytics producer, not message handling",
+    "risk": "FCM service continues after the call; proxy and actual delivery regression testing required",
+    "status": "experimental"
+  },
+  {
+    "id": "fcm.scion_events",
+    "mode": "void",
+    "purpose": "Suppress optional FCM Scion campaign analytics events",
+    "risk": "Check notification open/dismiss and foreground handling; no token or ACK changes",
+    "status": "experimental"
+  }
+]

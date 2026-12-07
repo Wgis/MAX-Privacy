@@ -1,0 +1,16 @@
+[
+  {
+    "id": "logcat.collect",
+    "mode": "void",
+    "purpose": "OneMe Logcat collection",
+    "risk": "Runtime and side effects not yet verified",
+    "status": "static_only"
+  },
+  {
+    "id": "logcat.rotate",
+    "mode": "void",
+    "purpose": "OneMe rotating Logcat collector",
+    "risk": "Runtime and side effects not yet verified",
+    "status": "static_only"
+  }
+]

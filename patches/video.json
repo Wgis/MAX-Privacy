@@ -1,0 +1,30 @@
+[
+  {
+    "id": "video.event_dispatch",
+    "mode": "void",
+    "purpose": "12 local video events -> OneLogAppender",
+    "risk": "Runtime untested; verify player startup, pause, seek, offline, live, watch coverage callbacks, and queue lifecycle. Preserve Lgvo.r, shared executors, player and transport.",
+    "status": "experimental"
+  },
+  {
+    "id": "video.play_report",
+    "mode": "void",
+    "purpose": "play -> independent log.externalLog",
+    "risk": "Runtime untested; verify player startup, pause, seek, offline, live, watch coverage callbacks, and queue lifecycle. Preserve Lgvo.r, shared executors, player and transport.",
+    "status": "experimental"
+  },
+  {
+    "id": "video.live_coverage",
+    "mode": "void",
+    "purpose": "watch_coverage_live -> independent log.externalLog",
+    "risk": "Runtime untested; verify player startup, pause, seek, offline, live, watch coverage callbacks, and queue lifecycle. Preserve Lgvo.r, shared executors, player and transport.",
+    "status": "experimental"
+  },
+  {
+    "id": "video.record_coverage",
+    "mode": "void",
+    "purpose": "watch_coverage_record -> independent log.externalLog",
+    "risk": "Runtime untested; verify player startup, pause, seek, offline, live, watch coverage callbacks, and queue lifecycle. Preserve Lgvo.r, shared executors, player and transport.",
+    "status": "experimental"
+  }
+]

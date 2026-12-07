@@ -1,0 +1,8 @@
+R3 local verification:
+PASS 6 unittest tests (catalog, rejection of wrong hash/version, XOR decoding).
+PASS Daily 31 patches and Research 40 patches exact content verifier; manifest unchanged.
+PASS Python compile; three workflows parsed YAML; shell syntax checks.
+PASS original DPS scanner, one decoder, 122 adjacent decoded references, eight URL-literal candidates.
+PASS migration self-match report on original; no new-version runtime/semantic assurance.
+BLOCKED latest CDN download: DNS resolution failed in current container; used uploaded 26.43.0 original.
+NOT TESTED ART, Android installation, authorization, notifications, actual network traffic, GitHub workflow execution, signing, migration on future APK. No stable release.

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "webview.disable_config_tls_skip",
+    "mode": "false",
+    "purpose": "Suppress configurable TLS error bypass flag; preserve certificate validation and alternate trust checks",
+    "risk": "Known config consumers only; test invalid cert, approved trust chains, miniapps and all alternate constructors",
+    "status": "experimental"
+  },
+  {
+    "id": "max_stats.metric_producer",
+    "mode": "void",
+    "purpose": "Suppress optional numeric/string metric event assembly before central LogController",
+    "risk": "Redundant with enqueue patch at sink; verify consumers and functional regression",
+    "status": "experimental"
+  }
+]

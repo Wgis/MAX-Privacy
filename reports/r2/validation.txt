@@ -1,0 +1,10 @@
+Local checks (2026-12-06):
+PASS: 3 catalog unit tests.
+PASS: daily build (29 methods), exact content verifier, manifest unchanged.
+PASS: research build (37 methods), exact content verifier, manifest unchanged.
+PASS: daily member contents match previous Base.
+PASS: same-version migration scan found 37/37 exact top matches; 4 rules have multiple candidates.
+PASS: ledger with modified bytes rejected.
+PASS: Python compile, YAML parsing and bash syntax checks.
+PASS: read-only DEX inventory.
+NOT TESTED: GitHub workflow execution, SDK apksigner/zipalign, ART, feature compatibility, actual telemetry flows, newer APK migration.

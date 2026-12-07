@@ -1,0 +1,65 @@
+[
+  {
+    "id": "mytracker.wrapper",
+    "mode": "void",
+    "purpose": "MyTracker wrapper: configuration, initialization and account listener",
+    "risk": "Runtime and side effects not yet verified",
+    "status": "static_only"
+  },
+  {
+    "id": "mytracker.init",
+    "mode": "void",
+    "purpose": "MyTracker public initialization",
+    "risk": "Runtime and side effects not yet verified",
+    "status": "static_only"
+  },
+  {
+    "id": "mytracker.flush",
+    "mode": "void",
+    "purpose": "MyTracker flush",
+    "risk": "Runtime and side effects not yet verified",
+    "status": "static_only"
+  },
+  {
+    "id": "mytracker.event",
+    "mode": "void",
+    "purpose": "MyTracker custom events",
+    "risk": "Runtime and side effects not yet verified",
+    "status": "static_only"
+  },
+  {
+    "id": "mytracker.login",
+    "mode": "void",
+    "purpose": "MyTracker user lifecycle event",
+    "risk": "Runtime and side effects not yet verified",
+    "status": "static_only"
+  },
+  {
+    "id": "mytracker.registration",
+    "mode": "void",
+    "purpose": "MyTracker user lifecycle event",
+    "risk": "Runtime and side effects not yet verified",
+    "status": "static_only"
+  },
+  {
+    "id": "mytracker.invite",
+    "mode": "void",
+    "purpose": "MyTracker user lifecycle event",
+    "risk": "Runtime and side effects not yet verified",
+    "status": "static_only"
+  },
+  {
+    "id": "mytracker.user_id",
+    "mode": "self",
+    "purpose": "MyTracker account analytics linkage",
+    "risk": "Runtime and side effects not yet verified",
+    "status": "static_only"
+  },
+  {
+    "id": "mytracker.user_ids",
+    "mode": "self",
+    "purpose": "MyTracker account analytics linkage",
+    "risk": "Runtime and side effects not yet verified",
+    "status": "static_only"
+  }
+]

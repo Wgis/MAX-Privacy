@@ -1,0 +1,1292 @@
+{
+  "depth": 2,
+  "indicators": {
+    "call_notifications_analytics": [
+      {
+        "distance": 0,
+        "method_count": 9,
+        "methods": [
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Lb6e;",
+              "a",
+              "(Lbsh;)V"
+            ]
+          },
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Lb6e;",
+              "b",
+              "(Lbsh;)V"
+            ]
+          },
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Lb6e;",
+              "z",
+              "(Lbsh;)Lblh;"
+            ]
+          },
+          {
+            "dex": [
+              "classes2.dex"
+            ],
+            "method": [
+              "Lil;",
+              "b",
+              "(Ljava/lang/Object;)Ljava/lang/Object;"
+            ]
+          },
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Lone/me/sdk/database/OneMeRoomDatabase_Impl;",
+              "f",
+              "()Lp4a;"
+            ]
+          },
+          {
+            "dex": [
+              "classes2.dex"
+            ],
+            "method": [
+              "Lpu2;",
+              "b",
+              "(Ljava/lang/Object;)Ljava/lang/Object;"
+            ]
+          },
+          {
+            "dex": [
+              "classes3.dex"
+            ],
+            "method": [
+              "Lqu2;",
+              "b",
+              "(Ljava/lang/Object;)Ljava/lang/Object;"
+            ]
+          },
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Ly5e;",
+              "b",
+              "(Lbsh;)V"
+            ]
+          },
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Lyq0;",
+              "l",
+              "()Ljava/lang/String;"
+            ]
+          }
+        ],
+        "truncated": false
+      },
+      {
+        "distance": 1,
+        "method_count": 3,
+        "methods": [
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Lb6e;",
+              "u",
+              "(Lbsh;)Lblh;"
+            ]
+          },
+          {
+            "dex": [
+              "classes3.dex"
+            ],
+            "method": [
+              "Ljq;",
+              "apply",
+              "(Ljava/lang/Object;)Ljava/lang/Object;"
+            ]
+          },
+          {
+            "dex": [
+              "classes3.dex"
+            ],
+            "method": [
+              "Lz6;",
+              "test",
+              "(Ljava/lang/Object;)Z"
+            ]
+          }
+        ],
+        "truncated": false
+      },
+      {
+        "distance": 2,
+        "method_count": 1,
+        "methods": [
+          {
+            "dex": [
+              "classes3.dex"
+            ],
+            "method": [
+              "Lwnm;",
+              "run",
+              "()V"
+            ]
+          }
+        ],
+        "truncated": false
+      }
+    ],
+    "fcm_notifications_analytics": [
+      {
+        "distance": 0,
+        "method_count": 11,
+        "methods": [
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Lb6e;",
+              "a",
+              "(Lbsh;)V"
+            ]
+          },
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Lb6e;",
+              "b",
+              "(Lbsh;)V"
+            ]
+          },
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Lb6e;",
+              "z",
+              "(Lbsh;)Lblh;"
+            ]
+          },
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Lcqc;",
+              "a",
+              "(Lio8;)V"
+            ]
+          },
+          {
+            "dex": [
+              "classes2.dex"
+            ],
+            "method": [
+              "Lcw7;",
+              "b",
+              "(Ljava/lang/Object;)Ljava/lang/Object;"
+            ]
+          },
+          {
+            "dex": [
+              "classes2.dex"
+            ],
+            "method": [
+              "Li14;",
+              "b",
+              "(Ljava/lang/Object;)Ljava/lang/Object;"
+            ]
+          },
+          {
+            "dex": [
+              "classes3.dex"
+            ],
+            "method": [
+              "Liw7;",
+              "b",
+              "(Ljava/lang/Object;)Ljava/lang/Object;"
+            ]
+          },
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Ljw7;",
+              "b",
+              "(Ljava/util/List;Lmnd;)Ljava/lang/Object;"
+            ]
+          },
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Lone/me/sdk/database/OneMeRoomDatabase_Impl;",
+              "f",
+              "()Lp4a;"
+            ]
+          },
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Lx5e;",
+              "b",
+              "(Lbsh;)V"
+            ]
+          },
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Lyq0;",
+              "l",
+              "()Ljava/lang/String;"
+            ]
+          }
+        ],
+        "truncated": false
+      },
+      {
+        "distance": 1,
+        "method_count": 3,
+        "methods": [
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Lb6e;",
+              "u",
+              "(Lbsh;)Lblh;"
+            ]
+          },
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Lsnd;",
+              "q",
+              "(Ljava/util/List;Ldo5;)Ljava/lang/Object;"
+            ]
+          },
+          {
+            "dex": [
+              "classes3.dex"
+            ],
+            "method": [
+              "Lz6;",
+              "test",
+              "(Ljava/lang/Object;)Z"
+            ]
+          }
+        ],
+        "truncated": false
+      },
+      {
+        "distance": 2,
+        "method_count": 4,
+        "methods": [
+          {
+            "dex": [
+              "classes3.dex"
+            ],
+            "method": [
+              "Lbgc;",
+              "v",
+              "(Ljava/lang/Object;)Ljava/lang/Object;"
+            ]
+          },
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Ld16;",
+              "v",
+              "(Ljava/lang/Object;)Ljava/lang/Object;"
+            ]
+          },
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Lmnd;",
+              "v",
+              "(Ljava/lang/Object;)Ljava/lang/Object;"
+            ]
+          },
+          {
+            "dex": [
+              "classes3.dex"
+            ],
+            "method": [
+              "Lwnm;",
+              "run",
+              "()V"
+            ]
+          }
+        ],
+        "truncated": false
+      }
+    ],
+    "log.externalLog.upload": [
+      {
+        "distance": 0,
+        "method_count": 1,
+        "methods": [
+          {
+            "dex": [
+              "classes3.dex"
+            ],
+            "method": [
+              "Lbtd;",
+              "f",
+              "(La2;)V"
+            ]
+          }
+        ],
+        "truncated": false
+      },
+      {
+        "distance": 1,
+        "method_count": 0,
+        "methods": [],
+        "truncated": false
+      },
+      {
+        "distance": 2,
+        "method_count": 0,
+        "methods": [],
+        "truncated": false
+      }
+    ],
+    "notifications_tracker_messages": [
+      {
+        "distance": 0,
+        "method_count": 14,
+        "methods": [
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Lb6e;",
+              "a",
+              "(Lbsh;)V"
+            ]
+          },
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Lb6e;",
+              "b",
+              "(Lbsh;)V"
+            ]
+          },
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Lb6e;",
+              "z",
+              "(Lbsh;)Lblh;"
+            ]
+          },
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Lcqc;",
+              "a",
+              "(Lio8;)V"
+            ]
+          },
+          {
+            "dex": [
+              "classes2.dex"
+            ],
+            "method": [
+              "Li14;",
+              "b",
+              "(Ljava/lang/Object;)Ljava/lang/Object;"
+            ]
+          },
+          {
+            "dex": [
+              "classes3.dex"
+            ],
+            "method": [
+              "Liw7;",
+              "b",
+              "(Ljava/lang/Object;)Ljava/lang/Object;"
+            ]
+          },
+          {
+            "dex": [
+              "classes3.dex"
+            ],
+            "method": [
+              "Lmt;",
+              "v",
+              "(Ljava/lang/Object;)Ljava/lang/Object;"
+            ]
+          },
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Lone/me/sdk/database/OneMeRoomDatabase_Impl;",
+              "f",
+              "()Lp4a;"
+            ]
+          },
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Lupc;",
+              "b",
+              "(Lbsh;)V"
+            ]
+          },
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Lx5e;",
+              "b",
+              "(Lbsh;)V"
+            ]
+          },
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Ly5e;",
+              "b",
+              "(Lbsh;)V"
+            ]
+          },
+          {
+            "dex": [
+              "classes2.dex"
+            ],
+            "method": [
+              "Lynd;",
+              "b",
+              "(Ljava/lang/Object;)Ljava/lang/Object;"
+            ]
+          },
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Lyp;",
+              "l",
+              "()Ljava/lang/String;"
+            ]
+          },
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Lznd;",
+              "b",
+              "(Ljava/lang/Object;)Ljava/lang/Object;"
+            ]
+          }
+        ],
+        "truncated": false
+      },
+      {
+        "distance": 1,
+        "method_count": 3,
+        "methods": [
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Lb6e;",
+              "u",
+              "(Lbsh;)Lblh;"
+            ]
+          },
+          {
+            "dex": [
+              "classes3.dex"
+            ],
+            "method": [
+              "Lmt;",
+              "b",
+              "(Ljava/lang/Object;)Ljava/lang/Object;"
+            ]
+          },
+          {
+            "dex": [
+              "classes3.dex"
+            ],
+            "method": [
+              "Lz6;",
+              "test",
+              "(Ljava/lang/Object;)Z"
+            ]
+          }
+        ],
+        "truncated": false
+      },
+      {
+        "distance": 2,
+        "method_count": 2,
+        "methods": [
+          {
+            "dex": [
+              "classes3.dex"
+            ],
+            "method": [
+              "Ldrj;",
+              "v",
+              "(Ljava/lang/Object;)Ljava/lang/Object;"
+            ]
+          },
+          {
+            "dex": [
+              "classes3.dex"
+            ],
+            "method": [
+              "Lwnm;",
+              "run",
+              "()V"
+            ]
+          }
+        ],
+        "truncated": false
+      }
+    ],
+    "perf_snapshots": [
+      {
+        "distance": 0,
+        "method_count": 8,
+        "methods": [
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Lb6e;",
+              "a",
+              "(Lbsh;)V"
+            ]
+          },
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Lb6e;",
+              "b",
+              "(Lbsh;)V"
+            ]
+          },
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Lb6e;",
+              "z",
+              "(Lbsh;)Lblh;"
+            ]
+          },
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Lbf4;",
+              "b",
+              "(Ljava/lang/Object;)Ljava/lang/Object;"
+            ]
+          },
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Lhc4;",
+              "l",
+              "()Ljava/lang/String;"
+            ]
+          },
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Lone/me/sdk/database/OneMeRoomDatabase_Impl;",
+              "f",
+              "()Lp4a;"
+            ]
+          },
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Lrpc;",
+              "a",
+              "(Lio8;)V"
+            ]
+          },
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Lxp;",
+              "b",
+              "(Ljava/lang/Object;)Ljava/lang/Object;"
+            ]
+          }
+        ],
+        "truncated": false
+      },
+      {
+        "distance": 1,
+        "method_count": 10,
+        "methods": [
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Lb6e;",
+              "u",
+              "(Lbsh;)Lblh;"
+            ]
+          },
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Lcf4;",
+              "test",
+              "(Ljava/lang/Object;)Z"
+            ]
+          },
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Lj1d;",
+              "i",
+              "()Lfva;"
+            ]
+          },
+          {
+            "dex": [
+              "classes2.dex"
+            ],
+            "method": [
+              "Lkk1;",
+              "<init>",
+              "(Llk1;)V"
+            ]
+          },
+          {
+            "dex": [
+              "classes2.dex"
+            ],
+            "method": [
+              "Lkk1;",
+              "q",
+              "()V"
+            ]
+          },
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Llud;",
+              "C",
+              "(Ljava/lang/String;)V"
+            ]
+          },
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Lone/me/android/OneMeApplication;",
+              "attachBaseContext",
+              "(Landroid/content/Context;)V"
+            ]
+          },
+          {
+            "dex": [
+              "classes2.dex"
+            ],
+            "method": [
+              "Lq9l;",
+              "s",
+              "(Ljava/lang/Object;)Ljava/lang/Object;"
+            ]
+          },
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Ltp1;",
+              "d",
+              "()Ljava/lang/Object;"
+            ]
+          },
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Lvq;",
+              "apply",
+              "(Ljava/lang/Object;)Ljava/lang/Object;"
+            ]
+          }
+        ],
+        "truncated": false
+      },
+      {
+        "distance": 2,
+        "method_count": 21,
+        "methods": [
+          {
+            "dex": [
+              "classes2.dex"
+            ],
+            "method": [
+              "La62;",
+              "v",
+              "(Ljava/lang/Object;)Ljava/lang/Object;"
+            ]
+          },
+          {
+            "dex": [
+              "classes2.dex"
+            ],
+            "method": [
+              "Ld6h;",
+              "v",
+              "(Ljava/lang/Object;)Ljava/lang/Object;"
+            ]
+          },
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Ld96;",
+              "d",
+              "(Landroid/net/Uri;Landroid/os/Bundle;Lfva;Z)Z"
+            ]
+          },
+          {
+            "dex": [
+              "classes2.dex"
+            ],
+            "method": [
+              "Lf0;",
+              "v",
+              "(Ljava/lang/Object;)Ljava/lang/Object;"
+            ]
+          },
+          {
+            "dex": [
+              "classes2.dex"
+            ],
+            "method": [
+              "Lf62;",
+              "v",
+              "(Ljava/lang/Object;)Ljava/lang/Object;"
+            ]
+          },
+          {
+            "dex": [
+              "classes2.dex"
+            ],
+            "method": [
+              "Lfs9;",
+              "v",
+              "(Ljava/lang/Object;)Ljava/lang/Object;"
+            ]
+          },
+          {
+            "dex": [
+              "classes3.dex"
+            ],
+            "method": [
+              "Lha4;",
+              "v",
+              "(Ljava/lang/Object;)Ljava/lang/Object;"
+            ]
+          },
+          {
+            "dex": [
+              "classes2.dex"
+            ],
+            "method": [
+              "Lhr3;",
+              "J",
+              "(Lrub;)V"
+            ]
+          },
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Liza;",
+              "d",
+              "()Ljava/lang/Object;"
+            ]
+          },
+          {
+            "dex": [
+              "classes2.dex"
+            ],
+            "method": [
+              "Llk1;",
+              "get",
+              "()Ljava/lang/Object;"
+            ]
+          },
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Llud;",
+              "A",
+              "(Llud;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/CharSequence;I)V"
+            ]
+          },
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Llud;",
+              "z",
+              "(Llud;Ljava/lang/String;Lou0;)V"
+            ]
+          },
+          {
+            "dex": [
+              "classes3.dex"
+            ],
+            "method": [
+              "Lone/me/settings/SettingsListScreen;",
+              "b",
+              "(J)V"
+            ]
+          },
+          {
+            "dex": [
+              "classes2.dex"
+            ],
+            "method": [
+              "Lov3;",
+              "F",
+              "(Ljava/lang/Object;)Ljava/lang/Object;"
+            ]
+          },
+          {
+            "dex": [
+              "classes2.dex"
+            ],
+            "method": [
+              "Lq9l;",
+              "b",
+              "(Ljava/lang/Object;)Ljava/lang/Object;"
+            ]
+          },
+          {
+            "dex": [
+              "classes2.dex"
+            ],
+            "method": [
+              "Lseb;",
+              "b",
+              "(J)V"
+            ]
+          },
+          {
+            "dex": [
+              "classes2.dex"
+            ],
+            "method": [
+              "Lsyg;",
+              "I",
+              "(Lqyg;)V"
+            ]
+          },
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Lube;",
+              "x",
+              "(Ljbe;)V"
+            ]
+          },
+          {
+            "dex": [
+              "classes3.dex"
+            ],
+            "method": [
+              "Lui0;",
+              "c",
+              "(Ljava/lang/Object;Lbo5;)Ljava/lang/Object;"
+            ]
+          },
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Lvbd;",
+              "o",
+              "(Lmme;ILnme;JIJ)V"
+            ]
+          },
+          {
+            "dex": [
+              "classes2.dex"
+            ],
+            "method": [
+              "Lxe8;",
+              "w",
+              "(Lm4h;ILjava/util/List;)V"
+            ]
+          }
+        ],
+        "truncated": false
+      }
+    ],
+    "session.opcode_stats": [
+      {
+        "distance": 0,
+        "method_count": 2,
+        "methods": [
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Lagf;",
+              "b",
+              "(Lm5;)Ljava/lang/Object;"
+            ]
+          },
+          {
+            "dex": [
+              "classes.dex"
+            ],
+            "method": [
+              "Lt8e;",
+              "<init>",
+              "(Landroid/content/Context;Lv18;Lfva;)V"
+            ]
+          }
+        ],
+        "truncated": false
+      },
+      {
+        "distance": 1,
+        "method_count": 0,
+        "methods": [],
+        "truncated": false
+      },
+      {
+        "distance": 2,
+        "method_count": 0,
+        "methods": [],
+        "truncated": false
+      }
+    ],
+    "vchat.clientStats": [
+      {
+        "distance": 0,
+        "method_count": 2,
+        "methods": [
+          {
+            "dex": [
+              "classes3.dex"
+            ],
+            "method": [
+              "Lax1;",
+              "e",
+              "(Lg2o;Ljava/lang/String;Ljava/lang/String;Lzl4;)V"
+            ]
+          },
+          {
+            "dex": [
+              "classes3.dex"
+            ],
+            "method": [
+              "Ljo1;",
+              "<init>",
+              "(Ljava/lang/String;Ljava/lang/String;Lb7a;Lqo1;)V"
+            ]
+          }
+        ],
+        "truncated": false
+      },
+      {
+        "distance": 1,
+        "method_count": 3,
+        "methods": [
+          {
+            "dex": [
+              "classes3.dex"
+            ],
+            "method": [
+              "Lax1;",
+              "d",
+              "(Lzl4;Z)V"
+            ]
+          },
+          {
+            "dex": [
+              "classes3.dex"
+            ],
+            "method": [
+              "Lax1;",
+              "i",
+              "(Lzl4;Llk7;Lm1l;Ljava/lang/String;)V"
+            ]
+          },
+          {
+            "dex": [
+              "classes2.dex"
+            ],
+            "method": [
+              "Lss1;",
+              "v",
+              "(Ljava/lang/Object;)Ljava/lang/Object;"
+            ]
+          }
+        ],
+        "truncated": false
+      },
+      {
+        "distance": 2,
+        "method_count": 10,
+        "methods": [
+          {
+            "dex": [
+              "classes3.dex"
+            ],
+            "method": [
+              "Lax1;",
+              "<init>",
+              "(Lyo0;Lp0l;Llqd;Llnh;Lacm;Lqw;Lerg;)V"
+            ]
+          },
+          {
+            "dex": [
+              "classes3.dex"
+            ],
+            "method": [
+              "Lax1;",
+              "c",
+              "(Lp4l;Lp4l;)V"
+            ]
+          },
+          {
+            "dex": [
+              "classes3.dex"
+            ],
+            "method": [
+              "Lax1;",
+              "g",
+              "(Lpa2;)V"
+            ]
+          },
+          {
+            "dex": [
+              "classes3.dex"
+            ],
+            "method": [
+              "Lax1;",
+              "h",
+              "(Ljava/lang/String;Llk7;Lzl4;)V"
+            ]
+          },
+          {
+            "dex": [
+              "classes3.dex"
+            ],
+            "method": [
+              "Lom1;",
+              "v",
+              "(Lmy1;Ljava/lang/String;)V"
+            ]
+          },
+          {
+            "dex": [
+              "classes3.dex"
+            ],
+            "method": [
+              "Lr0l;",
+              "b",
+              "(J)V"
+            ]
+          },
+          {
+            "dex": [
+              "classes2.dex"
+            ],
+            "method": [
+              "Lss1;",
+              "invoke",
+              "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+            ]
+          },
+          {
+            "dex": [
+              "classes3.dex"
+            ],
+            "method": [
+              "Lts5;",
+              "c",
+              "(Lrs5;)V"
+            ]
+          },
+          {
+            "dex": [
+              "classes3.dex"
+            ],
+            "method": [
+              "Lyw1;",
+              "a",
+              "(Lyw1;Lm1l;Lkk7;I)V"
+            ]
+          },
+          {
+            "dex": [
+              "classes3.dex"
+            ],
+            "method": [
+              "Lyyn;",
+              "a",
+              "(Lhrg;)V"
+            ]
+          }
+        ],
+        "truncated": false
+      }
+    ],
+    "vchat.getLogUploadUrl": [
+      {
+        "distance": 0,
+        "method_count": 1,
+        "methods": [
+          {
+            "dex": [
+              "classes3.dex"
+            ],
+            "method": [
+              "Lvw8;",
+              "<init>",
+              "(BLjava/lang/String;)V"
+            ]
+          }
+        ],
+        "truncated": false
+      },
+      {
+        "distance": 1,
+        "method_count": 1,
+        "methods": [
+          {
+            "dex": [
+              "classes3.dex"
+            ],
+            "method": [
+              "Lbfh;",
+              "v",
+              "(Ljava/lang/Object;)Ljava/lang/Object;"
+            ]
+          }
+        ],
+        "truncated": false
+      },
+      {
+        "distance": 2,
+        "method_count": 1,
+        "methods": [
+          {
+            "dex": [
+              "classes3.dex"
+            ],
+            "method": [
+              "Lbfh;",
+              "invoke",
+              "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+            ]
+          }
+        ],
+        "truncated": false
+      }
+    ]
+  },
+  "limitations": [
+    "Literal references and direct invoke targets only; dead code is included.",
+    "No interface dispatch, reflection, JNI, branch conditions, taint or runtime reachability proof.",
+    "A caller may implement unrelated functional behavior. No patch candidates are automatically generated."
+  ],
+  "methods_scanned": 108431,
+  "sha256": "4773087c0410cbbe58350b0099882ffbaa5cc0cd257a12c38a81e9d806a55629"
+}

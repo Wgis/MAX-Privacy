@@ -1,0 +1,2 @@
+PASS: 37 method patches; 3 permissions removed; 2678 ZIP entries; changed: AndroidManifest.xml, classes.dex, classes2.dex, classes3.dex
+Runtime, Android verifier and signature NOT tested.

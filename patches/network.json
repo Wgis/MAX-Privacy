@@ -1,0 +1,9 @@
+[
+  {
+    "id": "network.reachability_event",
+    "mode": "unit",
+    "purpose": "Host reachability diagnostic producer (operator/IP/VPN/hosts)",
+    "risk": "Shared lifecycle or data flow requires review",
+    "status": "experimental"
+  }
+]

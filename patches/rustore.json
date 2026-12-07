@@ -1,0 +1,16 @@
+[
+  {
+    "id": "rustore.batch",
+    "mode": "void",
+    "purpose": "RuStore metrics HTTP batch POST",
+    "risk": "Runtime and side effects not yet verified",
+    "status": "static_only"
+  },
+  {
+    "id": "rustore.job",
+    "mode": "false",
+    "purpose": "RuStore metrics delivery job",
+    "risk": "Runtime and side effects not yet verified",
+    "status": "static_only"
+  }
+]

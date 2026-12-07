@@ -1,0 +1,1616 @@
+{
+  "automatic_application": false,
+  "input_sha256": "4773087c0410cbbe58350b0099882ffbaa5cc0cd257a12c38a81e9d806a55629",
+  "reference": "26.43.0",
+  "rules": {
+    "calls.accumulate": {
+      "candidates": [
+        {
+          "anchor_similarity": 1.0,
+          "body_sha256": "b95b68e328c8bd547dea42f038133aee560c5962ec8c0e54b0698efcba00a59d",
+          "dex": "classes3.dex",
+          "exact_descriptor": true,
+          "method": [
+            "Lax1;",
+            "i",
+            "(Lzl4;Llk7;Lm1l;Ljava/lang/String;)V"
+          ],
+          "opcode_match": true,
+          "score": 8.0,
+          "shared_anchors": [
+            "m:Ljava/lang/Object;->getClass()Ljava/lang/Class;",
+            "m:Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V",
+            "m:Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;",
+            "m:Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+            "m:Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;",
+            "m:Ljava/lang/StringBuilder;->toString()Ljava/lang/String;",
+            "m:Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z",
+            "s:, additional ",
+            "s:, empty=",
+            "s:, value ",
+            "s:. user=",
+            "s:CallEventualStatSenderImpl",
+            "s:Event saved ",
+            "s:Postpone event "
+          ]
+        }
+      ],
+      "count": 1,
+      "status": "review_required"
+    },
+    "calls.flush": {
+      "candidates": [
+        {
+          "anchor_similarity": 1.0,
+          "body_sha256": "4202a3d33d168bafcc58a3faa2104c0edf812718dacba885c92ba95041a8b8ae",
+          "dex": "classes3.dex",
+          "exact_descriptor": true,
+          "method": [
+            "Lax1;",
+            "d",
+            "(Lzl4;Z)V"
+          ],
+          "opcode_match": true,
+          "score": 8.0,
+          "shared_anchors": [
+            "m:Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;",
+            "m:Ljava/lang/StringBuilder;-><init>()V",
+            "m:Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;",
+            "m:Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+            "m:Ljava/lang/StringBuilder;->toString()Ljava/lang/String;",
+            "m:Ljava/util/ArrayList;->clear()V",
+            "m:Ljava/util/ArrayList;->size()I",
+            "m:Ljava/util/Iterator;->hasNext()Z",
+            "m:Ljava/util/Iterator;->next()Ljava/lang/Object;",
+            "s: pending events are about to register",
+            "s:CallEventualStatSenderImpl",
+            "s:base custom event map is not valid yet",
+            "s:can't send waiting events because no user id provided"
+          ]
+        }
+      ],
+      "count": 1,
+      "status": "review_required"
+    },
+    "calls.send": {
+      "candidates": [
+        {
+          "anchor_similarity": 1.0,
+          "body_sha256": "e2d2b104245f1082b03c8e8467b4560b7531241443583c507d40df9456f6c456",
+          "dex": "classes3.dex",
+          "exact_descriptor": true,
+          "method": [
+            "Lax1;",
+            "e",
+            "(Lg2o;Ljava/lang/String;Ljava/lang/String;Lzl4;)V"
+          ],
+          "opcode_match": true,
+          "score": 8.0,
+          "shared_anchors": [
+            "m:Ljava/lang/Long;->longValue()J",
+            "m:Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;",
+            "m:Ljava/lang/Math;->max(JJ)J",
+            "m:Ljava/lang/Object;->equals(Ljava/lang/Object;)Z",
+            "m:Ljava/lang/Object;->toString()Ljava/lang/String;",
+            "m:Ljava/lang/String;->length()I",
+            "m:Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;",
+            "m:Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V",
+            "m:Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;",
+            "m:Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;",
+            "m:Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+            "m:Ljava/lang/StringBuilder;->toString()Ljava/lang/String;",
+            "m:Ljava/lang/System;->currentTimeMillis()J",
+            "m:Ljava/time/Clock;->millis()J",
+            "m:Ljava/time/Clock;->systemUTC()Ljava/time/Clock;",
+            "m:Ljava/util/Iterator;->hasNext()Z",
+            "m:Ljava/util/Iterator;->next()Ljava/lang/Object;",
+            "m:Ljava/util/LinkedHashMap;-><init>()V",
+            "m:Ljava/util/LinkedHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;",
+            "m:Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;",
+            "m:Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;",
+            "m:Ljava/util/Map;->entrySet()Ljava/util/Set;",
+            "m:Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+            "m:Ljava/util/Map;->putIfAbsent(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+            "m:Ljava/util/Set;->iterator()Ljava/util/Iterator;",
+            "s: for time ",
+            "s:. server time: ",
+            "s:CallEventualStatSenderImpl",
+            "s:Wrong event ts:",
+            "s:api_call",
+            "s:call_init",
+            "s:signaling_command_summary",
+            "s:signaling_ping_summary",
+            "s:vchat.clientStats"
+          ]
+        }
+      ],
+      "count": 1,
+      "status": "review_required"
+    },
+    "heap.auto_create": {
+      "candidates": [
+        {
+          "anchor_similarity": 1.0,
+          "body_sha256": "bdf4137fd11374207e0584b83a323df9229b3e2e68b67590d3bcdc014f9b0a46",
+          "dex": "classes.dex",
+          "exact_descriptor": true,
+          "method": [
+            "La89;",
+            "b",
+            "(Ljava/lang/String;)Z"
+          ],
+          "opcode_match": true,
+          "score": 8.0,
+          "shared_anchors": [
+            "m:Landroid/content/Context;->getCacheDir()Ljava/io/File;",
+            "m:Landroid/content/Context;->getPackageName()Ljava/lang/String;",
+            "m:Landroid/net/Uri;->encode(Ljava/lang/String;)Ljava/lang/String;",
+            "m:Landroid/os/Debug;->dumpHprofData(Ljava/lang/String;)V",
+            "m:Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V",
+            "m:Ljava/io/File;->exists()Z",
+            "m:Ljava/io/File;->getAbsolutePath()Ljava/lang/String;",
+            "m:Ljava/lang/Boolean;->booleanValue()Z",
+            "m:Ljava/lang/Object;->equals(Ljava/lang/Object;)Z",
+            "m:Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V",
+            "m:Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;",
+            "m:Ljava/lang/StringBuilder;->toString()Ljava/lang/String;",
+            "m:Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;",
+            "m:Ljava/util/concurrent/atomic/AtomicBoolean;->getAndSet(Z)Z",
+            "s:dump-meta.json",
+            "s:dump-tmp-meta.json",
+            "s:dump-tmp.hprof",
+            "s:dump.hprof",
+            "s:tracer",
+            "s:tracer-"
+          ]
+        }
+      ],
+      "count": 1,
+      "status": "review_required"
+    },
+    "heap.process": {
+      "candidates": [
+        {
+          "anchor_similarity": 1.0,
+          "body_sha256": "535e4330bce95255c0863a4055df55f61932b5d5f325ea1d77d631ccb09774bb",
+          "dex": "classes.dex",
+          "exact_descriptor": true,
+          "method": [
+            "La89;",
+            "c",
+            "(Z)V"
+          ],
+          "opcode_match": true,
+          "score": 8.0,
+          "shared_anchors": [
+            "m:Landroid/os/Handler;-><init>(Landroid/os/Looper;)V",
+            "m:Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z",
+            "m:Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;",
+            "m:Ljava/io/File;->exists()Z",
+            "m:Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V",
+            "m:Ljava/lang/Object;->toString()Ljava/lang/String;",
+            "m:Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V",
+            "m:Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;",
+            "m:Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+            "m:Ljava/lang/StringBuilder;->toString()Ljava/lang/String;",
+            "m:Ljava/lang/System;->currentTimeMillis()J",
+            "s:Dump from different buildUuid. Current ",
+            "s:HEAP_DUMP_",
+            "s:dump-meta.json",
+            "s:dump.hprof"
+          ]
+        }
+      ],
+      "count": 1,
+      "status": "review_required"
+    },
+    "logcat.collect": {
+      "candidates": [
+        {
+          "anchor_similarity": 1.0,
+          "body_sha256": "d225c73b31c86dc057cf92b1704022af7f43ee0b04a2d045bcb37c4b5edd3fd3",
+          "dex": "classes.dex",
+          "exact_descriptor": true,
+          "method": [
+            "Lq2e;",
+            "b",
+            "(Ldo5;)V"
+          ],
+          "opcode_match": true,
+          "score": 8.0,
+          "shared_anchors": [
+            "m:Ljava/io/InputStream;->close()V",
+            "m:Ljava/io/OutputStream;->close()V",
+            "m:Ljava/lang/Object;->toString()Ljava/lang/String;",
+            "m:Ljava/lang/Process;->destroy()V",
+            "m:Ljava/lang/Process;->getErrorStream()Ljava/io/InputStream;",
+            "m:Ljava/lang/Process;->getInputStream()Ljava/io/InputStream;",
+            "m:Ljava/lang/Process;->getOutputStream()Ljava/io/OutputStream;",
+            "m:Ljava/lang/Process;->isAlive()Z",
+            "m:Ljava/lang/Process;->waitFor()I",
+            "m:Ljava/lang/ProcessBuilder;-><init>([Ljava/lang/String;)V",
+            "m:Ljava/lang/ProcessBuilder;->command(Ljava/util/List;)Ljava/lang/ProcessBuilder;",
+            "m:Ljava/lang/ProcessBuilder;->redirectErrorStream(Z)Ljava/lang/ProcessBuilder;",
+            "m:Ljava/lang/ProcessBuilder;->start()Ljava/lang/Process;",
+            "m:Ljava/lang/RuntimeException;-><init>()V",
+            "m:Ljava/nio/file/Files;->createDirectories(Ljava/nio/file/Path;[Ljava/nio/file/attribute/FileAttribute;)Ljava/nio/file/Path;",
+            "m:Ljava/nio/file/Path;->resolve(Ljava/lang/String;)Ljava/nio/file/Path;",
+            "m:Ljava/util/Arrays;->copyOf([Ljava/lang/Object;I)[Ljava/lang/Object;",
+            "s:Failed to close process stream",
+            "s:OneMeLogcatLogger",
+            "s:all.log",
+            "s:call to 'resume' before 'invoke' with coroutine",
+            "s:logcat"
+          ]
+        }
+      ],
+      "count": 1,
+      "status": "review_required"
+    },
+    "logcat.rotate": {
+      "candidates": [
+        {
+          "anchor_similarity": 1.0,
+          "body_sha256": "4632f2aa515765f82556edb5200ae6c39b6e49ba53c87fc0b1f044e2e280f80e",
+          "dex": "classes.dex",
+          "exact_descriptor": true,
+          "method": [
+            "Lq2e;",
+            "c",
+            "(Lj2e;Ljava/nio/file/Path;Ldo5;)V"
+          ],
+          "opcode_match": true,
+          "score": 8.0,
+          "shared_anchors": [
+            "m:Ljava/lang/Object;->getClass()Ljava/lang/Class;",
+            "m:Ljava/lang/Object;->toString()Ljava/lang/String;",
+            "m:Ljava/lang/ProcessBuilder;-><init>([Ljava/lang/String;)V",
+            "m:Ljava/lang/ProcessBuilder;->command(Ljava/util/List;)Ljava/lang/ProcessBuilder;",
+            "m:Ljava/lang/ProcessBuilder;->redirectErrorStream(Z)Ljava/lang/ProcessBuilder;",
+            "m:Ljava/lang/ProcessBuilder;->start()Ljava/lang/Process;",
+            "m:Ljava/lang/RuntimeException;-><init>()V",
+            "s:call to 'resume' before 'invoke' with coroutine",
+            "s:logcat"
+          ]
+        }
+      ],
+      "count": 1,
+      "status": "review_required"
+    },
+    "max_stats.enabled": {
+      "candidates": [
+        {
+          "anchor_similarity": 1.0,
+          "body_sha256": "4d669e26b7e58bcfa933bab27464de419ef46f73288549d1224f9eca1ac296d3",
+          "dex": "classes.dex",
+          "exact_descriptor": true,
+          "method": [
+            "Loza;",
+            "d",
+            "()Z"
+          ],
+          "opcode_match": true,
+          "score": 8.0,
+          "shared_anchors": [
+            "m:Ljava/lang/Boolean;->booleanValue()Z"
+          ]
+        }
+      ],
+      "count": 1,
+      "status": "review_required"
+    },
+    "max_stats.enqueue": {
+      "candidates": [
+        {
+          "anchor_similarity": 1.0,
+          "body_sha256": "61dbb249945fd45fb2d5fc6aa6961cd87edd55e188a43e65db97ec761b21a9f1",
+          "dex": "classes.dex",
+          "exact_descriptor": true,
+          "method": [
+            "Loza;",
+            "h",
+            "(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Z)V"
+          ],
+          "opcode_match": true,
+          "score": 8.0,
+          "shared_anchors": [
+            "m:Landroid/os/SystemClock;->currentThreadTimeMillis()J",
+            "m:Landroid/telephony/TelephonyManager;->getNetworkOperator()Ljava/lang/String;",
+            "m:Landroid/telephony/TelephonyManager;->getNetworkOperatorName()Ljava/lang/String;",
+            "m:Ljava/lang/Boolean;->booleanValue()Z",
+            "m:Ljava/lang/Class;->getName()Ljava/lang/String;",
+            "m:Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;",
+            "m:Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;",
+            "m:Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;",
+            "m:Ljava/lang/Number;->longValue()J",
+            "m:Ljava/lang/StringBuilder;-><init>()V",
+            "m:Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V",
+            "m:Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;",
+            "m:Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;",
+            "m:Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+            "m:Ljava/lang/StringBuilder;->toString()Ljava/lang/String;",
+            "m:Ljava/util/AbstractMap;->putAll(Ljava/util/Map;)V",
+            "m:Ljava/util/Iterator;->hasNext()Z",
+            "m:Ljava/util/Iterator;->next()Ljava/lang/Object;",
+            "m:Ljava/util/LinkedHashMap;-><init>(I)V",
+            "m:Ljava/util/List;->isEmpty()Z",
+            "m:Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;",
+            "m:Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;",
+            "m:Ljava/util/Map;->entrySet()Ljava/util/Set;",
+            "m:Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;",
+            "m:Ljava/util/Map;->isEmpty()Z",
+            "m:Ljava/util/Map;->putIfAbsent(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+            "m:Ljava/util/Map;->size()I",
+            "m:Ljava/util/Set;->contains(Ljava/lang/Object;)Z",
+            "m:Ljava/util/Set;->isEmpty()Z",
+            "m:Ljava/util/Set;->iterator()Ljava/util/Iterator;",
+            "m:Ljava/util/concurrent/ConcurrentLinkedQueue;->add(Ljava/lang/Object;)Z",
+            "m:Ljava/util/concurrent/atomic/AtomicReference;->compareAndSet(Ljava/lang/Object;Ljava/lang/Object;)Z",
+            "m:Ljava/util/concurrent/atomic/AtomicReference;->get()Ljava/lang/Object;",
+            "m:Ljava/util/function/LongSupplier;->getAsLong()J",
+            "s: has overtimed ",
+            "s:, event=",
+            "s:, params=",
+            "s:Overtime ",
+            "s:Send critical event: type=",
+            "s:Store regular event: type=",
+            "s:connection_type",
+            "s:nothing to enrich",
+            "s:operator",
+            "s:overtime for ",
+            "s:reuse cached enrichment for ",
+            "s:skip event ",
+            "s:undefined"
+          ]
+        }
+      ],
+      "count": 1,
+      "status": "review_required"
+    },
+    "max_stats.schedule": {
+      "candidates": [
+        {
+          "anchor_similarity": 1.0,
+          "body_sha256": "462ad72bf5df1857cddc6366578917bc0afcf360e9b81e9dc7cacfae51cb69a3",
+          "dex": "classes.dex",
+          "exact_descriptor": true,
+          "method": [
+            "Loza;",
+            "k",
+            "(Ljava/lang/String;Z)Z"
+          ],
+          "opcode_match": true,
+          "score": 8.0,
+          "shared_anchors": [
+            "m:Ljava/util/Set;->add(Ljava/lang/Object;)Z",
+            "s:, force=",
+            "s:LOG_DISCONNECTION_BLOCKER",
+            "s:Log is in progress, skipping.",
+            "s:Try sending logs, reason=",
+            "s:Trying to add already present blocker LOG_DISCONNECTION_BLOCKER"
+          ]
+        }
+      ],
+      "count": 1,
+      "status": "review_required"
+    },
+    "mytracker.event": {
+      "candidates": [
+        {
+          "anchor_similarity": 1.0,
+          "body_sha256": "5dbba4147e9ef269c1de776cbb4f2497539207ccb652940b99366bdd9cd1df88",
+          "dex": "classes.dex",
+          "exact_descriptor": true,
+          "method": [
+            "Lcom/my/tracker/MyTracker;",
+            "trackEvent",
+            "(Ljava/lang/String;Ljava/util/Map;)V"
+          ],
+          "opcode_match": true,
+          "score": 8.0,
+          "shared_anchors": [
+            "s:MyTracker hasn't been initialized yet. You should call MyTracker.initTracker() method first"
+          ]
+        }
+      ],
+      "count": 1,
+      "status": "review_required"
+    },
+    "mytracker.flush": {
+      "candidates": [
+        {
+          "anchor_similarity": 1.0,
+          "body_sha256": "026e615919c0136cbb85d6617983df5e03efb055567d086b10ca5a585cf08c9d",
+          "dex": "classes.dex",
+          "exact_descriptor": true,
+          "method": [
+            "Lcom/my/tracker/MyTracker;",
+            "flush",
+            "()V"
+          ],
+          "opcode_match": true,
+          "score": 8.0,
+          "shared_anchors": [
+            "s:MyTracker hasn't been initialized yet. You should call MyTracker.initTracker() method first"
+          ]
+        }
+      ],
+      "count": 1,
+      "status": "review_required"
+    },
+    "mytracker.init": {
+      "candidates": [
+        {
+          "anchor_similarity": 1.0,
+          "body_sha256": "a9b1fc2710507a8fff342092391b852b533c79669918896736acb16c897f51bb",
+          "dex": "classes.dex",
+          "exact_descriptor": true,
+          "method": [
+            "Lcom/my/tracker/MyTracker;",
+            "initTracker",
+            "(Ljava/lang/String;Landroid/app/Application;)V"
+          ],
+          "opcode_match": true,
+          "score": 8.0,
+          "shared_anchors": [
+            "m:Landroid/app/Application;->registerActivityLifecycleCallbacks(Landroid/app/Application$ActivityLifecycleCallbacks;)V",
+            "m:Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z",
+            "m:Lcom/my/tracker/MyTracker;->a()V",
+            "m:Lcom/my/tracker/MyTracker;->getVersion()Ljava/lang/String;",
+            "m:Ljava/lang/Object;-><init>()V",
+            "m:Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V",
+            "m:Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+            "m:Ljava/lang/StringBuilder;->toString()Ljava/lang/String;",
+            "m:Ljava/util/concurrent/Executors;->newSingleThreadExecutor()Ljava/util/concurrent/ExecutorService;",
+            "m:Ljava/util/concurrent/Semaphore;-><init>(IZ)V",
+            "m:Ljava/util/concurrent/Semaphore;->release()V",
+            "m:Ljava/util/concurrent/atomic/AtomicInteger;->compareAndSet(II)Z",
+            "s:Async - unexpected init error",
+            "s:MyTracker has already been initialized",
+            "s:MyTracker init OK, version: ",
+            "s:MyTracker initialization failed: id can't be empty",
+            "s:MyTracker is initialized with id: "
+          ]
+        }
+      ],
+      "count": 1,
+      "status": "review_required"
+    },
+    "mytracker.invite": {
+      "candidates": [
+        {
+          "anchor_similarity": 1.0,
+          "body_sha256": "48455cd776883b1d8eee4fdd936ba14121fb5cc0450625d94fff2999999d6dbb",
+          "dex": "classes.dex",
+          "exact_descriptor": true,
+          "method": [
+            "Lcom/my/tracker/userlifecycle/MyTrackerUserLifecycle;",
+            "trackInviteEvent",
+            "(Ljava/util/Map;)V"
+          ],
+          "opcode_match": true,
+          "score": 8.0,
+          "shared_anchors": [
+            "s:MyTracker hasn't been initialized yet. You should call MyTracker.initTracker() method first"
+          ]
+        }
+      ],
+      "count": 1,
+      "status": "review_required"
+    },
+    "mytracker.login": {
+      "candidates": [
+        {
+          "anchor_similarity": 1.0,
+          "body_sha256": "e22db08d4a727c2a2228e4fb5844f99feb451552144823af2edbd38e18ea6665",
+          "dex": "classes.dex",
+          "exact_descriptor": true,
+          "method": [
+            "Lcom/my/tracker/userlifecycle/MyTrackerUserLifecycle;",
+            "trackLoginEvent",
+            "(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V"
+          ],
+          "opcode_match": true,
+          "score": 8.0,
+          "shared_anchors": [
+            "s:MyTracker hasn't been initialized yet. You should call MyTracker.initTracker() method first"
+          ]
+        },
+        {
+          "anchor_similarity": 1.0,
+          "body_sha256": "8b24e5db277a621a2bf12082f908faf2c28dc51fa3ab17166caaacddaed6bba5",
+          "dex": "classes.dex",
+          "exact_descriptor": false,
+          "method": [
+            "Lcom/my/tracker/userlifecycle/MyTrackerUserLifecycle;",
+            "trackRegistrationEvent",
+            "(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V"
+          ],
+          "opcode_match": true,
+          "score": 4.0,
+          "shared_anchors": [
+            "s:MyTracker hasn't been initialized yet. You should call MyTracker.initTracker() method first"
+          ]
+        }
+      ],
+      "count": 2,
+      "status": "review_required"
+    },
+    "mytracker.registration": {
+      "candidates": [
+        {
+          "anchor_similarity": 1.0,
+          "body_sha256": "8b24e5db277a621a2bf12082f908faf2c28dc51fa3ab17166caaacddaed6bba5",
+          "dex": "classes.dex",
+          "exact_descriptor": true,
+          "method": [
+            "Lcom/my/tracker/userlifecycle/MyTrackerUserLifecycle;",
+            "trackRegistrationEvent",
+            "(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V"
+          ],
+          "opcode_match": true,
+          "score": 8.0,
+          "shared_anchors": [
+            "s:MyTracker hasn't been initialized yet. You should call MyTracker.initTracker() method first"
+          ]
+        },
+        {
+          "anchor_similarity": 1.0,
+          "body_sha256": "e22db08d4a727c2a2228e4fb5844f99feb451552144823af2edbd38e18ea6665",
+          "dex": "classes.dex",
+          "exact_descriptor": false,
+          "method": [
+            "Lcom/my/tracker/userlifecycle/MyTrackerUserLifecycle;",
+            "trackLoginEvent",
+            "(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V"
+          ],
+          "opcode_match": true,
+          "score": 4.0,
+          "shared_anchors": [
+            "s:MyTracker hasn't been initialized yet. You should call MyTracker.initTracker() method first"
+          ]
+        }
+      ],
+      "count": 2,
+      "status": "review_required"
+    },
+    "mytracker.user_id": {
+      "candidates": [
+        {
+          "anchor_similarity": 1.0,
+          "body_sha256": "7a1f7c810b81401438b93c89464ed77e96b91ce1fceb4614baea4c8c39bc66a3",
+          "dex": "classes.dex",
+          "exact_descriptor": true,
+          "method": [
+            "Lcom/my/tracker/MyTrackerParams;",
+            "setCustomUserId",
+            "(Ljava/lang/String;)Lcom/my/tracker/MyTrackerParams;"
+          ],
+          "opcode_match": true,
+          "score": 8.0,
+          "shared_anchors": [
+            "m:Lcom/my/tracker/MyTrackerParams;->a(Ljava/lang/String;)[Ljava/lang/String;",
+            "m:Lcom/my/tracker/MyTrackerParams;->setCustomUserIds([Ljava/lang/String;)Lcom/my/tracker/MyTrackerParams;"
+          ]
+        },
+        {
+          "anchor_similarity": 0.333,
+          "body_sha256": "4d6d967d662174c850e73ec8a2fc6850f5a1281d8f89b77ec1955183735878a6",
+          "dex": "classes.dex",
+          "exact_descriptor": false,
+          "method": [
+            "Lcom/my/tracker/MyTrackerParams;",
+            "setEmail",
+            "(Ljava/lang/String;)Lcom/my/tracker/MyTrackerParams;"
+          ],
+          "opcode_match": true,
+          "score": 3.333,
+          "shared_anchors": [
+            "m:Lcom/my/tracker/MyTrackerParams;->a(Ljava/lang/String;)[Ljava/lang/String;"
+          ]
+        },
+        {
+          "anchor_similarity": 0.333,
+          "body_sha256": "824cf9111cc511e0024c5d974ad527ad4a26f709a1765187341224fe1b5ce084",
+          "dex": "classes.dex",
+          "exact_descriptor": false,
+          "method": [
+            "Lcom/my/tracker/MyTrackerParams;",
+            "setIcqId",
+            "(Ljava/lang/String;)Lcom/my/tracker/MyTrackerParams;"
+          ],
+          "opcode_match": true,
+          "score": 3.333,
+          "shared_anchors": [
+            "m:Lcom/my/tracker/MyTrackerParams;->a(Ljava/lang/String;)[Ljava/lang/String;"
+          ]
+        },
+        {
+          "anchor_similarity": 0.333,
+          "body_sha256": "8558e19404c1d08b79cd091f7e570b353f2f7275d4679ed419217c5719b8d394",
+          "dex": "classes.dex",
+          "exact_descriptor": false,
+          "method": [
+            "Lcom/my/tracker/MyTrackerParams;",
+            "setOkId",
+            "(Ljava/lang/String;)Lcom/my/tracker/MyTrackerParams;"
+          ],
+          "opcode_match": true,
+          "score": 3.333,
+          "shared_anchors": [
+            "m:Lcom/my/tracker/MyTrackerParams;->a(Ljava/lang/String;)[Ljava/lang/String;"
+          ]
+        },
+        {
+          "anchor_similarity": 0.333,
+          "body_sha256": "c92c1199c263151f98c778f168e05635ce1850570a94a3dfc7b1b70d631b53ae",
+          "dex": "classes.dex",
+          "exact_descriptor": false,
+          "method": [
+            "Lcom/my/tracker/MyTrackerParams;",
+            "setPhone",
+            "(Ljava/lang/String;)Lcom/my/tracker/MyTrackerParams;"
+          ],
+          "opcode_match": true,
+          "score": 3.333,
+          "shared_anchors": [
+            "m:Lcom/my/tracker/MyTrackerParams;->a(Ljava/lang/String;)[Ljava/lang/String;"
+          ]
+        },
+        {
+          "anchor_similarity": 0.333,
+          "body_sha256": "c2351297adbb70d93cee6814a8a534645d45ad18c82514faa6cf8ffc7d4382d6",
+          "dex": "classes.dex",
+          "exact_descriptor": false,
+          "method": [
+            "Lcom/my/tracker/MyTrackerParams;",
+            "setVkConnectId",
+            "(Ljava/lang/String;)Lcom/my/tracker/MyTrackerParams;"
+          ],
+          "opcode_match": true,
+          "score": 3.333,
+          "shared_anchors": [
+            "m:Lcom/my/tracker/MyTrackerParams;->a(Ljava/lang/String;)[Ljava/lang/String;"
+          ]
+        },
+        {
+          "anchor_similarity": 0.333,
+          "body_sha256": "90a89bd0f42bf56bcf10d08902610ca71d067ebf052c6cbaa45718396fd8b058",
+          "dex": "classes.dex",
+          "exact_descriptor": false,
+          "method": [
+            "Lcom/my/tracker/MyTrackerParams;",
+            "setVkId",
+            "(Ljava/lang/String;)Lcom/my/tracker/MyTrackerParams;"
+          ],
+          "opcode_match": true,
+          "score": 3.333,
+          "shared_anchors": [
+            "m:Lcom/my/tracker/MyTrackerParams;->a(Ljava/lang/String;)[Ljava/lang/String;"
+          ]
+        }
+      ],
+      "count": 7,
+      "status": "review_required"
+    },
+    "mytracker.user_ids": {
+      "candidates": [
+        {
+          "anchor_similarity": 1.0,
+          "body_sha256": "eca64945794ee6a37ec8201e4335bc5935146e88fba44702d707a1bb1844b030",
+          "dex": "classes.dex",
+          "exact_descriptor": true,
+          "method": [
+            "Lcom/my/tracker/MyTrackerParams;",
+            "setCustomUserIds",
+            "([Ljava/lang/String;)Lcom/my/tracker/MyTrackerParams;"
+          ],
+          "opcode_match": true,
+          "score": 8.0,
+          "shared_anchors": [
+            "m:Lcom/my/tracker/MyTrackerParams;->a(Luyl;)V",
+            "m:Lcom/my/tracker/MyTrackerParams;->a([Ljava/lang/String;)[Ljava/lang/String;"
+          ]
+        },
+        {
+          "anchor_similarity": 1.0,
+          "body_sha256": "39e3a0b9b0a1ca1fa7df2830a8b427c0c2af59891171cf489f5f753043405bf4",
+          "dex": "classes.dex",
+          "exact_descriptor": false,
+          "method": [
+            "Lcom/my/tracker/MyTrackerParams;",
+            "setEmails",
+            "([Ljava/lang/String;)Lcom/my/tracker/MyTrackerParams;"
+          ],
+          "opcode_match": true,
+          "score": 4.0,
+          "shared_anchors": [
+            "m:Lcom/my/tracker/MyTrackerParams;->a(Luyl;)V",
+            "m:Lcom/my/tracker/MyTrackerParams;->a([Ljava/lang/String;)[Ljava/lang/String;"
+          ]
+        },
+        {
+          "anchor_similarity": 1.0,
+          "body_sha256": "88e1fa82f3c3e4a98700e5393d841964d6c3190b5ace0d9d1d587d77922e30bd",
+          "dex": "classes.dex",
+          "exact_descriptor": false,
+          "method": [
+            "Lcom/my/tracker/MyTrackerParams;",
+            "setIcqIds",
+            "([Ljava/lang/String;)Lcom/my/tracker/MyTrackerParams;"
+          ],
+          "opcode_match": true,
+          "score": 4.0,
+          "shared_anchors": [
+            "m:Lcom/my/tracker/MyTrackerParams;->a(Luyl;)V",
+            "m:Lcom/my/tracker/MyTrackerParams;->a([Ljava/lang/String;)[Ljava/lang/String;"
+          ]
+        },
+        {
+          "anchor_similarity": 1.0,
+          "body_sha256": "3c1031d37a1389563af9179b2d7e47484f70026cd361bdcbb93766722490b8af",
+          "dex": "classes.dex",
+          "exact_descriptor": false,
+          "method": [
+            "Lcom/my/tracker/MyTrackerParams;",
+            "setOkIds",
+            "([Ljava/lang/String;)Lcom/my/tracker/MyTrackerParams;"
+          ],
+          "opcode_match": true,
+          "score": 4.0,
+          "shared_anchors": [
+            "m:Lcom/my/tracker/MyTrackerParams;->a(Luyl;)V",
+            "m:Lcom/my/tracker/MyTrackerParams;->a([Ljava/lang/String;)[Ljava/lang/String;"
+          ]
+        },
+        {
+          "anchor_similarity": 1.0,
+          "body_sha256": "3dee943b75632fb85ad4fa9bffb9d50d069420f39f44cb3d18a4544b86b27ae3",
+          "dex": "classes.dex",
+          "exact_descriptor": false,
+          "method": [
+            "Lcom/my/tracker/MyTrackerParams;",
+            "setPhones",
+            "([Ljava/lang/String;)Lcom/my/tracker/MyTrackerParams;"
+          ],
+          "opcode_match": true,
+          "score": 4.0,
+          "shared_anchors": [
+            "m:Lcom/my/tracker/MyTrackerParams;->a(Luyl;)V",
+            "m:Lcom/my/tracker/MyTrackerParams;->a([Ljava/lang/String;)[Ljava/lang/String;"
+          ]
+        },
+        {
+          "anchor_similarity": 1.0,
+          "body_sha256": "fb7cdb30bc6ba769a8cfc01bded63076b317ce98e55ef83878926d47f66ee91c",
+          "dex": "classes.dex",
+          "exact_descriptor": false,
+          "method": [
+            "Lcom/my/tracker/MyTrackerParams;",
+            "setVkConnectIds",
+            "([Ljava/lang/String;)Lcom/my/tracker/MyTrackerParams;"
+          ],
+          "opcode_match": true,
+          "score": 4.0,
+          "shared_anchors": [
+            "m:Lcom/my/tracker/MyTrackerParams;->a(Luyl;)V",
+            "m:Lcom/my/tracker/MyTrackerParams;->a([Ljava/lang/String;)[Ljava/lang/String;"
+          ]
+        },
+        {
+          "anchor_similarity": 1.0,
+          "body_sha256": "f941e95c8ae8b30dd7bea0dd8d13e6e20b0cfd330785a8aee8af18007e10507b",
+          "dex": "classes.dex",
+          "exact_descriptor": false,
+          "method": [
+            "Lcom/my/tracker/MyTrackerParams;",
+            "setVkIds",
+            "([Ljava/lang/String;)Lcom/my/tracker/MyTrackerParams;"
+          ],
+          "opcode_match": true,
+          "score": 4.0,
+          "shared_anchors": [
+            "m:Lcom/my/tracker/MyTrackerParams;->a(Luyl;)V",
+            "m:Lcom/my/tracker/MyTrackerParams;->a([Ljava/lang/String;)[Ljava/lang/String;"
+          ]
+        }
+      ],
+      "count": 7,
+      "status": "review_required"
+    },
+    "mytracker.wrapper": {
+      "candidates": [
+        {
+          "anchor_similarity": 1.0,
+          "body_sha256": "03c2a24246a6d74c8913231316aea84f0b1d2843ac6e03a6eb8dba8b60dabb70",
+          "dex": "classes.dex",
+          "exact_descriptor": true,
+          "method": [
+            "Lb5d;",
+            "a",
+            "(Landroid/app/Application;Lfu5;Loia;Ld1i;)V"
+          ],
+          "opcode_match": true,
+          "score": 8.0,
+          "shared_anchors": [
+            "m:Lcom/my/tracker/MyTracker;->getInstanceId(Landroid/app/Application;)Ljava/lang/String;",
+            "m:Lcom/my/tracker/MyTracker;->getTrackerConfig()Lcom/my/tracker/MyTrackerConfig;",
+            "m:Lcom/my/tracker/MyTracker;->getTrackerParams()Lcom/my/tracker/MyTrackerParams;",
+            "m:Lcom/my/tracker/MyTracker;->initTracker(Ljava/lang/String;Landroid/app/Application;)V",
+            "m:Lcom/my/tracker/MyTracker;->setAttributionListener(Lo4d;)V",
+            "m:Lcom/my/tracker/MyTrackerConfig;->setBackgroundExecutor(Ljava/util/concurrent/Executor;)Lcom/my/tracker/MyTrackerConfig;",
+            "m:Lcom/my/tracker/MyTrackerConfig;->setKidMode(Z)Lcom/my/tracker/MyTrackerConfig;",
+            "m:Lcom/my/tracker/MyTrackerConfig;->setLogger(Lu4d;)Lcom/my/tracker/MyTrackerConfig;",
+            "m:Lcom/my/tracker/MyTrackerConfig;->setOkHttpClientProvider(Lv4d;)Lcom/my/tracker/MyTrackerConfig;",
+            "m:Lcom/my/tracker/MyTrackerParams;->setCustomUserId(Ljava/lang/String;)Lcom/my/tracker/MyTrackerParams;",
+            "m:Ljava/lang/Class;->getName()Ljava/lang/String;",
+            "m:Ljava/lang/String;->valueOf(J)Ljava/lang/String;",
+            "m:Ljava/util/concurrent/atomic/AtomicReference;->set(Ljava/lang/Object;)V",
+            "s:34982109644049932883",
+            "s:fail to fetch mytracker instance id"
+          ]
+        }
+      ],
+      "count": 1,
+      "status": "review_required"
+    },
+    "network.reachability_event": {
+      "candidates": [
+        {
+          "anchor_similarity": 1.0,
+          "body_sha256": "48631d0e6eea825cffb7f5a764bea0681b15ba40376533276f36e79424872eb2",
+          "dex": "classes2.dex",
+          "exact_descriptor": true,
+          "method": [
+            "Lby0;",
+            "A",
+            "(Ljava/lang/Object;)Ljava/lang/Object;"
+          ],
+          "opcode_match": true,
+          "score": 8.0,
+          "shared_anchors": [
+            "m:Landroid/telephony/TelephonyManager;->getNetworkOperator()Ljava/lang/String;",
+            "m:Landroid/telephony/TelephonyManager;->getNetworkOperatorName()Ljava/lang/String;",
+            "m:Ljava/lang/Integer;-><init>(I)V",
+            "m:Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;",
+            "m:Ljava/lang/Object;->getClass()Ljava/lang/Class;",
+            "m:Ljava/lang/StringBuilder;-><init>()V",
+            "m:Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+            "m:Ljava/lang/StringBuilder;->toString()Ljava/lang/String;",
+            "m:Ljava/util/ArrayList;-><init>(I)V",
+            "m:Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z",
+            "m:Ljava/util/Iterator;->hasNext()Z",
+            "m:Ljava/util/Iterator;->next()Ljava/lang/Object;",
+            "m:Ljava/util/List;->size()I",
+            "s:GET_HOST_REACHABILITY",
+            "s:HOST_REACHABILITY",
+            "s:api2.oneme.ru",
+            "s:call to 'resume' before 'invoke' with coroutine",
+            "s:connection_type",
+            "s:hosts",
+            "s:operator",
+            "s:undefined"
+          ]
+        }
+      ],
+      "count": 1,
+      "status": "review_required"
+    },
+    "onelog.append": {
+      "candidates": [
+        {
+          "anchor_similarity": 0,
+          "body_sha256": "02373fae383bc182fd3113b0353e175f49714b66be98b9e115311cf6d3ab02c0",
+          "dex": "classes3.dex",
+          "exact_descriptor": true,
+          "method": [
+            "Lru/ok/android/onelog/GlobalOneLogAppender;",
+            "a",
+            "(Lftd;)V"
+          ],
+          "opcode_match": true,
+          "score": 7,
+          "shared_anchors": []
+        }
+      ],
+      "count": 1,
+      "status": "review_required"
+    },
+    "onelog.flush": {
+      "candidates": [
+        {
+          "anchor_similarity": 0,
+          "body_sha256": "7e75d3389531c9c49c32dbeba646d498e498c5a1b09c161df899519945a82141",
+          "dex": "classes3.dex",
+          "exact_descriptor": true,
+          "method": [
+            "Lgt4;",
+            "flush",
+            "()V"
+          ],
+          "opcode_match": true,
+          "score": 7,
+          "shared_anchors": []
+        }
+      ],
+      "count": 1,
+      "status": "review_required"
+    },
+    "onelog.persist": {
+      "candidates": [
+        {
+          "anchor_similarity": 0,
+          "body_sha256": "301a9a58384d2b524c70efaeda492ab521a7194e03c7d347b777b6441aadeb26",
+          "dex": "classes3.dex",
+          "exact_descriptor": true,
+          "method": [
+            "Lgt4;",
+            "a",
+            "(Lftd;)V"
+          ],
+          "opcode_match": true,
+          "score": 7,
+          "shared_anchors": []
+        }
+      ],
+      "count": 1,
+      "status": "review_required"
+    },
+    "onelog.upload": {
+      "candidates": [
+        {
+          "anchor_similarity": 1.0,
+          "body_sha256": "eae690f2109e7f54abac39c60e80338b792254c8b0c8ac0c805d9da44b1a6522",
+          "dex": "classes3.dex",
+          "exact_descriptor": true,
+          "method": [
+            "Lgt4;",
+            "i",
+            "(Ljtd;)V"
+          ],
+          "opcode_match": true,
+          "score": 8.0,
+          "shared_anchors": [
+            "m:Ljava/io/File;->exists()Z",
+            "m:Ljava/io/File;->length()J",
+            "m:Ljava/lang/Throwable;->getMessage()Ljava/lang/String;",
+            "m:Ljava/util/concurrent/atomic/AtomicReference;->compareAndSet(Ljava/lang/Object;Ljava/lang/Object;)Z",
+            "m:Ljava/util/concurrent/atomic/AtomicReference;->get()Ljava/lang/Object;",
+            "m:Ljava/util/concurrent/locks/Lock;->lock()V",
+            "m:Ljava/util/concurrent/locks/Lock;->unlock()V",
+            "m:Ljava/util/concurrent/locks/ReentrantLock;->lock()V",
+            "m:Ljava/util/concurrent/locks/ReentrantLock;->unlock()V"
+          ]
+        }
+      ],
+      "count": 1,
+      "status": "review_required"
+    },
+    "push.missing_host_event": {
+      "candidates": [
+        {
+          "anchor_similarity": 1.0,
+          "body_sha256": "d7b90c7ff73aca3637a8593c23940b60aa6fb0cc03926911389ae6d3c9bdc34a",
+          "dex": "classes3.dex",
+          "exact_descriptor": true,
+          "method": [
+            "Lwvn;",
+            "a",
+            "(Lbo5;)Ljava/lang/Object;"
+          ],
+          "opcode_match": true,
+          "score": 8.0,
+          "shared_anchors": [
+            "s:installed_apps"
+          ]
+        }
+      ],
+      "count": 1,
+      "status": "review_required"
+    },
+    "rustore.batch": {
+      "candidates": [
+        {
+          "anchor_similarity": 1.0,
+          "body_sha256": "a91f34e2308b3249b550d1a6a9b2afdcfc7df3dc53957a270e5732bdb7c647c2",
+          "dex": "classes3.dex",
+          "exact_descriptor": true,
+          "method": [
+            "Lx5o;",
+            "a",
+            "(Ljava/util/List;)V"
+          ],
+          "opcode_match": true,
+          "score": 8.0,
+          "shared_anchors": [
+            "m:Landroid/content/Context;->getPackageName()Ljava/lang/String;",
+            "m:Ljava/io/Closeable;->close()V",
+            "m:Ljava/io/OutputStream;->flush()V",
+            "m:Ljava/io/OutputStream;->write([B)V",
+            "m:Ljava/lang/Exception;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V",
+            "m:Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;",
+            "m:Ljava/lang/Object;->getClass()Ljava/lang/Class;",
+            "m:Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B",
+            "m:Ljava/net/HttpURLConnection;->disconnect()V",
+            "m:Ljava/net/HttpURLConnection;->getResponseCode()I",
+            "m:Ljava/net/URL;-><init>(Ljava/lang/String;)V",
+            "m:Ljava/net/URLConnection;->getOutputStream()Ljava/io/OutputStream;",
+            "m:Ljava/net/URLConnection;->getRequestProperty(Ljava/lang/String;)Ljava/lang/String;",
+            "m:Ljava/net/URLConnection;->getURL()Ljava/net/URL;",
+            "m:Ljava/util/ArrayList;-><init>(I)V",
+            "m:Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z",
+            "m:Ljava/util/Iterator;->hasNext()Z",
+            "m:Ljava/util/Iterator;->next()Ljava/lang/Object;",
+            "s:Http request was failed",
+            "s:X-Metrics-Request-Time"
+          ]
+        }
+      ],
+      "count": 1,
+      "status": "review_required"
+    },
+    "rustore.job": {
+      "candidates": [
+        {
+          "anchor_similarity": 0,
+          "body_sha256": "bc66e9a5c1fa0d5bcb92a3cf0c17ba08d7eaf7217276ddc66ba2c5bb34ce0557",
+          "dex": "classes3.dex",
+          "exact_descriptor": true,
+          "method": [
+            "Lru/rustore/sdk/metrics/internal/presentation/SendMetricsEventJobService;",
+            "onStartJob",
+            "(Landroid/app/job/JobParameters;)Z"
+          ],
+          "opcode_match": true,
+          "score": 7,
+          "shared_anchors": []
+        }
+      ],
+      "count": 1,
+      "status": "review_required"
+    },
+    "tracer.full_upload": {
+      "candidates": [
+        {
+          "anchor_similarity": 1.0,
+          "body_sha256": "88205e87767a87362d0beed3a073a599db36b5d0f4b7cd49f71189f7c07acaa3",
+          "dex": "classes.dex",
+          "exact_descriptor": true,
+          "method": [
+            "Lr4f;",
+            "q",
+            "(Lbv5;Ljava/util/Collection;)V"
+          ],
+          "opcode_match": true,
+          "score": 8.0,
+          "shared_anchors": [
+            "m:Landroid/net/Uri$Builder;->appendEncodedPath(Ljava/lang/String;)Landroid/net/Uri$Builder;",
+            "m:Landroid/net/Uri$Builder;->appendQueryParameter(Ljava/lang/String;Ljava/lang/String;)Landroid/net/Uri$Builder;",
+            "m:Landroid/net/Uri$Builder;->toString()Ljava/lang/String;",
+            "m:Landroid/net/Uri;->buildUpon()Landroid/net/Uri$Builder;",
+            "m:Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;",
+            "m:Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I",
+            "m:Ljava/io/File;-><init>(Ljava/lang/String;)V",
+            "m:Ljava/io/File;->exists()Z",
+            "m:Ljava/lang/Enum;->ordinal()I",
+            "m:Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B",
+            "m:Ljava/lang/StringBuilder;-><init>()V",
+            "m:Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+            "m:Ljava/lang/StringBuilder;->toString()Ljava/lang/String;",
+            "m:Ljava/util/Collection;->isEmpty()Z",
+            "m:Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;",
+            "s:CRASH_REPORT",
+            "s:Tracer",
+            "s:api/crash/upload",
+            "s:api/crash/uploadAnr",
+            "s:api/crash/uploadNative",
+            "s:api/crash/uploadTombstone",
+            "s:application/json",
+            "s:application/json; charset=utf-8",
+            "s:application/octet-stream",
+            "s:crashToken",
+            "s:drops",
+            "s:drops.json",
+            "s:file.gzip",
+            "s:format",
+            "s:logs.gzip",
+            "s:severity",
+            "s:stack.gzip",
+            "s:stackTrace",
+            "s:threadDump",
+            "s:threads.gzip",
+            "s:uploadBean"
+          ]
+        }
+      ],
+      "count": 1,
+      "status": "review_required"
+    },
+    "tracer.lite_disabled": {
+      "candidates": [
+        {
+          "anchor_similarity": 1.0,
+          "body_sha256": "49e930c96cbc220ab3b9285abb297d0ef6d712100151d65d5f079241cd19bbd8",
+          "dex": "classes3.dex",
+          "exact_descriptor": true,
+          "method": [
+            "Lru/ok/tracer/lite/TracerLite;",
+            "isDisabled",
+            "()Z"
+          ],
+          "opcode_match": true,
+          "score": 8.0,
+          "shared_anchors": [
+            "m:Lru/ok/tracer/lite/TracerLite;->getManifest()Lb6l;"
+          ]
+        }
+      ],
+      "count": 1,
+      "status": "review_required"
+    },
+    "tracer.lite_http": {
+      "candidates": [
+        {
+          "anchor_similarity": 1.0,
+          "body_sha256": "8e5b53793710370ee232f89ea179c68657df6632be7baaf7c34b255b808c6c0b",
+          "dex": "classes3.dex",
+          "exact_descriptor": true,
+          "method": [
+            "Lru/ok/tracer/lite/crash/report/TracerCrashReportLite;",
+            "reportException$lambda$2",
+            "(Lru/ok/tracer/lite/crash/report/TracerCrashReportLite;Ljava/lang/String;Ljava/lang/Throwable;Ljava/lang/String;)V"
+          ],
+          "opcode_match": true,
+          "score": 8.0,
+          "shared_anchors": [
+            "m:Landroid/app/ActivityManager$RunningAppProcessInfo;-><init>()V",
+            "m:Landroid/app/ActivityManager;->getMyMemoryState(Landroid/app/ActivityManager$RunningAppProcessInfo;)V",
+            "m:Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;",
+            "m:Landroid/content/Context;->getPackageName()Ljava/lang/String;",
+            "m:Landroid/net/Uri$Builder;->appendEncodedPath(Ljava/lang/String;)Landroid/net/Uri$Builder;",
+            "m:Landroid/net/Uri$Builder;->appendQueryParameter(Ljava/lang/String;Ljava/lang/String;)Landroid/net/Uri$Builder;",
+            "m:Landroid/net/Uri$Builder;->toString()Ljava/lang/String;",
+            "m:Landroid/net/Uri;->buildUpon()Landroid/net/Uri$Builder;",
+            "m:Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;",
+            "m:Landroid/text/TextUtils;->join(Ljava/lang/CharSequence;[Ljava/lang/Object;)Ljava/lang/String;",
+            "m:Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I",
+            "m:Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I",
+            "m:Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I",
+            "m:Ljava/io/ByteArrayOutputStream;-><init>()V",
+            "m:Ljava/io/ByteArrayOutputStream;->toByteArray()[B",
+            "m:Ljava/io/IOException;-><init>(Ljava/lang/String;)V",
+            "m:Ljava/io/OutputStream;->close()V",
+            "m:Ljava/io/OutputStream;->write([B)V",
+            "m:Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;",
+            "m:Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;",
+            "m:Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V",
+            "m:Ljava/lang/Object;->equals(Ljava/lang/Object;)Z",
+            "m:Ljava/lang/Object;->getClass()Ljava/lang/Class;",
+            "m:Ljava/lang/Object;->toString()Ljava/lang/String;",
+            "m:Ljava/lang/Runtime;->availableProcessors()I",
+            "m:Ljava/lang/Runtime;->getRuntime()Ljava/lang/Runtime;",
+            "m:Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B",
+            "m:Ljava/lang/String;->length()I",
+            "m:Ljava/lang/String;->valueOf(I)Ljava/lang/String;",
+            "m:Ljava/lang/StringBuilder;-><init>()V",
+            "m:Ljava/lang/StringBuilder;->append(C)Ljava/lang/Appendable;",
+            "m:Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;",
+            "m:Ljava/lang/StringBuilder;->append(Ljava/lang/CharSequence;)Ljava/lang/Appendable;",
+            "m:Ljava/lang/StringBuilder;->append(Ljava/lang/CharSequence;II)Ljava/lang/Appendable;",
+            "m:Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+            "m:Ljava/lang/StringBuilder;->toString()Ljava/lang/String;",
+            "m:Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;",
+            "m:Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;",
+            "m:Ljava/text/DateFormat;->format(Ljava/util/Date;)Ljava/lang/String;",
+            "m:Ljava/text/SimpleDateFormat;-><init>(Ljava/lang/String;Ljava/util/Locale;)V",
+            "m:Ljava/util/Collection;->isEmpty()Z",
+            "m:Ljava/util/Collection;->iterator()Ljava/util/Iterator;",
+            "m:Ljava/util/Date;-><init>()V",
+            "m:Ljava/util/Date;-><init>(J)V",
+            "m:Ljava/util/Iterator;->hasNext()Z",
+            "m:Ljava/util/Iterator;->next()Ljava/lang/Object;",
+            "m:Ljava/util/List;->isEmpty()Z",
+            "m:Ljava/util/List;->iterator()Ljava/util/Iterator;",
+            "m:Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;",
+            "m:Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;",
+            "m:Ljava/util/Set;->iterator()Ljava/util/Iterator;",
+            "m:Ljava/util/concurrent/ConcurrentHashMap;->entrySet()Ljava/util/Set;",
+            "m:Ljava/util/zip/GZIPOutputStream;-><init>(Ljava/io/OutputStream;)V",
+            "m:Lru/ok/tracer/lite/TracerLite;->getConfiguration()Lx5l;",
+            "m:Lru/ok/tracer/lite/TracerLite;->getContext()Landroid/content/Context;",
+            "m:Lru/ok/tracer/lite/TracerLite;->getDropHolder$tracer_lite_commons_release()Lo5l;",
+            "m:Lru/ok/tracer/lite/TracerLite;->getLibToken()Ljava/lang/String;",
+            "m:Lru/ok/tracer/lite/TracerLite;->getLibraryInfo()Lr5l;",
+            "m:Lru/ok/tracer/lite/TracerLite;->getSessionUuid()Ljava/lang/String;",
+            "m:Lru/ok/tracer/lite/TracerLite;->isDisabled()Z",
+            "m:Lru/ok/tracer/lite/crash/report/TracerCrashReportLite;->getTagsStorage()Lcpk;",
+            "s:00000000-0000-0000-0000-000000000000",
+            "s:0000000000000000000000000000000000000000000",
+            "s:9badc520-ecd2-11f1-a1fc-0c152d90928f",
+            "s:Feature CRASH_REPORT limited",
+            "s:HTTP ",
+            "s:INSTANCE",
+            "s:JVM_STACKTRACE",
+            "s:NON_FATAL",
+            "s:No lib token",
+            "s:Tracer",
+            "s:Tracer crash report failed",
+            "s:Tracer is disabled",
+            "s:UNKNOWN",
+            "s:api/crash/upload",
+            "s:application/json",
+            "s:application/json; charset=utf-8",
+            "s:application/octet-stream",
+            "s:board",
+            "s:brand",
+            "s:buildUuid",
+            "s:connection",
+            "s:count",
+            "s:cpuABI",
+            "s:cpuCount",
+            "s:crashHostAppToken",
+            "s:crashToken",
+            "s:device",
+            "s:deviceId",
+            "s:drops",
+            "s:drops.json",
+            "s:environment",
+            "s:event",
+            "s:format",
+            "s:getAppToken",
+            "s:https://sdk-api.apptracer.ru",
+            "s:inBackground",
+            "s:isRooted",
+            "s:issueKey",
+            "s:libraryInfo",
+            "s:logs.gzip",
+            "s:manufacturer",
+            "s:model",
+            "s:osVersion",
+            "s:osVersionRelease",
+            "s:osVersionSdkInt",
+            "s:packageName",
+            "s:properties",
+            "s:reason",
+            "s:ru.ok.tracer",
+            "s:sessionUuid",
+            "s:severity",
+            "s:stack.gzip",
+            "s:stackTrace",
+            "s:t6QnlHov0Gq1UBGYG9GPqZu0EiVMZ922FKvwyAEASa90",
+            "s:tracer_app_token",
+            "s:tracer_mapping_uuid",
+            "s:uploadBean",
+            "s:vendor",
+            "s:versionCode",
+            "s:versionName",
+            "s:yyyy-MM-dd'T'HH:mm:ssXXX"
+          ]
+        }
+      ],
+      "count": 1,
+      "status": "review_required"
+    },
+    "tracer.lite_log": {
+      "candidates": [
+        {
+          "anchor_similarity": 1.0,
+          "body_sha256": "01277c33a997c02360b1a56b30146ee26b00404cc4fb885a1110439f17c6bf89",
+          "dex": "classes3.dex",
+          "exact_descriptor": true,
+          "method": [
+            "Lru/ok/tracer/lite/crash/report/TracerCrashReportLite;",
+            "log",
+            "(Ljava/lang/String;)V"
+          ],
+          "opcode_match": true,
+          "score": 8.0,
+          "shared_anchors": [
+            "m:Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I",
+            "m:Ljava/lang/Object;->getClass()Ljava/lang/Class;",
+            "m:Ljava/lang/String;->length()I",
+            "m:Ljava/lang/System;->currentTimeMillis()J",
+            "s:Tracer",
+            "s:Tracer is disabled"
+          ]
+        }
+      ],
+      "count": 1,
+      "status": "review_required"
+    },
+    "tracer.lite_report": {
+      "candidates": [
+        {
+          "anchor_similarity": 1.0,
+          "body_sha256": "4d25caec0b6e982834cc98ecf4001eaeb1c9d2d0ab8bd7e4b3feeb06bdcce235",
+          "dex": "classes3.dex",
+          "exact_descriptor": true,
+          "method": [
+            "Lru/ok/tracer/lite/crash/report/TracerCrashReportLite;",
+            "reportException",
+            "(Ljava/lang/String;Ljava/lang/Throwable;Ljava/lang/String;)V"
+          ],
+          "opcode_match": true,
+          "score": 8.0,
+          "shared_anchors": [
+            "m:Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I",
+            "m:Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I",
+            "m:Ljava/util/concurrent/Executor;->execute(Ljava/lang/Runnable;)V",
+            "m:Ljava/util/concurrent/atomic/AtomicInteger;->incrementAndGet()I",
+            "m:Lru/ok/tracer/lite/crash/report/TracerCrashReportLite;->getIoExecutor()Ljava/util/concurrent/Executor;",
+            "m:Lru/ok/tracer/lite/crash/report/TracerCrashReportLite;->getNonFatalsEnabled()Z",
+            "s:Can't handle non fatal exception. Max non fatal count is reached.",
+            "s:Feature CRASH_REPORT limited",
+            "s:Tracer",
+            "s:Tracer is disabled"
+          ]
+        }
+      ],
+      "count": 1,
+      "status": "review_required"
+    },
+    "tracer.sample_upload": {
+      "candidates": [
+        {
+          "anchor_similarity": 1.0,
+          "body_sha256": "b67e98a647369dd0616c1b5d31f0443897f688e9854fe414abacc8c5499172f6",
+          "dex": "classes3.dex",
+          "exact_descriptor": true,
+          "method": [
+            "Lru/ok/tracer/upload/SampleUploadWorker;",
+            "g",
+            "(Ljava/io/File;Ljava/lang/String;)V"
+          ],
+          "opcode_match": true,
+          "score": 8.0,
+          "shared_anchors": [
+            "m:Landroid/content/Context;->getCacheDir()Ljava/io/File;",
+            "m:Landroid/content/Context;->getPackageName()Ljava/lang/String;",
+            "m:Landroid/net/Uri$Builder;->appendEncodedPath(Ljava/lang/String;)Landroid/net/Uri$Builder;",
+            "m:Landroid/net/Uri$Builder;->appendQueryParameter(Ljava/lang/String;Ljava/lang/String;)Landroid/net/Uri$Builder;",
+            "m:Landroid/net/Uri$Builder;->toString()Ljava/lang/String;",
+            "m:Landroid/net/Uri;->buildUpon()Landroid/net/Uri$Builder;",
+            "m:Landroid/net/Uri;->encode(Ljava/lang/String;)Ljava/lang/String;",
+            "m:Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;",
+            "m:Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I",
+            "m:Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V",
+            "m:Ljava/io/File;->delete()Z",
+            "m:Ljava/io/File;->length()J",
+            "m:Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;",
+            "m:Ljava/lang/Object;->equals(Ljava/lang/Object;)Z",
+            "m:Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;",
+            "m:Ljava/lang/String;->format(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+            "m:Ljava/lang/StringBuilder;-><init>()V",
+            "m:Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V",
+            "m:Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;",
+            "m:Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+            "m:Ljava/lang/StringBuilder;->toString()Ljava/lang/String;",
+            "m:Ljava/util/ArrayList;-><init>()V",
+            "m:Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z",
+            "m:Ljava/util/Arrays;->copyOf([Ljava/lang/Object;I)[Ljava/lang/Object;",
+            "m:Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;",
+            "m:Ljava/util/UUID;->toString()Ljava/lang/String;",
+            "s:------------%016x",
+            "s:Tracer",
+            "s:api/sample/upload",
+            "s:application/octet-stream",
+            "s:sample",
+            "s:tracer",
+            "s:tracer-",
+            "s:tracer_feature_name",
+            "s:tracer_feature_tag",
+            "s:tracer_feature_uze_gzip",
+            "s:uploadToken"
+          ]
+        }
+      ],
+      "count": 1,
+      "status": "review_required"
+    },
+    "tracer.sample_url": {
+      "candidates": [
+        {
+          "anchor_similarity": 1.0,
+          "body_sha256": "1c61767578f9619b8dd9cf276c5bbf70f2de76f644552d5e669d39cbd72f49d3",
+          "dex": "classes3.dex",
+          "exact_descriptor": true,
+          "method": [
+            "Lru/ok/tracer/upload/SampleUploadWorker;",
+            "f",
+            "(Ljava/lang/Long;Ljava/lang/String;)Ljava/lang/String;"
+          ],
+          "opcode_match": true,
+          "score": 8.0,
+          "shared_anchors": [
+            "m:Landroid/net/Uri$Builder;->appendEncodedPath(Ljava/lang/String;)Landroid/net/Uri$Builder;",
+            "m:Landroid/net/Uri$Builder;->appendQueryParameter(Ljava/lang/String;Ljava/lang/String;)Landroid/net/Uri$Builder;",
+            "m:Landroid/net/Uri$Builder;->toString()Ljava/lang/String;",
+            "m:Landroid/net/Uri;->buildUpon()Landroid/net/Uri$Builder;",
+            "m:Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;",
+            "m:Ljava/lang/Object;->getClass()Ljava/lang/Class;",
+            "m:Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B",
+            "m:Ljava/text/DateFormat;->format(Ljava/util/Date;)Ljava/lang/String;",
+            "m:Ljava/text/SimpleDateFormat;-><init>(Ljava/lang/String;Ljava/util/Locale;)V",
+            "m:Ljava/util/AbstractMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+            "m:Ljava/util/Collections;->singletonMap(Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/Map;",
+            "m:Ljava/util/Date;-><init>()V",
+            "m:Ljava/util/LinkedHashMap;-><init>(Ljava/util/Map;)V",
+            "m:Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;",
+            "m:Ljava/util/Map;->isEmpty()Z",
+            "s:api/sample/initUpload",
+            "s:application/json; charset=utf-8",
+            "s:attr1",
+            "s:attr2",
+            "s:feature",
+            "s:sampleFileName",
+            "s:sampleSize",
+            "s:sampleToken",
+            "s:sampleUuid",
+            "s:spanId",
+            "s:traceFlags",
+            "s:traceId",
+            "s:tracer_attr1",
+            "s:tracer_attr2",
+            "s:tracer_custom_properties_keys",
+            "s:tracer_feature_name",
+            "s:tracer_feature_tag",
+            "s:tracer_has_attr1",
+            "s:tracer_has_attr2",
+            "s:tracer_sample_uuid",
+            "s:tracer_span_id",
+            "s:tracer_trace_flags",
+            "s:tracer_trace_id",
+            "s:uploadToken",
+            "s:yyyy-MM-dd'T'HH:mm:ssXXX"
+          ]
+        }
+      ],
+      "count": 1,
+      "status": "review_required"
+    },
+    "tracer.startup": {
+      "candidates": [
+        {
+          "anchor_similarity": 1.0,
+          "body_sha256": "6c1e51f1dc75f296bec88d8d765eaafb6d21b8959985e1cfe7aee9dc9626a5bc",
+          "dex": "classes.dex",
+          "exact_descriptor": true,
+          "method": [
+            "Li6l;",
+            "a",
+            "(Landroid/content/Context;)V"
+          ],
+          "opcode_match": true,
+          "score": 8.0,
+          "shared_anchors": [
+            "m:Landroid/content/Context;->getApplicationContext()Landroid/content/Context;",
+            "m:Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;",
+            "m:Landroid/content/Context;->getPackageName()Ljava/lang/String;",
+            "m:Landroid/content/Context;->getResources()Landroid/content/res/Resources;",
+            "m:Landroid/content/pm/PackageManager;->getApplicationInfo(Ljava/lang/String;I)Landroid/content/pm/ApplicationInfo;",
+            "m:Landroid/content/res/Resources;->getBoolean(I)Z",
+            "m:Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I",
+            "m:Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;",
+            "m:Landroid/os/BaseBundle;->keySet()Ljava/util/Set;",
+            "m:Ljava/lang/Boolean;->booleanValue()Z",
+            "m:Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;",
+            "m:Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;",
+            "m:Ljava/util/ArrayList;-><init>()V",
+            "m:Ljava/util/ArrayList;-><init>(I)V",
+            "m:Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z",
+            "m:Ljava/util/ArrayList;->isEmpty()Z",
+            "m:Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;",
+            "m:Ljava/util/ArrayList;->size()I",
+            "m:Ljava/util/Iterator;->hasNext()Z",
+            "m:Ljava/util/Iterator;->next()Ljava/lang/Object;",
+            "m:Ljava/util/Set;->iterator()Ljava/util/Iterator;",
+            "m:Ljava/util/concurrent/atomic/AtomicReference;->compareAndSet(Ljava/lang/Object;Ljava/lang/Object;)Z",
+            "m:Ljava/util/concurrent/atomic/AtomicReference;->get()Ljava/lang/Object;",
+            "s:Trying to initialize again with different app context",
+            "s:applicationContext required",
+            "s:ru.ok.tracer.startup.Initializer@",
+            "s:tracer_is_disabled"
+          ]
+        }
+      ],
+      "count": 1,
+      "status": "review_required"
+    },
+    "uv.token_primary": {
+      "candidates": [
+        {
+          "anchor_similarity": 1.0,
+          "body_sha256": "52ca82f97867844e0382489e2dce159bcbb0a86ee43508f624762595a79710f0",
+          "dex": "classes3.dex",
+          "exact_descriptor": true,
+          "method": [
+            "Lekl;",
+            "L0",
+            "()V"
+          ],
+          "opcode_match": true,
+          "score": 8.0,
+          "shared_anchors": [
+            "m:Ljava/io/IOException;-><init>(Ljava/lang/String;)V",
+            "m:Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;",
+            "m:Ljava/lang/String;-><init>([BLjava/nio/charset/Charset;)V",
+            "m:Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B",
+            "m:Ljava/lang/String;->valueOf(J)Ljava/lang/String;",
+            "m:Ljava/lang/StringBuilder;-><init>()V",
+            "m:Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V",
+            "m:Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;",
+            "m:Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+            "m:Ljava/lang/StringBuilder;->toString()Ljava/lang/String;",
+            "m:Ljava/security/MessageDigest;->digest([B)[B",
+            "m:Ljava/security/MessageDigest;->getInstance(Ljava/lang/String;)Ljava/security/MessageDigest;",
+            "m:Ljava/util/ArrayList;-><init>()V",
+            "m:Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z",
+            "m:Ljava/util/ArrayList;->toArray([Ljava/lang/Object;)[Ljava/lang/Object;",
+            "s:512003183899",
+            "s:AV8kRAiwGMpKcVYd3OUluTqLT7LnsZgi5Fy3ko1cSlo=",
+            "s:Content-Type",
+            "s:Empty response body from UV token endpoint",
+            "s:SHA-256",
+            "s:Signature",
+            "s:UV token request failed: HTTP ",
+            "s:X-Signature-Timestamp",
+            "s:application/json",
+            "s:applicationId",
+            "s:deviceId",
+            "s:https://uvapi.okcdn.ru/uv/stat/token",
+            "s:token",
+            "s:userId"
+          ]
+        }
+      ],
+      "count": 1,
+      "status": "review_required"
+    },
+    "uv.token_secondary": {
+      "candidates": [
+        {
+          "anchor_similarity": 1.0,
+          "body_sha256": "544cfd6963c43cd236694f15e1be9d3005d6d5a009d57ffea1b69b1908f51172",
+          "dex": "classes3.dex",
+          "exact_descriptor": true,
+          "method": [
+            "Lvh6;",
+            "a",
+            "()Ljava/lang/String;"
+          ],
+          "opcode_match": true,
+          "score": 8.0,
+          "shared_anchors": [
+            "m:Ljava/io/IOException;-><init>(Ljava/lang/String;)V",
+            "m:Ljava/lang/String;-><init>([BLjava/nio/charset/Charset;)V",
+            "m:Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B",
+            "m:Ljava/lang/String;->valueOf(J)Ljava/lang/String;",
+            "m:Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V",
+            "m:Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;",
+            "m:Ljava/lang/StringBuilder;->toString()Ljava/lang/String;",
+            "m:Ljava/lang/System;->currentTimeMillis()J",
+            "m:Ljava/security/MessageDigest;->digest([B)[B",
+            "m:Ljava/security/MessageDigest;->getInstance(Ljava/lang/String;)Ljava/security/MessageDigest;",
+            "m:Ljava/util/ArrayList;-><init>()V",
+            "m:Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z",
+            "m:Ljava/util/ArrayList;->toArray([Ljava/lang/Object;)[Ljava/lang/Object;",
+            "s:Content-Type",
+            "s:Empty response body from UV token endpoint",
+            "s:SHA-256",
+            "s:Signature",
+            "s:UV token request failed: HTTP ",
+            "s:X-Signature-Timestamp",
+            "s:application/json",
+            "s:applicationId",
+            "s:deviceId",
+            "s:https://uvapi.okcdn.ru/uv/stat/token",
+            "s:token",
+            "s:userId"
+          ]
+        }
+      ],
+      "count": 1,
+      "status": "review_required"
+    }
+  }
+}

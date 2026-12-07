@@ -1,0 +1,9 @@
+[
+  {
+    "id": "webview.fcp_metrics",
+    "mode": "void",
+    "purpose": "Suppress AndroidPerf FCP measurement event producer, preserve miniapp bridge",
+    "risk": "Check miniapp initialization and metric consumers; no TLS or network policy changes",
+    "status": "experimental"
+  }
+]

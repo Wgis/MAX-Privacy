@@ -1,0 +1,9 @@
+[
+  {
+    "id": "cct.self_metrics_branch",
+    "mode": "force-existing-if-eqz",
+    "purpose": "Skip optional GDT_CLIENT_METRICS creation in CCT uploader; retain original batch transport and response handling",
+    "risk": "Existing queued events may still send; successful real batch still clears transport counters. No fake HTTP acknowledgement. Runtime untested.",
+    "status": "experimental"
+  }
+]

@@ -1,0 +1,42 @@
+test_bad_version (test_catalog.Catalog.test_bad_version) ... ok
+test_daily_has_no_experimental_rules (test_catalog.Catalog.test_daily_has_no_experimental_rules) ... ok
+test_profiles (test_catalog.Catalog.test_profiles) ... ok
+test_unreviewed (test_catalog.Catalog.test_unreviewed) ... ok
+test_invalid (test_dps.Dps.test_invalid) ... ok
+test_known (test_dps.Dps.test_known) ... ok
+test_roundtrip (test_dps.Dps.test_roundtrip) ... ok
+test_branch (test_r5.EntryTests.test_branch) ... ok
+test_protected (test_r5.EntryTests.test_protected) ... ok
+test_return (test_r5.EntryTests.test_return) ... ok
+test_try_after_return (test_r5.EntryTests.test_try_after_return) ... ok
+test_unprotected_string (test_r5.EntryTests.test_unprotected_string) ... ok
+test_compression (test_r5.PayloadTests.test_compression) ... ok
+test_extra_member (test_r5.PayloadTests.test_extra_member) ... ok
+test_payload_and_signature (test_r5.PayloadTests.test_payload_and_signature) ... ok
+test_array_result_kind (test_r6.Bytecode.test_array_result_kind) ... ok
+test_expanded_prefix_rejects_target (test_r6.Bytecode.test_expanded_prefix_rejects_target) ... ok
+test_invalid_boundary (test_r6.Bytecode.test_invalid_boundary) ... ok
+test_invoke_result_pair_replaced (test_r6.Bytecode.test_invoke_result_pair_replaced) ... ok
+test_orphan_detected (test_r6.Bytecode.test_orphan_detected) ... ok
+test_changed_apk (test_r6.Gate.test_changed_apk) ... ok
+test_complete (test_r6.Gate.test_complete) ... ok
+test_missing_check (test_r6.Gate.test_missing_check) ... ok
+test_pending_rejected (test_r6.Gate.test_pending_rejected) ... ok
+test_symlink (test_r6.Gate.test_symlink) ... ok
+test_tampered_evidence (test_r6.Gate.test_tampered_evidence) ... ok
+test_traversal (test_r6.Gate.test_traversal) ... ok
+test_bad_input (test_r6.Network.test_bad_input) ... ok
+test_compare (test_r6.Network.test_compare) ... ok
+test_filter (test_r6.Smoke.test_filter) ... ok
+test_no_physical (test_r6.Smoke.test_no_physical) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 0.020s
+
+OK
+
+Actual R6 APKs: engine.verify invoked in residual_audit; 31/41 exact rules passed.
+Old candidate structural issues: 6 daily / 9 research; R6: 0 / 0.
+All ZIP CRC checks, manifest byte comparisons, and native library comparisons passed.
+Python compileall, YAML parsing and bash -n checks passed.
+Runtime, apksigner, GitHub Actions, actual network captures not executed.

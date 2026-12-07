@@ -1,0 +1,30 @@
+[
+  {
+    "id": "onelog.append",
+    "mode": "void",
+    "purpose": "OneLog append",
+    "risk": "Runtime and side effects not yet verified",
+    "status": "static_only"
+  },
+  {
+    "id": "onelog.persist",
+    "mode": "void",
+    "purpose": "OneLog persistence entry",
+    "risk": "Runtime and side effects not yet verified",
+    "status": "static_only"
+  },
+  {
+    "id": "onelog.flush",
+    "mode": "void",
+    "purpose": "OneLog flush",
+    "risk": "Runtime and side effects not yet verified",
+    "status": "static_only"
+  },
+  {
+    "id": "onelog.upload",
+    "mode": "void",
+    "purpose": "OneLog upload handling",
+    "risk": "Runtime and side effects not yet verified",
+    "status": "static_only"
+  }
+]

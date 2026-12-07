@@ -1,0 +1,421 @@
+{
+  "input_sha256": "4773087c0410cbbe58350b0099882ffbaa5cc0cd257a12c38a81e9d806a55629",
+  "output_sha256": "15fd8ba8658a4afabb6971949b0ce327755bde5c2903032dbd9a19e09ef43e5b",
+  "profile": "base",
+  "patch_count": 29,
+  "removed_permissions": [],
+  "modified_members": [
+    "classes.dex",
+    "classes2.dex",
+    "classes3.dex"
+  ],
+  "patches": [
+    {
+      "dex": "classes.dex",
+      "offset": "0x1df650",
+      "old": "6e10cb1f0a00",
+      "new": "0e0000000000",
+      "method": [
+        "Lb5d;",
+        "a",
+        "(Landroid/app/Application;Lfu5;Loia;Ld1i;)V"
+      ],
+      "mode": "void",
+      "reason": "MyTracker wrapper: configuration, initialization and account listener",
+      "profile": "base"
+    },
+    {
+      "dex": "classes.dex",
+      "offset": "0x19b040",
+      "old": "1a00f94e",
+      "new": "0e000000",
+      "method": [
+        "Lcom/my/tracker/MyTracker;",
+        "initTracker",
+        "(Ljava/lang/String;Landroid/app/Application;)V"
+      ],
+      "mode": "void",
+      "reason": "MyTracker public initialization",
+      "profile": "base"
+    },
+    {
+      "dex": "classes.dex",
+      "offset": "0x5456cc",
+      "old": "6200ad0e",
+      "new": "0e000000",
+      "method": [
+        "Lcom/my/tracker/MyTracker;",
+        "flush",
+        "()V"
+      ],
+      "mode": "void",
+      "reason": "MyTracker flush",
+      "profile": "base"
+    },
+    {
+      "dex": "classes.dex",
+      "offset": "0x54573c",
+      "old": "6200ad0e",
+      "new": "0e000000",
+      "method": [
+        "Lcom/my/tracker/MyTracker;",
+        "trackEvent",
+        "(Ljava/lang/String;Ljava/util/Map;)V"
+      ],
+      "mode": "void",
+      "reason": "MyTracker custom events",
+      "profile": "base"
+    },
+    {
+      "dex": "classes.dex",
+      "offset": "0x1a0a3c",
+      "old": "6201b90e",
+      "new": "0e000000",
+      "method": [
+        "Lcom/my/tracker/userlifecycle/MyTrackerUserLifecycle;",
+        "trackLoginEvent",
+        "(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V"
+      ],
+      "mode": "void",
+      "reason": "MyTracker user lifecycle event",
+      "profile": "base"
+    },
+    {
+      "dex": "classes.dex",
+      "offset": "0x5458bc",
+      "old": "6201b90e",
+      "new": "0e000000",
+      "method": [
+        "Lcom/my/tracker/userlifecycle/MyTrackerUserLifecycle;",
+        "trackRegistrationEvent",
+        "(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V"
+      ],
+      "mode": "void",
+      "reason": "MyTracker user lifecycle event",
+      "profile": "base"
+    },
+    {
+      "dex": "classes.dex",
+      "offset": "0x545834",
+      "old": "6200b90e",
+      "new": "0e000000",
+      "method": [
+        "Lcom/my/tracker/userlifecycle/MyTrackerUserLifecycle;",
+        "trackInviteEvent",
+        "(Ljava/util/Map;)V"
+      ],
+      "mode": "void",
+      "reason": "MyTracker user lifecycle event",
+      "profile": "base"
+    },
+    {
+      "dex": "classes.dex",
+      "offset": "0x19b494",
+      "old": "7110921d0100",
+      "new": "110000000000",
+      "method": [
+        "Lcom/my/tracker/MyTrackerParams;",
+        "setCustomUserId",
+        "(Ljava/lang/String;)Lcom/my/tracker/MyTrackerParams;"
+      ],
+      "mode": "self",
+      "reason": "MyTracker account analytics linkage",
+      "profile": "base"
+    },
+    {
+      "dex": "classes.dex",
+      "offset": "0x19b4b8",
+      "old": "54c1b30e",
+      "new": "110c0000",
+      "method": [
+        "Lcom/my/tracker/MyTrackerParams;",
+        "setCustomUserIds",
+        "([Ljava/lang/String;)Lcom/my/tracker/MyTrackerParams;"
+      ],
+      "mode": "self",
+      "reason": "MyTracker account analytics linkage",
+      "profile": "base"
+    },
+    {
+      "dex": "classes.dex",
+      "offset": "0x31c038",
+      "old": "08011700",
+      "new": "0e000000",
+      "method": [
+        "Loza;",
+        "h",
+        "(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Z)V"
+      ],
+      "mode": "void",
+      "reason": "MAX LogController event enrichment and enqueue",
+      "profile": "base"
+    },
+    {
+      "dex": "classes.dex",
+      "offset": "0x31bfe4",
+      "old": "5422d846",
+      "new": "12000f00",
+      "method": [
+        "Loza;",
+        "d",
+        "()Z"
+      ],
+      "mode": "false",
+      "reason": "MAX LogController analytics enable gate",
+      "profile": "base"
+    },
+    {
+      "dex": "classes.dex",
+      "offset": "0x31c644",
+      "old": "5450de46",
+      "new": "12000f00",
+      "method": [
+        "Loza;",
+        "k",
+        "(Ljava/lang/String;Z)Z"
+      ],
+      "mode": "false",
+      "reason": "MAX LogController send scheduling",
+      "profile": "base"
+    },
+    {
+      "dex": "classes.dex",
+      "offset": "0x457a04",
+      "old": "63000420",
+      "new": "12000f00",
+      "method": [
+        "La89;",
+        "b",
+        "(Ljava/lang/String;)Z"
+      ],
+      "mode": "false",
+      "reason": "Tracer automatic HPROF creation",
+      "profile": "base"
+    },
+    {
+      "dex": "classes.dex",
+      "offset": "0x326140",
+      "old": "1a00531a",
+      "new": "0e000000",
+      "method": [
+        "La89;",
+        "c",
+        "(Z)V"
+      ],
+      "mode": "void",
+      "reason": "Tracer automatic heap dump processing",
+      "profile": "base"
+    },
+    {
+      "dex": "classes.dex",
+      "offset": "0x4bb548",
+      "old": "08001100",
+      "new": "0e000000",
+      "method": [
+        "Lq2e;",
+        "b",
+        "(Ldo5;)V"
+      ],
+      "mode": "void",
+      "reason": "OneMe Logcat collection",
+      "profile": "base"
+    },
+    {
+      "dex": "classes.dex",
+      "offset": "0x4bb848",
+      "old": "08001100",
+      "new": "0e000000",
+      "method": [
+        "Lq2e;",
+        "c",
+        "(Lj2e;Ljava/nio/file/Path;Ldo5;)V"
+      ],
+      "mode": "void",
+      "reason": "OneMe rotating Logcat collector",
+      "profile": "base"
+    },
+    {
+      "dex": "classes.dex",
+      "offset": "0x324c54",
+      "old": "62000320",
+      "new": "0e000000",
+      "method": [
+        "Lr4f;",
+        "q",
+        "(Lbv5;Ljava/util/Collection;)V"
+      ],
+      "mode": "void",
+      "reason": "Full Tracer crash, ANR, tombstone and native report upload",
+      "profile": "base"
+    },
+    {
+      "dex": "classes3.dex",
+      "offset": "0x52e86c",
+      "old": "62009817",
+      "new": "0e000000",
+      "method": [
+        "Lru/ok/android/onelog/GlobalOneLogAppender;",
+        "a",
+        "(Lftd;)V"
+      ],
+      "mode": "void",
+      "reason": "OneLog append",
+      "profile": "base"
+    },
+    {
+      "dex": "classes3.dex",
+      "offset": "0x1d0de4",
+      "old": "6e1056300000",
+      "new": "0e0000000000",
+      "method": [
+        "Lgt4;",
+        "a",
+        "(Lftd;)V"
+      ],
+      "mode": "void",
+      "reason": "OneLog persistence entry",
+      "profile": "base"
+    },
+    {
+      "dex": "classes3.dex",
+      "offset": "0x1d0e40",
+      "old": "6e1056300000",
+      "new": "0e0000000000",
+      "method": [
+        "Lgt4;",
+        "flush",
+        "()V"
+      ],
+      "mode": "void",
+      "reason": "OneLog flush",
+      "profile": "base"
+    },
+    {
+      "dex": "classes3.dex",
+      "offset": "0x1d0ea8",
+      "old": "54706f28",
+      "new": "0e000000",
+      "method": [
+        "Lgt4;",
+        "i",
+        "(Ljtd;)V"
+      ],
+      "mode": "void",
+      "reason": "OneLog upload handling",
+      "profile": "base"
+    },
+    {
+      "dex": "classes3.dex",
+      "offset": "0x5311d0",
+      "old": "5520ce6b",
+      "new": "12100f00",
+      "method": [
+        "Lru/ok/tracer/lite/TracerLite;",
+        "isDisabled",
+        "()Z"
+      ],
+      "mode": "true",
+      "reason": "Tracer Lite disable gate",
+      "profile": "base"
+    },
+    {
+      "dex": "classes3.dex",
+      "offset": "0x532258",
+      "old": "5570de6b",
+      "new": "0e000000",
+      "method": [
+        "Lru/ok/tracer/lite/crash/report/TracerCrashReportLite;",
+        "reportException",
+        "(Ljava/lang/String;Ljava/lang/Throwable;Ljava/lang/String;)V"
+      ],
+      "mode": "void",
+      "reason": "Tracer Lite crash submission",
+      "profile": "base"
+    },
+    {
+      "dex": "classes3.dex",
+      "offset": "0x5318a8",
+      "old": "08001900",
+      "new": "0e000000",
+      "method": [
+        "Lru/ok/tracer/lite/crash/report/TracerCrashReportLite;",
+        "reportException$lambda$2",
+        "(Lru/ok/tracer/lite/crash/report/TracerCrashReportLite;Ljava/lang/String;Ljava/lang/Throwable;Ljava/lang/String;)V"
+      ],
+      "mode": "void",
+      "reason": "Tracer Lite HTTP crash submission",
+      "profile": "base"
+    },
+    {
+      "dex": "classes3.dex",
+      "offset": "0x53167c",
+      "old": "5530de6b",
+      "new": "0e000000",
+      "method": [
+        "Lru/ok/tracer/lite/crash/report/TracerCrashReportLite;",
+        "log",
+        "(Ljava/lang/String;)V"
+      ],
+      "mode": "void",
+      "reason": "Tracer Lite diagnostic log accumulation",
+      "profile": "base"
+    },
+    {
+      "dex": "classes3.dex",
+      "offset": "0x5325b4",
+      "old": "54aaa31c54a02904",
+      "new": "1a00000011000000",
+      "method": [
+        "Lru/ok/tracer/upload/SampleUploadWorker;",
+        "f",
+        "(Ljava/lang/Long;Ljava/lang/String;)Ljava/lang/String;"
+      ],
+      "mode": "empty-string",
+      "reason": "Do not obtain diagnostic upload URL; leave worker cleanup intact",
+      "profile": "base"
+    },
+    {
+      "dex": "classes3.dex",
+      "offset": "0x53293c",
+      "old": "5480a31c",
+      "new": "0e000000",
+      "method": [
+        "Lru/ok/tracer/upload/SampleUploadWorker;",
+        "g",
+        "(Ljava/io/File;Ljava/lang/String;)V"
+      ],
+      "mode": "void",
+      "reason": "Block diagnostic file upload",
+      "profile": "base"
+    },
+    {
+      "dex": "classes3.dex",
+      "offset": "0x536884",
+      "old": "5480a88a",
+      "new": "0e000000",
+      "method": [
+        "Lx5o;",
+        "a",
+        "(Ljava/util/List;)V"
+      ],
+      "mode": "void",
+      "reason": "RuStore metrics HTTP batch POST",
+      "profile": "base"
+    },
+    {
+      "dex": "classes3.dex",
+      "offset": "0x533cb4",
+      "old": "22007926",
+      "new": "12000f00",
+      "method": [
+        "Lru/rustore/sdk/metrics/internal/presentation/SendMetricsEventJobService;",
+        "onStartJob",
+        "(Landroid/app/job/JobParameters;)Z"
+      ],
+      "mode": "false",
+      "reason": "RuStore metrics delivery job",
+      "profile": "base"
+    }
+  ],
+  "validation": "ZIP CRC; all member bytes compared; DEX SHA-1/Adler32 recalculated; method table and patched instruction boundaries parsed. No ART/runtime test. Unsigned; align and sign locally."
+}

@@ -1,0 +1,15 @@
+*.apk
+*.apk.idsig
+*.jks
+*.keystore
+*.p12
+*.b64
+__pycache__/
+*.tmp
+/dist/
+/report/
+
+/private-evidence/
+/acceptance.json
+*.pcap
+*.pcapng

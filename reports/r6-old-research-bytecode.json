@@ -1,0 +1,465 @@
+{
+  "error_count": 9,
+  "limitations": "Selected methods only; adjacency and encoded target boundaries, not register typing, exception semantics or ART verification.",
+  "methods": [
+    {
+      "dex": "classes.dex",
+      "errors": [
+        {
+          "issue": "orphan_move_result",
+          "offset": "0x1df656"
+        }
+      ],
+      "method": [
+        "Lb5d;",
+        "a",
+        "(Landroid/app/Application;Lfu5;Loia;Ld1i;)V"
+      ],
+      "rule": "mytracker.wrapper"
+    },
+    {
+      "dex": "classes.dex",
+      "errors": [],
+      "method": [
+        "Lcom/my/tracker/MyTracker;",
+        "initTracker",
+        "(Ljava/lang/String;Landroid/app/Application;)V"
+      ],
+      "rule": "mytracker.init"
+    },
+    {
+      "dex": "classes.dex",
+      "errors": [],
+      "method": [
+        "Lcom/my/tracker/MyTracker;",
+        "flush",
+        "()V"
+      ],
+      "rule": "mytracker.flush"
+    },
+    {
+      "dex": "classes.dex",
+      "errors": [],
+      "method": [
+        "Lcom/my/tracker/MyTracker;",
+        "trackEvent",
+        "(Ljava/lang/String;Ljava/util/Map;)V"
+      ],
+      "rule": "mytracker.event"
+    },
+    {
+      "dex": "classes.dex",
+      "errors": [],
+      "method": [
+        "Lcom/my/tracker/userlifecycle/MyTrackerUserLifecycle;",
+        "trackLoginEvent",
+        "(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V"
+      ],
+      "rule": "mytracker.login"
+    },
+    {
+      "dex": "classes.dex",
+      "errors": [],
+      "method": [
+        "Lcom/my/tracker/userlifecycle/MyTrackerUserLifecycle;",
+        "trackRegistrationEvent",
+        "(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V"
+      ],
+      "rule": "mytracker.registration"
+    },
+    {
+      "dex": "classes.dex",
+      "errors": [],
+      "method": [
+        "Lcom/my/tracker/userlifecycle/MyTrackerUserLifecycle;",
+        "trackInviteEvent",
+        "(Ljava/util/Map;)V"
+      ],
+      "rule": "mytracker.invite"
+    },
+    {
+      "dex": "classes.dex",
+      "errors": [
+        {
+          "issue": "orphan_move_result",
+          "offset": "0x19b49a"
+        }
+      ],
+      "method": [
+        "Lcom/my/tracker/MyTrackerParams;",
+        "setCustomUserId",
+        "(Ljava/lang/String;)Lcom/my/tracker/MyTrackerParams;"
+      ],
+      "rule": "mytracker.user_id"
+    },
+    {
+      "dex": "classes.dex",
+      "errors": [],
+      "method": [
+        "Lcom/my/tracker/MyTrackerParams;",
+        "setCustomUserIds",
+        "([Ljava/lang/String;)Lcom/my/tracker/MyTrackerParams;"
+      ],
+      "rule": "mytracker.user_ids"
+    },
+    {
+      "dex": "classes.dex",
+      "errors": [],
+      "method": [
+        "Loza;",
+        "h",
+        "(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Z)V"
+      ],
+      "rule": "max_stats.enqueue"
+    },
+    {
+      "dex": "classes.dex",
+      "errors": [],
+      "method": [
+        "Loza;",
+        "d",
+        "()Z"
+      ],
+      "rule": "max_stats.enabled"
+    },
+    {
+      "dex": "classes.dex",
+      "errors": [],
+      "method": [
+        "Loza;",
+        "k",
+        "(Ljava/lang/String;Z)Z"
+      ],
+      "rule": "max_stats.schedule"
+    },
+    {
+      "dex": "classes.dex",
+      "errors": [],
+      "method": [
+        "La89;",
+        "b",
+        "(Ljava/lang/String;)Z"
+      ],
+      "rule": "heap.auto_create"
+    },
+    {
+      "dex": "classes.dex",
+      "errors": [],
+      "method": [
+        "La89;",
+        "c",
+        "(Z)V"
+      ],
+      "rule": "heap.process"
+    },
+    {
+      "dex": "classes.dex",
+      "errors": [],
+      "method": [
+        "Lq2e;",
+        "b",
+        "(Ldo5;)V"
+      ],
+      "rule": "logcat.collect"
+    },
+    {
+      "dex": "classes.dex",
+      "errors": [],
+      "method": [
+        "Lq2e;",
+        "c",
+        "(Lj2e;Ljava/nio/file/Path;Ldo5;)V"
+      ],
+      "rule": "logcat.rotate"
+    },
+    {
+      "dex": "classes.dex",
+      "errors": [],
+      "method": [
+        "Lr4f;",
+        "q",
+        "(Lbv5;Ljava/util/Collection;)V"
+      ],
+      "rule": "tracer.full_upload"
+    },
+    {
+      "dex": "classes.dex",
+      "errors": [
+        {
+          "issue": "orphan_move_result",
+          "offset": "0x32790a"
+        }
+      ],
+      "method": [
+        "Li6l;",
+        "a",
+        "(Landroid/content/Context;)V"
+      ],
+      "rule": "tracer.startup"
+    },
+    {
+      "dex": "classes.dex",
+      "errors": [
+        {
+          "issue": "orphan_move_result",
+          "offset": "0x1dd1be"
+        }
+      ],
+      "method": [
+        "Lone/me/android/initialization/AccountInitializer;",
+        "d",
+        "(Lone/me/android/OneMeApplication;Lone/me/android/initialization/AccountInitializer;)V"
+      ],
+      "rule": "dps.account_init"
+    },
+    {
+      "dex": "classes.dex",
+      "errors": [],
+      "method": [
+        "Laz6;",
+        "P",
+        "(Ljava/util/ArrayList;Ltsn;)V"
+      ],
+      "rule": "dps.report_dispatch"
+    },
+    {
+      "dex": "classes2.dex",
+      "errors": [],
+      "method": [
+        "Lby0;",
+        "A",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "rule": "network.reachability_event"
+    },
+    {
+      "dex": "classes2.dex",
+      "errors": [
+        {
+          "issue": "orphan_move_result",
+          "offset": "0x613126"
+        }
+      ],
+      "method": [
+        "Luye;",
+        "a",
+        "(Ljava/util/LinkedList;)V"
+      ],
+      "rule": "perf.file_write"
+    },
+    {
+      "dex": "classes3.dex",
+      "errors": [],
+      "method": [
+        "Lru/ok/android/onelog/GlobalOneLogAppender;",
+        "a",
+        "(Lftd;)V"
+      ],
+      "rule": "onelog.append"
+    },
+    {
+      "dex": "classes3.dex",
+      "errors": [
+        {
+          "issue": "orphan_move_result",
+          "offset": "0x1d0dea"
+        }
+      ],
+      "method": [
+        "Lgt4;",
+        "a",
+        "(Lftd;)V"
+      ],
+      "rule": "onelog.persist"
+    },
+    {
+      "dex": "classes3.dex",
+      "errors": [
+        {
+          "issue": "orphan_move_result",
+          "offset": "0x1d0e46"
+        }
+      ],
+      "method": [
+        "Lgt4;",
+        "flush",
+        "()V"
+      ],
+      "rule": "onelog.flush"
+    },
+    {
+      "dex": "classes3.dex",
+      "errors": [],
+      "method": [
+        "Lgt4;",
+        "i",
+        "(Ljtd;)V"
+      ],
+      "rule": "onelog.upload"
+    },
+    {
+      "dex": "classes3.dex",
+      "errors": [],
+      "method": [
+        "Lru/ok/tracer/lite/TracerLite;",
+        "isDisabled",
+        "()Z"
+      ],
+      "rule": "tracer.lite_disabled"
+    },
+    {
+      "dex": "classes3.dex",
+      "errors": [],
+      "method": [
+        "Lru/ok/tracer/lite/crash/report/TracerCrashReportLite;",
+        "reportException",
+        "(Ljava/lang/String;Ljava/lang/Throwable;Ljava/lang/String;)V"
+      ],
+      "rule": "tracer.lite_report"
+    },
+    {
+      "dex": "classes3.dex",
+      "errors": [],
+      "method": [
+        "Lru/ok/tracer/lite/crash/report/TracerCrashReportLite;",
+        "reportException$lambda$2",
+        "(Lru/ok/tracer/lite/crash/report/TracerCrashReportLite;Ljava/lang/String;Ljava/lang/Throwable;Ljava/lang/String;)V"
+      ],
+      "rule": "tracer.lite_http"
+    },
+    {
+      "dex": "classes3.dex",
+      "errors": [],
+      "method": [
+        "Lru/ok/tracer/lite/crash/report/TracerCrashReportLite;",
+        "log",
+        "(Ljava/lang/String;)V"
+      ],
+      "rule": "tracer.lite_log"
+    },
+    {
+      "dex": "classes3.dex",
+      "errors": [],
+      "method": [
+        "Lru/ok/tracer/upload/SampleUploadWorker;",
+        "f",
+        "(Ljava/lang/Long;Ljava/lang/String;)Ljava/lang/String;"
+      ],
+      "rule": "tracer.sample_url"
+    },
+    {
+      "dex": "classes3.dex",
+      "errors": [],
+      "method": [
+        "Lru/ok/tracer/upload/SampleUploadWorker;",
+        "g",
+        "(Ljava/io/File;Ljava/lang/String;)V"
+      ],
+      "rule": "tracer.sample_upload"
+    },
+    {
+      "dex": "classes3.dex",
+      "errors": [],
+      "method": [
+        "Lx5o;",
+        "a",
+        "(Ljava/util/List;)V"
+      ],
+      "rule": "rustore.batch"
+    },
+    {
+      "dex": "classes3.dex",
+      "errors": [],
+      "method": [
+        "Lru/rustore/sdk/metrics/internal/presentation/SendMetricsEventJobService;",
+        "onStartJob",
+        "(Landroid/app/job/JobParameters;)Z"
+      ],
+      "rule": "rustore.job"
+    },
+    {
+      "dex": "classes3.dex",
+      "errors": [],
+      "method": [
+        "Lekl;",
+        "L0",
+        "()V"
+      ],
+      "rule": "uv.token_primary"
+    },
+    {
+      "dex": "classes3.dex",
+      "errors": [
+        {
+          "issue": "orphan_move_result",
+          "offset": "0x200112"
+        }
+      ],
+      "method": [
+        "Lvh6;",
+        "a",
+        "()Ljava/lang/String;"
+      ],
+      "rule": "uv.token_secondary"
+    },
+    {
+      "dex": "classes3.dex",
+      "errors": [],
+      "method": [
+        "Lax1;",
+        "d",
+        "(Lzl4;Z)V"
+      ],
+      "rule": "calls.flush"
+    },
+    {
+      "dex": "classes3.dex",
+      "errors": [],
+      "method": [
+        "Lax1;",
+        "e",
+        "(Lg2o;Ljava/lang/String;Ljava/lang/String;Lzl4;)V"
+      ],
+      "rule": "calls.send"
+    },
+    {
+      "dex": "classes3.dex",
+      "errors": [],
+      "method": [
+        "Lax1;",
+        "i",
+        "(Lzl4;Llk7;Lm1l;Ljava/lang/String;)V"
+      ],
+      "rule": "calls.accumulate"
+    },
+    {
+      "dex": "classes3.dex",
+      "errors": [],
+      "method": [
+        "Lwvn;",
+        "a",
+        "(Lbo5;)Ljava/lang/Object;"
+      ],
+      "rule": "push.missing_host_event"
+    },
+    {
+      "dex": "classes3.dex",
+      "errors": [
+        {
+          "issue": "orphan_move_result",
+          "offset": "0x5342ea"
+        }
+      ],
+      "method": [
+        "Lru/trace_flow/dps/internal/DpsInitProvider;",
+        "onCreate",
+        "()Z"
+      ],
+      "rule": "dps.provider_init"
+    }
+  ],
+  "methods_checked": 41,
+  "profile": "research",
+  "sha256": "57d736cbf279736647e7f58d41397f3e089e833cff379ff50ae6c2a8be7370b9",
+  "version": "26.43.0"
+}
