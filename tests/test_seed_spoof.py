@@ -1,24 +1,32 @@
-import unittest, zipfile, hashlib, io, pathlib, tempfile, os
-from engine import version, core, require
-
-ROOT = pathlib.Path(__file__).resolve().parents[1]
+import unittest, zipfile, hashlib, json, os, pathlib, tempfile
+from engine import version, core, require, ROOT
 
 class SeedSpoof(unittest.TestCase):
-    def test_reviewed_pin(self):
+    def test_reviewed_config(self):
         v = version('26.43.0')
         self.assertIn('seed_spoof', v)
         s = v['seed_spoof']
-        dex = (ROOT / 'seed-spoof' / '26.43.0' / 'classes.dex').read_bytes()
-        self.assertEqual(core.sha(dex), s['classes_dex_sha256'])
-        self.assertNotEqual(s['classes_dex_sha256'], s['stock_classes_dex_sha256'])
-        self.assertEqual(dex[:4], b'dex\n')
-        self.assertEqual(core.u32(dex, 32), len(dex))
-        self.assertIn(s['dex'], v['dex_sha256'])
-        self.assertEqual(v['dex_sha256'][s['dex']], s['classes_dex_sha256'])
-        self.assertTrue((ROOT / s['smali']).exists())
-        self.assertTrue((ROOT / s['constants']).exists())
-        # binding methods must survive the rebuild untouched semantically
+        tpl = ROOT / s['template']
+        self.assertTrue(tpl.exists())
+        t = tpl.read_text(encoding='utf-8')
+        for key in ('d_sig','d_dex','d_so_arm64_v8a','d_so_armeabi_v7a','d_so_x86_64','d_so_x86'):
+            self.assertIn('@CONST:%s@' % key, t)
+        self.assertIn(s['class'], 'Lone/me/callssdk/CallsSdkInitializer;')
         self.assertNotIn(s['class'], {tuple(b['method'])[0] for b in v['bindings'].values()})
+        self.assertIn('63b257faf70b711e3887e0abb334a32a926310677103e66debdecb1e5129fa6e', s['stock_classes_dex_sha256'])
+
+    def test_inject(self):
+        from scripts.build_spoof_dex import inject
+        s = version('26.43.0')['seed_spoof']
+        constants = {'d_sig': '16' * 32, 'd_dex': '01' * 32, 'd_so_arm64_v8a': '02' * 32,
+                     'd_so_armeabi_v7a': '03' * 32, 'd_so_x86_64': '04' * 32, 'd_so_x86': '05' * 32}
+        out = inject(ROOT / s['template'], constants)
+        self.assertNotIn('@CONST:', out)
+        self.assertEqual(out.count('        22t\n'), 32)   # 0x16 = 22
+        neg = inject(ROOT / s['template'], {**constants, 'd_sig': 'fb' * 32})
+        self.assertEqual(neg.count('        -5t\n'), 32)   # 0xfb = -5
+        with self.assertRaises(Exception):
+            inject(ROOT / s['template'], {'d_sig': 'zz'})
 
     def test_spoof_rejects_bad_input(self):
         from scripts.seed_spoof import spoof
@@ -27,15 +35,16 @@ class SeedSpoof(unittest.TestCase):
             zipfile.ZipFile(empty, 'w').writestr('placeholder.txt', 'x')
             for v in ('26.43.0', '1.2.3'):
                 with self.assertRaises(Exception):
-                    spoof(empty, os.path.join(d, 'out-%s.apk' % v.replace('.', '_'), ), v)
+                    spoof(empty, os.path.join(d, 'out-%s.apk' % v.replace('.', '_')), v,
+                          os.path.join(d, 'x.dex'), os.path.join(d, 'r.json'))
 
-    def test_configure_spoofed_requires_reviewed_version(self):
+    def test_configure_requires_spoof_report(self):
         from engine import configure
         with tempfile.TemporaryDirectory() as d:
             p = os.path.join(d, 'x.apk')
             open(p, 'wb').write(b'not an apk')
             with self.assertRaises(Exception):
-                configure(p, '26.43.0', 'research', spoofed=True)
+                configure(p, '26.43.0', 'research', spoof_report=os.path.join(d, 'missing.json'))
 
 if __name__ == '__main__':
     unittest.main()

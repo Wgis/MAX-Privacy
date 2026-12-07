@@ -40,10 +40,17 @@ def fingerprint(x,m):
             c,n,proto=x.methods[core.u16(x.d,p+2)]
             if c.startswith(('Landroid/','Ljava/','Ljavax/','Lcom/my/tracker/','Lru/ok/tracer/','Lru/rustore/')):anchors.add('m:'+c+'->'+n+proto)
     return {'opcode_hash':core.sha(bytes(ops)),'count':len(ops),'anchors':sorted(anchors),'return':m[2].split(')')[1]}
-def configure(src,v,p,spoofed=False):
+def configure(src,v,p,spoof_report=None):
     ver=version(v); require(ver['status'] in ('static_only','reviewed'),'version has not been reviewed'); rules=catalog();ids=ver['profiles'][p]
-    if spoofed:
-        require('seed_spoof' in ver,'version has no reviewed seed spoof');ver={**ver,'dex_sha256':{**ver['dex_sha256'],ver['seed_spoof']['dex']:ver['seed_spoof']['classes_dex_sha256']}}
+    if spoof_report is not None:
+        require('seed_spoof' in ver,'version has no reviewed seed spoof');s=ver['seed_spoof']
+        rep=read(spoof_report);require(rep['version']==v and rep['dex']==s['dex'] and rep['stock_dex_sha256']==s['stock_classes_dex_sha256'],'spoof report mismatch')
+        ov=rep['binding_overrides']
+        require(set(ov)=={i for i,b in ver['bindings'].items() if b['dex']==s['dex']},'spoof overrides must cover exactly the spoofed DEX rules')
+        for i,o in ov.items():
+            b=ver['bindings'][i];require(set(o)<={'old','new','body_sha256','fingerprint'},'unexpected override fields '+i)
+            require(rules[i]['mode']==b['mode'] and o.keys()>={'old','new','body_sha256'},'incomplete override '+i)
+        ver={**ver,'dex_sha256':{**ver['dex_sha256'],s['dex']:rep['dex_sha256']},'bindings':{**{i:{**b,**ov[i]} for i,b in ver['bindings'].items() if i in ov},**{i:b for i,b in ver['bindings'].items() if i not in ov}}}
     else:
         require(digest(src)==ver['apk_sha256'],'unapproved APK hash; run inspect instead')
     require(p!='daily' or all(rules.get(id,{}).get('status')=='static_only' for id in ids),'experimental rule in daily profile')
@@ -64,21 +71,21 @@ def configure(src,v,p,spoofed=False):
                 pos,old,new=x.stub(m,r['mode'],b.get('symbols'));require(old.hex()==b['old'] and new.hex()==b['new'],'stub changed '+id)
                 require(not any(tuple(q['method'])==m for q in selected),'duplicate target')
                 seen.add(id);selected.append({'id':id,'method':list(m),'mode':r['mode'],'reason':r['purpose'],'profile':'base','symbols':b.get('symbols',{})})
-    require(seen==set(ids),'unresolved rules');core.BASE_SHA=digest(src) if spoofed else ver['apk_sha256'];core.RULES=selected
+    require(seen==set(ids),'unresolved rules');core.BASE_SHA=digest(src) if spoof_report is not None else ver['apk_sha256'];core.RULES=selected
     return ver
 
-def build(src,out,v,p,ledger,spoofed=False):
+def build(src,out,v,p,ledger,spoof_report=None):
     require(len({x.resolve() for x in (src,out,ledger)})==3 and not out.exists() and not ledger.exists(),'output collision')
-    ver=configure(src,v,p,spoofed);tmp=out.with_name(out.name+'.tmp');r=ledger.with_name(ledger.name+'.tmp');require(not tmp.exists() and not r.exists(),'stale temp files')
+    ver=configure(src,v,p,spoof_report);tmp=out.with_name(out.name+'.tmp');r=ledger.with_name(ledger.name+'.tmp');require(not tmp.exists() and not r.exists(),'stale temp files')
     try:
-        core.patch(src,tmp,'base',r);j=read(r);j.update(version=v,profile=p,seed_spoofed=spoofed,runtime_tested=False);write(r,j)
-        verify(src,tmp,v,p,r,spoofed);tmp.rename(out);r.rename(ledger)
+        core.patch(src,tmp,'base',r);j=read(r);j.update(version=v,profile=p,seed_spoofed=spoof_report is not None,runtime_tested=False);write(r,j)
+        verify(src,tmp,v,p,r,spoof_report);tmp.rename(out);r.rename(ledger)
     finally:
         for f in (tmp,r):
             if f.exists():f.unlink()
 
-def verify(src,out,v,p,ledger,spoofed=False):
-    ver=configure(src,v,p,spoofed);j=read(ledger);require(j['version']==v and j['profile']==p and j['input_sha256']==digest(src) and j['output_sha256']==digest(out),'ledger header')
+def verify(src,out,v,p,ledger,spoof_report=None):
+    ver=configure(src,v,p,spoof_report);j=read(ledger);require(j['version']==v and j['profile']==p and j['input_sha256']==digest(src) and j['output_sha256']==digest(out),'ledger header')
     rules={r['id']:r for r in core.RULES};require(Counter(q['id'] for q in j['patches'])==Counter(rules.keys()),'ledger rules mismatch');require(j['removed_permissions']==[],'manifest changes forbidden');require(all(q['dex']==ver['bindings'][q['id']]['dex'] for q in j['patches']),'ledger DEX mismatch')
     with zipfile.ZipFile(src) as a,zipfile.ZipFile(out) as b:
         require(b.testzip() is None and len(b.namelist())==len(set(b.namelist())),'output integrity')
@@ -120,8 +127,8 @@ def inspect(src,v,out):
 def main():
     p=argparse.ArgumentParser(description=__doc__);sub=p.add_subparsers(dest='cmd',required=True)
     for cmd in ('build','verify'):
-        s=sub.add_parser(cmd);s.add_argument('input',type=pathlib.Path);s.add_argument('output',type=pathlib.Path);s.add_argument('--version',required=True);s.add_argument('--profile',choices=['daily','research'],default='daily');s.add_argument('--ledger',type=pathlib.Path,required=True);s.add_argument('--spoofed',action='store_true',help='input is the seed-spoofed APK (scripts/seed_spoof.py output)')
+        s=sub.add_parser(cmd);s.add_argument('input',type=pathlib.Path);s.add_argument('output',type=pathlib.Path);s.add_argument('--version',required=True);s.add_argument('--profile',choices=['daily','research'],default='daily');s.add_argument('--ledger',type=pathlib.Path,required=True);s.add_argument('--spoof-report',type=pathlib.Path,help='spoof build report (scripts/build_spoof_dex.py); input is the seed-spoofed APK')
     a=p.parse_args()
     if a.cmd=='inspect':inspect(a.input,a.reference,a.out)
-    else:globals()[a.cmd](a.input,a.output,a.version,a.profile,a.ledger,spoofed=a.spoofed)
+    else:globals()[a.cmd](a.input,a.output,a.version,a.profile,a.ledger,getattr(a,'spoof_report',None))
 if __name__=='__main__':main()

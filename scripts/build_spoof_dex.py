@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+"""Build the seed-spoof DEX on the fly from a stock apktool decode.
+
+Injects constants derived from the stock APK (scripts/seed_constants.py) into
+the smali template, assembles classes.dex with the pinned apktool build, and
+re-derives exact binding overrides (old/new stub bytes, body and fingerprint
+hashes) for every reviewed rule bound to the spoofed DEX. The overrides never
+change reviewed methods, modes or profiles — only re-encoded bytes.
+"""
+import argparse, json, os, pathlib, re, subprocess, sys
+sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]))
+from engine import core,digest,version,require,body,fingerprint,catalog
+
+LABELS={}
+
+def inject(template_path,constants):
+    t=pathlib.Path(template_path).read_text(encoding='utf-8')
+    def repl(m):
+        key=m.group(1)
+        require(key in constants,'missing constant '+key)
+        b=bytes.fromhex(constants[key]);require(len(b)==32,'constant must be 32 bytes '+key)
+        return m.group(0).replace('@CONST:%s@'%key,'\n'.join('        '+str(x-256 if x>127 else x)+'t' for x in b))
+    out,cnt=re.subn(r':(d_sig|d_dex|d_so_\w+)\n    \.array-data 1\n@CONST:\w+@\n    \.end array-data\n',repl,t)
+    require(cnt==6,'template injection mismatch: %d'%cnt)
+    return out
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('decode',type=pathlib.Path);p.add_argument('constants',type=pathlib.Path)
+    p.add_argument('--version',required=True);p.add_argument('--dex',type=pathlib.Path,required=True)
+    p.add_argument('--report',type=pathlib.Path,required=True);p.add_argument('--apktool',type=pathlib.Path,required=True)
+    a=p.parse_args()
+    require(not a.dex.exists() and not a.report.exists(),'output exists')
+    ver=version(a.version);require('seed_spoof' in ver,'no reviewed seed spoof for '+a.version)
+    s=ver['seed_spoof'];cls=s['class'];root=pathlib.Path(__file__).resolve().parents[1]
+    template=root/s['template']
+    constants=json.loads(a.constants.read_text(encoding='utf-8'))
+    dirs=[d for d in a.decode.glob('smali*') if (d/(cls[1:-1]+'.smali')).exists()]
+    require(len(dirs)==1,'target class not found uniquely in '+str(a.decode))
+    target_dir=dirs[0]
+    (target_dir/(cls[1:-1]+'.smali')).write_text(inject(template,constants),encoding='utf-8')
+    api=int(re.search(r'minSdkVersion: "?(\d+)',(a.decode/'apktool.yml').read_text(encoding='utf-8')).group(1))
+    tools=root/'tools';require((tools/'BuildSpoofDex.java').exists(),'missing tools/BuildSpoofDex.java')
+    if not (tools/'BuildSpoofDex.class').exists():
+        subprocess.run(['javac','-cp',str(a.apktool.resolve()),str(tools/'BuildSpoofDex.java')],check=True)
+    cp=str(tools)+os.pathsep+str(a.apktool.resolve())
+    subprocess.run(['java','--add-opens=java.base/java.util=ALL-UNNAMED','-cp',cp,'BuildSpoofDex',str(a.decode.resolve()),target_dir.name,str(api),a.dex.name],cwd=str(tools),check=True)
+    built=a.decode/a.dex.name;d=built.read_bytes();a.dex.write_bytes(d);built.unlink()
+    d=a.dex.read_bytes();require(d[:4]==b'dex\n' and core.u32(d,32)==len(d),'built DEX unsupported')
+    x=core.Dex(d);require(cls in {m[0] for m in x.code},'spoofed class missing from built DEX')
+    overrides={};rules=catalog()
+    for id,b in ver['bindings'].items():
+        if b['dex']!=s['dex']:continue
+        m=tuple(b['method']);require(m in x.code,'binding target missing after rebuild '+id)
+        pos,old,new=x.stub(m,b['mode'],b.get('symbols'))
+        overrides[id]={'old':old.hex(),'new':new.hex(),'body_sha256':core.sha(body(x,m)),'fingerprint':fingerprint(x,m)}
+    rep={'version':a.version,'constants':constants,'dex':s['dex'],'dex_sha256':core.sha(d),'stock_dex_sha256':s['stock_classes_dex_sha256'],'binding_overrides':overrides}
+    a.report.write_text(json.dumps(rep,indent=2,sort_keys=True)+'\n',encoding='utf-8')
+    print(f"built {s['dex']} sha256 {core.sha(d)}; {len(overrides)} binding overrides")
+if __name__=='__main__':main()
