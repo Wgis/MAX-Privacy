@@ -30,4 +30,9 @@ class Lab(unittest.TestCase):
     def test_ci_research_not_released(self):
         from pathlib import Path
         from engine import ROOT
-        s=(ROOT/'.github/workflows/build.yml').read_text();self.assertIn("inputs.draft_release && inputs.profile == 'daily'",s);self.assertIn('--profile "$PROFILE"',s)
+        s=(ROOT/'.github/workflows/build.yml').read_text()
+        # release job is gated on mode==release AND profile==daily (research never releases)
+        self.assertIn("needs.prepare.outputs.mode == 'release' && needs.prepare.outputs.profile == 'daily'",s)
+        self.assertIn('--profile "$PROFILE"',s)
+        m=(ROOT/'.github/workflows/build.yml').read_text()
+        self.assertIn("options: [fast, verified, release]",m)
