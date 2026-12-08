@@ -87,9 +87,15 @@ jobs:
       # self-hosted runner: no adoptium egress, use system JDK (install from apt if missing)
       - name: Java ${{ env.JAVA_VERSION }}
         run: |
-          ver="$(java -version 2>&1 | head -1 | grep -oE '[0-9]+' | head -1)"
+          ver="$(java -version 2>&1 | head -1 | grep -oE '[0-9]+' | head -1 || true)"
           if [ "$ver" != "$JAVA_VERSION" ]; then
-            apt-get update && apt-get install -y "openjdk-${JAVA_VERSION}-jdk-headless"
+            # runner user has no root: install into $HOME from GitHub-hosted Temurin
+            url="https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.13%2B11/OpenJDK17U-jdk_x64_linux_hotspot_17.0.13_11.tar.gz"
+            curl -fL --retry 5 --retry-delay 3 -o /tmp/jdk17.tar.gz "$url"
+            rm -rf "$HOME/jdk17" && mkdir -p "$HOME/jdk17"
+            tar -xzf /tmp/jdk17.tar.gz -C "$HOME/jdk17" --strip-components=1
+            echo "JAVA_HOME=$HOME/jdk17" >> "$GITHUB_ENV"
+            echo "$HOME/jdk17/bin" >> "$GITHUB_PATH"
           fi
           java -version
       - name: Cache pinned apktool and Android build tools
@@ -263,9 +269,15 @@ jobs:
       # self-hosted runner: no adoptium egress, use system JDK (install from apt if missing)
       - name: Java ${{ env.JAVA_VERSION }}
         run: |
-          ver="$(java -version 2>&1 | head -1 | grep -oE '[0-9]+' | head -1)"
+          ver="$(java -version 2>&1 | head -1 | grep -oE '[0-9]+' | head -1 || true)"
           if [ "$ver" != "$JAVA_VERSION" ]; then
-            apt-get update && apt-get install -y "openjdk-${JAVA_VERSION}-jdk-headless"
+            # runner user has no root: install into $HOME from GitHub-hosted Temurin
+            url="https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.13%2B11/OpenJDK17U-jdk_x64_linux_hotspot_17.0.13_11.tar.gz"
+            curl -fL --retry 5 --retry-delay 3 -o /tmp/jdk17.tar.gz "$url"
+            rm -rf "$HOME/jdk17" && mkdir -p "$HOME/jdk17"
+            tar -xzf /tmp/jdk17.tar.gz -C "$HOME/jdk17" --strip-components=1
+            echo "JAVA_HOME=$HOME/jdk17" >> "$GITHUB_ENV"
+            echo "$HOME/jdk17/bin" >> "$GITHUB_PATH"
           fi
           java -version
       # independent rebuild: candidate caches and artifacts are not consulted during the build itself
@@ -344,9 +356,15 @@ jobs:
       # self-hosted runner: no adoptium egress, use system JDK (install from apt if missing)
       - name: Java ${{ env.JAVA_VERSION }}
         run: |
-          ver="$(java -version 2>&1 | head -1 | grep -oE '[0-9]+' | head -1)"
+          ver="$(java -version 2>&1 | head -1 | grep -oE '[0-9]+' | head -1 || true)"
           if [ "$ver" != "$JAVA_VERSION" ]; then
-            apt-get update && apt-get install -y "openjdk-${JAVA_VERSION}-jdk-headless"
+            # runner user has no root: install into $HOME from GitHub-hosted Temurin
+            url="https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.13%2B11/OpenJDK17U-jdk_x64_linux_hotspot_17.0.13_11.tar.gz"
+            curl -fL --retry 5 --retry-delay 3 -o /tmp/jdk17.tar.gz "$url"
+            rm -rf "$HOME/jdk17" && mkdir -p "$HOME/jdk17"
+            tar -xzf /tmp/jdk17.tar.gz -C "$HOME/jdk17" --strip-components=1
+            echo "JAVA_HOME=$HOME/jdk17" >> "$GITHUB_ENV"
+            echo "$HOME/jdk17/bin" >> "$GITHUB_PATH"
           fi
           java -version
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
