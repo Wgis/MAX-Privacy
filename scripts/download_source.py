@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Single shared downloader for the upstream APK, used by build.yml and monitor.yml.
 
-Retry policy: only transport errors (curl failure, timeout, truncation) are
-retried. A SHA-256 mismatch after a clean transfer is a hard failure and is
-never retried — a mismatched file is not a network problem. Authenticity
-(signature + signer pin + hash comparison against the approved version file)
-is delegated to scripts/check_source.py.
+Retry policy: transport errors (curl failure, timeout, truncation) AND clean
+transfers with a wrong SHA-256 are retried — this CDN closes connections
+cleanly mid-transfer, so a truncated file often looks like a successful
+download (curl exit 0). A persistent mismatch across all attempts is a hard
+failure (that would mean the CDN actually serves different content).
+Authenticity (signature + signer pin + hash comparison against the approved
+version file) is delegated to scripts/check_source.py.
 """
-import argparse, pathlib, subprocess, sys
+import argparse, pathlib, subprocess, sys, time
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]))
 from engine import digest,version,require
 
@@ -18,19 +20,31 @@ def download(url,out,expected_sha):
     require(url.startswith('https://'),'APK URL must be https')
     # curl exit codes >= 18 (partial file) and transport classes are retryable;
     # 22 (--fail HTTP error) is retried too: CDN 5xx/429 are transient.
+    # SHA-256 mismatch is retried as well: the CDN truncates "cleanly" (exit 0).
+    # Retry attempts alternate: fresh download, then resume (-C -) over the
+    # previous partial file, then fresh again — both strategies get a chance.
     for attempt in range(NETWORK_RETRIES+1):
-        r=subprocess.run(['curl','--fail','--silent','--show-error','--location',
-                          '--proto','=https','--proto-redir','=https','--max-time','600',
-                          '--max-filesize','500000000',url,'-o',str(out)])
+        resume=attempt>0 and attempt%2==0 and out.exists()
+        args=['curl','--fail','--silent','--show-error','--location',
+              '--proto','=https','--proto-redir','=https','--max-time','900',
+              '--max-filesize','500000000']
+        if resume:args+=['-C','-']
+        args+=[url,'-o',str(out)]
+        r=subprocess.run(args)
         if r.returncode==0:
             got=digest(out)
             if got==expected_sha:
                 return got
-            # clean transfer with wrong content: not a network error, do not retry
-            raise SystemExit(f'SHA-256 mismatch after download: got {got}, expected {expected_sha}; not retrying')
+            if attempt<NETWORK_RETRIES:
+                print(f'sha256 mismatch (got {got[:12]}…, resume={resume}), retry {attempt+1}/{NETWORK_RETRIES}',file=sys.stderr)
+                if not resume:out.unlink(missing_ok=True)
+                time.sleep(RETRY_PAUSE)
+                continue
+            raise SystemExit(f'SHA-256 mismatch after {NETWORK_RETRIES+1} attempts: got {got}, expected {expected_sha}')
         if attempt<NETWORK_RETRIES:
             print(f'network error (curl exit {r.returncode}), retry {attempt+1}/{NETWORK_RETRIES}',file=sys.stderr)
-            import time;time.sleep(RETRY_PAUSE)
+            if not resume:out.unlink(missing_ok=True)
+            time.sleep(RETRY_PAUSE)
     raise SystemExit(f'download failed after {NETWORK_RETRIES+1} attempts (curl exit {r.returncode})')
 
 def main():
