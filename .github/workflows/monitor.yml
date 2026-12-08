@@ -17,10 +17,10 @@ jobs:
     outputs:
       unchanged: ${{ steps.state.outputs.unchanged }}
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
       - name: Android tools
@@ -52,7 +52,7 @@ jobs:
       - name: Restore previous analysis (same APK and same analyzers)
         id: cache
         if: steps.download.outputs.changed == 'false'
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: report
           key: ${{ steps.fingerprint.outputs.key }}
@@ -81,7 +81,7 @@ jobs:
         run: |
           if [[ -f report/status.txt ]]; then cat report/status.txt >> "$GITHUB_STEP_SUMMARY"
           else echo 'Unchanged approved source; analyzers unchanged; cached analysis reused' >> "$GITHUB_STEP_SUMMARY"; fi
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: upstream-analysis
           path: report/

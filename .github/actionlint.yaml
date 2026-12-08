@@ -1,0 +1,6 @@
+self-hosted-runner:
+  labels:
+    - max-privacy
+    - release-signing
+    - dokploy
+    - wgis
