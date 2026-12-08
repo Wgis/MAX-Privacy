@@ -71,13 +71,13 @@ def report_row_block(sm,cmp_reg,list_reg,label):
 def row_block(sm,row,item_id,list_reg):
     title=row['title'];sub=row['subtitle']
     t=sm['title_cls'];r=sm['row_cls'];l=sm['list_cls'];vt=sm['view_type'];args=sm['row_args']
-    return f"""    new-instance v23, {t};
+    return f"""    new-instance v23, {t}
 
     const-string v24, "{smali_escape(title)}"
 
     invoke-direct/range {{v23 .. v24}}, {t}-><init>(Ljava/lang/CharSequence;)V
 
-    new-instance v24, {t};
+    new-instance v24, {t}
 
     const-string v25, "{smali_escape(sub)}"
 
@@ -97,7 +97,7 @@ def row_block(sm,row,item_id,list_reg):
 
     const/16 v29, 0x764
 
-    new-instance v19, {r};
+    new-instance v19, {r}
 
     invoke-direct/range {{v19 .. v29}}, {r}-><init>(JI{args};III)V
 
@@ -115,13 +115,13 @@ def caption_block(sm,caption,item_id,list_reg):
 
     const/16 v22, 0x4
 
-    new-instance v23, {t};
+    new-instance v23, {t}
 
     const-string v24, "{smali_escape(caption)}"
 
     invoke-direct/range {{v23 .. v24}}, {t}-><init>(Ljava/lang/CharSequence;)V
 
-    new-instance v19, {c};
+    new-instance v19, {c}
 
     invoke-direct/range {{v19 .. v23}}, {c}-><init>(JI{t[1:-1]};)V
 
