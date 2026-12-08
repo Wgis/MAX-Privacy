@@ -22,7 +22,7 @@ from engine import version,require
 
 DEFAULTS={
  'title_cls':'Lkwk;','row_cls':'Lsg6;','row_args':'Llwk;Lkwk;Lzia;Lrqi',
- 'caption_cls':'Laoi;','list_cls':'Lwra;','helper':'Lo2a;->h',
+ 'caption_cls':'Laoi;','caption_title_cls':'Llwk;','list_cls':'Lwra;','helper':'Lo2a;->h',
  'router_cls':'Lh0;','context_field':'c','view_type':'0x7f09000f',
  'report_row_label_1':':cond_28','report_row_label_2':':cond_2a',
  'report_row_cls':'Lsg6;','report_row_factory':'Ldbo;->b',
@@ -110,7 +110,7 @@ def row_block(sm,row,item_id,list_reg):
 def caption_block(sm,caption,item_id,list_reg):
     """Section caption row (Laoi-family), same layout as the original server
     caption: (J id, I style byte, title). Style byte 4 mirrors the server row."""
-    t=sm['title_cls'];c=sm['caption_cls'];l=sm['list_cls']
+    t=sm['caption_title_cls'];c=sm['caption_cls'];l=sm['list_cls']
     return f"""    const-wide v20, {item_id}L
 
     const/16 v22, 0x4
@@ -123,7 +123,7 @@ def caption_block(sm,caption,item_id,list_reg):
 
     new-instance v19, {c}
 
-    invoke-direct/range {{v19 .. v23}}, {c}-><init>(JI{t[1:-1]};)V
+    invoke-direct/range {{v19 .. v23}}, {c}-><init>(JI{t})V
 
     move-object/from16 v7, v19
 
