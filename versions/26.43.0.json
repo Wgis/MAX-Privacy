@@ -2076,7 +2076,8 @@
   "release_signer_sha256": "d475028acaf85190f0be8721f73c369af07835ce20f883acd43b54c65f4a3ed7",
   "self_update": {
     "file": "smali/cxg.smali",
-    "purpose": "Self-update always offered: force update channel on and force version comparison to 'newer' so the built-in updater always fetches the latest GitHub release asset (MAX-Privacy-<version>.apk)",
+    "helper": "seed-spoof/26.43.0/GitHubUpdate.smali",
+    "purpose": "Self-update consults the latest GitHub release tag (Lone/me/privlab/GitHubUpdate) instead of the server version; banner only when a new release tag exists",
     "status": "static_only"
   }
 }
