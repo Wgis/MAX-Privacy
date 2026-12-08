@@ -301,9 +301,7 @@ jobs:
   release:
     if: needs.prepare.outputs.mode == 'release' && needs.prepare.outputs.profile == 'daily' && github.ref == 'refs/heads/main'
     needs: [prepare, build, smoke, reproduce]
-    # dedicated ephemeral signing runner; only this approved job may target the
-    # `release-signing` runner group (operator: register an ephemeral runner there)
-    runs-on: [self-hosted, release-signing]
+    runs-on: [self-hosted, max-privacy]
     environment: release-signing
     permissions:
       contents: write
