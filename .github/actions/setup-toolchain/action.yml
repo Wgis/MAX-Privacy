@@ -1,0 +1,62 @@
+name: MAX-Privacy toolchain setup
+description: Shared JDK + Android SDK bootstrap for self-hosted runners (single SDK root, hash-verified archives, idempotent)
+inputs:
+  build-tools:
+    description: Android build-tools version
+    required: false
+    default: '35.0.0'
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        JDK_URL: https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz
+        JDK_SHA256: 0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4
+        CLT_URL: https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+        CLT_SHA256: 2d2d50857e4eb553af5a6dc3ad507a17adf43d115264b1afc116f95c92e5e258
+      run: |
+        set -euo pipefail
+        # serialize concurrent setups on one runner; publish complete installs only
+        exec 9>"$HOME/.maxprivacy-toolchain.lock"
+        flock 9
+        # Java 17: cached install in $HOME, then system JDK, else hash-verified Temurin tarball
+        if [[ ! -x "$HOME/jdk17/bin/java" ]] && ! java -version 2>&1 | grep -q '"17\.'; then
+          curl -fL --retry 5 --retry-delay 3 -o /tmp/jdk17.tar.gz "$JDK_URL"
+          echo "$JDK_SHA256  /tmp/jdk17.tar.gz" | sha256sum -c -
+          rm -rf "$HOME/jdk17" "$HOME/.jdk17-stage" && mkdir -p "$HOME/.jdk17-stage"
+          tar -xzf /tmp/jdk17.tar.gz -C "$HOME/.jdk17-stage" --strip-components=1
+          mv "$HOME/.jdk17-stage" "$HOME/jdk17"
+        fi
+        if [[ -x "$HOME/jdk17/bin/java" ]]; then
+          echo "JAVA_HOME=$HOME/jdk17" >> "$GITHUB_ENV"
+          echo "$HOME/jdk17/bin" >> "$GITHUB_PATH"
+          "$HOME/jdk17/bin/java" -version
+        else
+          java -version
+        fi
+        # Android SDK: one effective SDK root in $HOME/android-sdk
+        sdk="$HOME/android-sdk"
+        echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
+        echo "$sdk/build-tools/${{ inputs.build-tools }}" >> "$GITHUB_PATH"
+        if [[ ! -x "$sdk/cmdline-tools/latest/bin/sdkmanager" ]]; then
+          curl -fL --retry 5 --retry-delay 3 -o /tmp/clt.zip "$CLT_URL"
+          echo "$CLT_SHA256  /tmp/clt.zip" | sha256sum -c -
+          rm -rf "$sdk/cmdline-tools" "$sdk/_clt-stage" && mkdir -p "$sdk/_clt-stage"
+          unzip -q /tmp/clt.zip -d "$sdk/_clt-stage"
+          mv "$sdk/_clt-stage/cmdline-tools" "$sdk/cmdline-tools-tmp"
+          rm -rf "$sdk/_clt-stage"
+          mkdir -p "$sdk/cmdline-tools"
+          mv "$sdk/cmdline-tools-tmp" "$sdk/cmdline-tools/latest"
+          chmod -R u+rwX,go+rX "$sdk/cmdline-tools"
+          find "$sdk/cmdline-tools/latest/bin" -type f -exec chmod u+x {} +
+        fi
+        # sdkmanager runs only when the required tool set is incomplete
+        need=0
+        for tool in zipalign apksigner aapt2; do
+          [[ -x "$sdk/build-tools/${{ inputs.build-tools }}/$tool" ]] || need=1
+        done
+        [[ -x "$sdk/platform-tools/adb" ]] || need=1
+        if [[ "$need" == 1 ]]; then
+          yes | "$sdk/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "build-tools;${{ inputs.build-tools }}" > /dev/null
+        fi
+        "$sdk/build-tools/${{ inputs.build-tools }}/aapt2" version 2>/dev/null || "$sdk/build-tools/${{ inputs.build-tools }}/aapt2" 2>/dev/null | head -1 || true

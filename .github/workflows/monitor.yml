@@ -26,8 +26,9 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
-      - name: Android tools
-        run: $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "build-tools;$BUILD_TOOLS"
+      - uses: ./.github/actions/setup-toolchain
+        with:
+          build-tools: ${{ env.BUILD_TOOLS }}
       # Single download with --allow-new: the downloader verifies the complete APK
       # (apksigner) and the single pinned signer, then prints the SHA-256.
       # Transport or signature failures stop the job; a different hash on a
