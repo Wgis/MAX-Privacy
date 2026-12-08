@@ -105,7 +105,7 @@ jobs:
       # verifies every result internally before anything is published
       - name: Candidate build (shared pipeline entry point)
         env:
-          MAXPRIVACY_RELEASE_TAG: privacy-$VERSION-r$REVISION
+          MAXPRIVACY_RELEASE_TAG: privacy-${{ needs.prepare.outputs.version }}-r${{ needs.prepare.outputs.revision }}
         run: python3 -m maxprivacy build --version "$VERSION" --profile "$PROFILE" --original original.apk --workdir work --apktool "$APKTOOL" --dist dist --verify-equivalence
       - name: Candidate checksums (all mandatory reports present)
         id: sum
@@ -277,7 +277,7 @@ jobs:
       - name: Independent rebuild (clean tree, equivalence-checked DEX reuse)
         env:
           MANIFEST_FILES: unsigned.apk ledger.json residual.json bytecode.json spoof.json spoof-report.json rebrand-report.json
-          MAXPRIVACY_RELEASE_TAG: privacy-$VERSION-r$REVISION
+          MAXPRIVACY_RELEASE_TAG: privacy-${{ needs.prepare.outputs.version }}-r${{ needs.prepare.outputs.revision }}
         run: |
           curl --fail --silent --show-error --location -o apktool.jar "https://github.com/iBotPeaches/Apktool/releases/download/v$APKTOOL_VERSION/apktool_$APKTOOL_VERSION.jar"
           echo "$APKTOOL_SHA256  apktool.jar" | sha256sum -c -
@@ -354,7 +354,7 @@ jobs:
           python3 scripts/download_source.py --url "$APK_URL" --reference "$VERSION" --out original.apk --apksigner "$ANDROID_HOME/build-tools/35.0.0/apksigner"
       - name: Independent rebuild of inputs and recomputation of every report
         env:
-          MAXPRIVACY_RELEASE_TAG: privacy-$VERSION-r$REVISION
+          MAXPRIVACY_RELEASE_TAG: privacy-${{ needs.prepare.outputs.version }}-r${{ needs.prepare.outputs.revision }}
         run: |
           curl --fail --silent --show-error --location -o apktool.jar "https://github.com/iBotPeaches/Apktool/releases/download/v$APKTOOL_VERSION/apktool_$APKTOOL_VERSION.jar"
           echo "$APKTOOL_SHA256  apktool.jar" | sha256sum -c -
