@@ -184,8 +184,8 @@ jobs:
         id: imgrev
         run: |
           export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
-          rev=$(yes | sdkmanager --list 2>/dev/null | awk -v p="system-images;android-$API;google_apis;x86_64 " '$1==p{print $2; exit}')
-          test -n "$rev" || { echo "system image revision not found for android-$API google_apis x86_64" >&2; exit 1; }
+          rev=$(sdkmanager --list 2>/dev/null | awk -v p="system-images;android-$API;google_apis;x86_64" '$1==p{print $2; exit}')
+          test -n "$rev" || { echo "system image revision not found for android-$API google_apis x86_64" >&2; sdkmanager --list 2>/dev/null | grep -i "system-images;android-$API" >&2 || true; exit 1; }
           echo "rev=$rev" >> "$GITHUB_OUTPUT"
       - name: Cache system image (revision-pinned)
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -273,7 +273,6 @@ jobs:
         env:
           MANIFEST_FILES: unsigned.apk ledger.json residual.json bytecode.json spoof.json spoof-report.json rebrand-report.json
         run: |
-          mkdir -p dist-out
           curl --fail --silent --show-error --location -o apktool.jar "https://github.com/iBotPeaches/Apktool/releases/download/v$APKTOOL_VERSION/apktool_$APKTOOL_VERSION.jar"
           echo "$APKTOOL_SHA256  apktool.jar" | sha256sum -c -
           python3 -m maxprivacy build --version "$VERSION" --profile "$PROFILE" --original original.apk --workdir rebuild-tree --apktool apktool.jar --dist dist-out --verify-equivalence
