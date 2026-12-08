@@ -27,10 +27,14 @@ def apply(decode,v,tag=None):
     cfg=ver['self_update'];decode=pathlib.Path(decode)
     tag=tag or os.environ.get('MAXPRIVACY_RELEASE_TAG')
     require(bool(tag),'release tag required (pass --tag or set MAXPRIVACY_RELEASE_TAG)')
+    # obfuscation renames the updater state class each release; anchors are
+    # version-specific and come from the self_update config (26.43.0 defaults)
+    channel=cfg.get('channel_anchor',CHANNEL_ANCHOR)
+    source=cfg.get('source_anchor',SOURCE_ANCHOR)
     f=decode/cfg['file'];t=f.read_text(encoding='utf-8')
-    require(t.count(CHANNEL_ANCHOR)==1,'channel anchor missing')
-    require(t.count(SOURCE_ANCHOR)==1,'version source anchor missing')
-    t=t.replace(CHANNEL_ANCHOR,CHANNEL_PATCH).replace(SOURCE_ANCHOR,SOURCE_PATCH)
+    require(t.count(channel)==1,'channel anchor missing')
+    require(t.count(source)==1,'version source anchor missing')
+    t=t.replace(channel,CHANNEL_PATCH).replace(source,SOURCE_PATCH)
     f.write_text(t,encoding='utf-8')
     template=ROOT/cfg['helper']
     dst=decode/'smali'/'lone'/'me'/'privlab'
