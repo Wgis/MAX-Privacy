@@ -36,7 +36,7 @@ def cmd_smoke(a):
     root=pathlib.Path(__file__).resolve().parents[1]
     import subprocess, os
     env={**os.environ,'MAXPRIVACY_MODE':a.mode}
-    subprocess.run([sys.executable,str(root/'scripts'/'android_smoke.py'),str(a.apk),'--serial',a.serial,'--out',str(a.out)],check=True,env=env)
+    subprocess.run([sys.executable,str(root/'scripts'/'android_smoke.py'),str(a.apk),'--serial',a.serial,'--out',str(a.out),'--disposable-emulator'],check=True,env=env)
 
 def cmd_release(a):
     require(a.mode=='release','release command requires --mode release')
@@ -45,10 +45,13 @@ def cmd_release(a):
     ver=version(a.version);require(ver['status']=='reviewed','version is not approved for release')
     if a.signed:
         require(a.build_tools is not None,'--build-tools required for signing checks')
+        # the upstream fingerprint in versions/<version>.json belongs to the stock APK;
+        # the release signer is pinned separately in release_signer_sha256
+        require(ver.get('release_signer_sha256'),'versions/<version>.json has no release_signer_sha256 pin (operator: add the release certificate fingerprint)')
         from .signing import check_alignment,signer_sha256
         check_alignment(a.build_tools,a.signed)
         got=signer_sha256(a.build_tools,a.signed)
-        require(ver['signer_sha256'] in got,'unexpected release signer')
+        require(got==[ver['release_signer_sha256']],'unexpected release signer')
         print('release checks passed for',a.signed)
 
 def main(argv=None):

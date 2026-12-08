@@ -473,7 +473,7 @@ jobs:
           python3 engine.py verify spoofed.apk dist/unsigned.apk --version "$VERSION" --profile "$PROFILE" --spoof-report recompute/spoof-report.json --rebrand-report recompute/rebrand-report.json --ledger dist/ledger.json
           python3 scripts/residual_audit.py spoofed.apk dist/unsigned.apk --version "$VERSION" --profile "$PROFILE" --spoof-report recompute/spoof-report.json --rebrand-report recompute/rebrand-report.json --ledger dist/ledger.json --out recompute/residual.json
           cmp recompute/residual.json dist/residual.json
-          python3 scripts/smoke_evidence.py verify original.apk dist/unsigned.apk --evidence-dir smoke-evidence --out recompute/smoke-summary.json
+          python3 scripts/smoke_evidence.py verify original.apk dist/unsigned.apk --evidence-dir smoke-evidence --out dist/smoke-summary.json
           python3 scripts/bytecode_audit.py dist/unsigned.apk --version "$VERSION" --profile "$PROFILE" --out recompute/bytecode.json
           cmp recompute/bytecode.json dist/bytecode.json
       - name: Sign and verify
@@ -500,10 +500,13 @@ jobs:
           actual=$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' dist/signature.txt)
           [[ "${actual,,}" == "${EXPECTED_SIGNER,,}" ]]
           python3 scripts/verify_signed_content.py dist/unsigned.apk dist/MAX-Privacy.apk
-          (cd dist && sha256sum MAX-Privacy.apk ledger.json signature.txt residual.json recompute/smoke-summary.json bytecode.json spoof.json spoof-report.json rebrand-report.json > RELEASE-SHA256SUMS)
+          (cd dist && sha256sum MAX-Privacy.apk ledger.json signature.txt residual.json smoke-summary.json bytecode.json spoof.json spoof-report.json rebrand-report.json > RELEASE-SHA256SUMS)
+      # a failed checksum here aborts the job before any draft is created
+      - name: Verify release checksums
+        run: (cd dist && sha256sum -c RELEASE-SHA256SUMS)
       - name: Create draft (not public)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           tag="privacy-$VERSION-r$REVISION"
-          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --prerelease --title "MAX Privacy $VERSION r$REVISION (candidate)" --notes 'Static verification and disposable-key unauthenticated smoke tests only. Final signer, authenticated features and network privacy not certified. Do not publish without manual regression, traffic review and distribution rights.' dist/MAX-Privacy.apk dist/ledger.json dist/signature.txt dist/residual.json recompute/smoke-summary.json dist/bytecode.json dist/spoof.json dist/spoof-report.json dist/rebrand-report.json dist/RELEASE-SHA256SUMS
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --prerelease --title "MAX Privacy $VERSION r$REVISION (candidate)" --notes 'Static verification and disposable-key unauthenticated smoke tests only. Final signer, authenticated features and network privacy not certified. Do not publish without manual regression, traffic review and distribution rights.' dist/MAX-Privacy.apk dist/ledger.json dist/signature.txt dist/residual.json dist/smoke-summary.json dist/bytecode.json dist/spoof.json dist/spoof-report.json dist/rebrand-report.json dist/RELEASE-SHA256SUMS
