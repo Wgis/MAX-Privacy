@@ -10,36 +10,55 @@
       "row3": "0x7f090103",
       "row4": "0x7f090104",
       "row5": "0x7f090105",
-      "row6": "0x7f090106"
+      "row6": "0x7f090106",
+      "row7": "0x7f090107",
+      "row8": "0x7f090108",
+      "row9": "0x7f090109",
+      "row10": "0x7f09010a"
     },
     "remove_report_row": true,
     "rows": [
       {
-        "title": "MAX-Privacy",
-        "subtitle": "Приватная сборка MAX 26.43.0: мессенджер работает как в оригинале"
+        "caption": "Телеметрия в сборке отключена"
       },
       {
-        "title": "— MyTracker (VK), AppTracer",
-        "subtitle": "Сторонняя аналитика и трекинг событий отключены"
+        "title": "MyTracker (VK), AppTracer",
+        "subtitle": "Сторонняя аналитика и атрибуция установок: инициализация, конфигурация и отправка событий полностью отключены"
       },
       {
-        "title": "— OneLog, MAX Stats, CCT, FCM",
-        "subtitle": "Внутренние логгеры, счётчики метрик и статистика push отключены"
+        "title": "OneLog, MAX Stats, CCT",
+        "subtitle": "Внутренние логгеры, счётчики метрик и ML-телеметрия не собираются и не покидают устройство"
       },
       {
-        "title": "— RuStore / DPS",
-        "subtitle": "Сбор статистики и диагностики RuStore отключён"
+        "title": "Звонки, видео, WebView",
+        "subtitle": "Статистика звонков (CallStat), события плеера и метрики WebView (AndroidPerf) отключены"
       },
       {
-        "title": "— logcat и heap-дампы",
-        "subtitle": "Экспорт системных логов, дампов памяти и статистики видео/WebView запрещён"
+        "title": "Логи и дампы",
+        "subtitle": "Сбор logcat, дампов памяти (heap) и крэш-репортов Tracer запрещён на уровне байткода"
+      },
+      {
+        "title": "RuStore DPS, UV, сеть",
+        "subtitle": "Метрики RuStore, UV-токены с идентификаторами устройства и сетевая диагностика (IP, VPN, оператор) вырезаны"
+      },
+      {
+        "caption": "Проект"
       },
       {
         "title": "Проект на GitHub",
         "subtitle": "github.com/Wgis/MAX-Privacy · открыть в браузере",
         "url": "https://github.com/Wgis/MAX-Privacy"
+      },
+      {
+        "title": "Идейный вдохновитель",
+        "subtitle": "Канал @vlgchp · открыть в MAX",
+        "url": "max://max.ru/vlgchp"
       }
-    ]
+    ],
+    "update_row": {
+      "title": "Последнее обновление",
+      "subtitle_env": "MAXPRIVACY_RELEASE_DATE"
+    }
   },
   "apk_sha256": "4773087c0410cbbe58350b0099882ffbaa5cc0cd257a12c38a81e9d806a55629",
   "bindings": {
@@ -2028,7 +2047,7 @@
   "rebrand": {
     "about_string": {
       "name": "about_app_settings_version",
-      "value": "MAX-Privacy"
+      "value": "Версия"
     },
     "icon_foreground": "branding/ic_launcher_foreground.png",
     "purpose": "Launcher icon, About caption and update endpoints rebranded for the privacy lab build."

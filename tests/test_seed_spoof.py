@@ -57,7 +57,7 @@ class Rebrand(unittest.TestCase):
         self.assertTrue((ROOT / rb['icon_foreground']).exists())
         self.assertEqual((ROOT / rb['icon_foreground']).read_bytes()[:4], b'\x89PNG')
         self.assertIn(rb['about_string']['name'], ('about_app_settings_version',))
-        self.assertIn('MAX-Privacy', rb['about_string']['value'])
+        self.assertEqual('Версия', rb['about_string']['value'])
         for u in v.get('update', []):
             self.assertIn(u['file'], ('smali/fif.smali', 'smali/e00.smali', 'smali/e6.smali'))
             self.assertTrue(u['new'].startswith('https://'))

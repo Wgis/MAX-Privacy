@@ -22,6 +22,10 @@ on:
         options: [fast, verified, release]
         default: fast
         required: true
+      notes:
+        description: What's-new text prepended to the release body
+        required: false
+        default: ''
 permissions:
   contents: read
 concurrency:
@@ -42,6 +46,8 @@ jobs:
       profile: ${{ steps.meta.outputs.profile }}
       mode: ${{ steps.meta.outputs.mode }}
       deep: ${{ steps.meta.outputs.deep }}
+      release_date: ${{ steps.meta.outputs.release_date }}
+      notes: ${{ steps.meta.outputs.notes }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -55,6 +61,7 @@ jobs:
           REVISION: ${{ inputs.revision }}
           PROFILE: ${{ inputs.profile }}
           MODE: ${{ inputs.mode }}
+          NOTES: ${{ inputs.notes }}
         run: |
           [[ "$VERSION" =~ ^[0-9]+(\.[0-9]+)+$ && "$REVISION" =~ ^[1-9][0-9]*$ ]]
           [[ "$PROFILE" =~ ^(daily|research)$ && "$MODE" =~ ^(fast|verified|release)$ ]]
@@ -62,6 +69,12 @@ jobs:
           [[ "$MODE" == fast || "$MODE" == verified || "$MODE" == release ]] && deep=$([[ "$MODE" == fast ]] && echo '' || echo true)
           {
             echo "version=$VERSION"; echo "revision=$REVISION"; echo "profile=$PROFILE"; echo "mode=$MODE"; echo "deep=$deep"
+            # single build timestamp (MSK) for build/reproduce/release: the About
+            # screen embeds it, so all jobs must see the identical value
+            echo "release_date=$(TZ=Europe/Moscow date '+%d.%m.%Y %H:%M МСК')"
+            echo "notes<<NOTES_EOF"
+            printf '%s\n' "$NOTES"
+            echo "NOTES_EOF"
           } >> "$GITHUB_OUTPUT"
       - name: Unit tests
         run: python -m unittest discover -s tests -v
@@ -71,6 +84,7 @@ jobs:
     env:
       VERSION: ${{ needs.prepare.outputs.version }}
       PROFILE: ${{ needs.prepare.outputs.profile }}
+      MAXPRIVACY_RELEASE_DATE: ${{ needs.prepare.outputs.release_date }}
       APK_URL: ${{ vars.UPSTREAM_APK_URL || 'https://download.cdn.oneme.ru/android/release/google/MAX.apk' }}
     outputs:
       apk_sha256: ${{ steps.sum.outputs.apk_sha256 }}
@@ -256,6 +270,7 @@ jobs:
     env:
       VERSION: ${{ needs.prepare.outputs.version }}
       PROFILE: ${{ needs.prepare.outputs.profile }}
+      MAXPRIVACY_RELEASE_DATE: ${{ needs.prepare.outputs.release_date }}
       APK_URL: ${{ vars.UPSTREAM_APK_URL || 'https://download.cdn.oneme.ru/android/release/google/MAX.apk' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -314,6 +329,7 @@ jobs:
       VERSION: ${{ needs.prepare.outputs.version }}
       PROFILE: ${{ needs.prepare.outputs.profile }}
       REVISION: ${{ needs.prepare.outputs.revision }}
+      MAXPRIVACY_RELEASE_DATE: ${{ needs.prepare.outputs.release_date }}
       APK_URL: ${{ vars.UPSTREAM_APK_URL || 'https://download.cdn.oneme.ru/android/release/google/MAX.apk' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -398,13 +414,15 @@ jobs:
       - name: Publish release (latest)
         env:
           GH_TOKEN: ${{ github.token }}
+          WHAT_NEW: ${{ needs.prepare.outputs.notes }}
         run: |
           tag="privacy-$VERSION-r$REVISION"
-          notes='Static verification and disposable-key unauthenticated smoke tests only. Final signer, authenticated features and network privacy not certified.'
+          base=$(printf 'Установка: скачайте MAX-Privacy-%s.apk из вложений ниже и установите поверх оригинала — данные чатов сохраняются; встроенное обновление приложения подтягивает этот релиз автоматически.\n\nПроверки: побайтовое сравнение с оригиналом (изменённые методы — только из каталога патчей patches/*.json), независимая пересборка с идентичным манифестом SHA-256, smoke-тесты холодного старта на эмуляторах API 35/36.\n\nИсследовательский проект (аудит приватности): неофициальная сборка, не связанная с разработчиками MAX. Используйте на свой риск.' "$VERSION")
+          body=$(python3 -c "import sys;w,b=sys.argv[1],sys.argv[2];print((w+chr(10)*2 if w.strip() else '')+b)" "${WHAT_NEW:-}" "$base")
           # gh CLI is not installed on the self-hosted runner; use the REST API via curl.
           # The release is published immediately as Latest so the in-app self-update
           # (releases/latest/download/MAX-Privacy-$VERSION.apk) picks it up right away.
-          payload=$(python3 -c "import json,sys;print(json.dumps({'tag_name':sys.argv[1],'target_commitish':sys.argv[2],'name':sys.argv[3],'body':sys.argv[4],'draft':False,'prerelease':False,'make_latest':'true'}))" "$tag" "$GITHUB_SHA" "MAX Privacy $VERSION r$REVISION" "$notes")
+          payload=$(python3 -c "import json,sys;print(json.dumps({'tag_name':sys.argv[1],'target_commitish':sys.argv[2],'name':sys.argv[3],'body':sys.argv[4],'draft':False,'prerelease':False,'make_latest':'true'}))" "$tag" "$GITHUB_SHA" "MAX Privacy $VERSION r$REVISION" "$body")
           release_id=$(curl --fail --silent --show-error --location -X POST \
             -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" -H "Content-Type: application/json" \
             "https://api.github.com/repos/$GITHUB_REPOSITORY/releases" -d "$payload" | python3 -c "import json,sys;print(json.load(sys.stdin)['id'])")

@@ -42,7 +42,7 @@ jobs:
       - name: Changed status
         id: state
         run: |
-          approved=$(python3 -c 'from engine import version,sys;print(version(sys.argv[1])["apk_sha256"])' "$REFERENCE")
+          approved=$(python3 -c 'from engine import version; import sys; print(version(sys.argv[1])["apk_sha256"])' "$REFERENCE")
           [[ "${{ steps.download.outputs.sha256 }}" == "$approved" ]] && c=false || c=true
           echo "changed=$c" >> "$GITHUB_OUTPUT"
       - name: Analyzer fingerprint
