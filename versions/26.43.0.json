@@ -7,21 +7,31 @@
     "item_ids": {
       "row1": "0x7f090101",
       "row2": "0x7f090102",
-      "row3": "0x7f090103"
+      "row3": "0x7f090103",
+      "row4": "0x7f090104",
+      "row5": "0x7f090105"
     },
     "remove_report_row": true,
     "rows": [
       {
-        "subtitle": "Патчи приватности активны: телеметрия отключена",
-        "title": "MAX-Privacy"
+        "title": "MAX-Privacy",
+        "subtitle": "Приватная сборка MAX 26.43.0: сбор аналитики отключён, мессенджер работает как в оригинале"
       },
       {
-        "subtitle": "MyTracker, AppTracer, OneLog, RuStore/DPS, метрики MAX, логи и heap-дампы",
-        "title": "Отключено"
+        "title": "Отключено: аналитика",
+        "subtitle": "MyTracker (VK), AppTracer, OneLog, RuStore/DPS, CCT, MAX Stats, FCM-метрики"
       },
       {
-        "subtitle": "github.com/Wgis/MAX-Privacy",
+        "title": "Отключено: экспорт данных",
+        "subtitle": "Логи logcat, heap-дампы (HPROF), видео- и WebView-статистика не покидают устройство"
+      },
+      {
+        "title": "Вход по SMS работает",
+        "subtitle": "Целостность подписи заменена честной реализацией — код по SMS приходит как в оригинале"
+      },
+      {
         "title": "Проект на GitHub",
+        "subtitle": "github.com/Wgis/MAX-Privacy · открыть в браузере",
         "url": "https://github.com/Wgis/MAX-Privacy"
       }
     ]

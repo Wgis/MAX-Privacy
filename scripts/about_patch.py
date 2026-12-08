@@ -97,9 +97,12 @@ def row_block(row,item_id,list_reg):
 """
 
 def click_branch(url,item_id):
-    return f"""    const-wide v0, {item_id}L
+    """Head-of-method intercept: compare the row id first, open the browser
+    through the app's own ACTION_VIEW helper and otherwise fall through into
+    the original dispatch chain (label :cond_mpg is the jump target)."""
+    return f"""    const-wide v4, {item_id}L
 
-    cmp-long v0, p1, v0
+    cmp-long v0, p1, v4
 
     if-nez v0, :cond_mpg
 
@@ -126,9 +129,10 @@ def apply(decode,v):
     require(t.count(REPORT_ROW_2)==1,'report row block 2 anchor missing')
     t=t.replace(REPORT_ROW_1,'    :cond_28\n').replace(REPORT_ROW_2,'    :cond_2a\n')
     ids=ab['item_ids'];rows=ab['rows']
-    require(len(rows)==3 and len(set(ids.values()))==3,'about rows/id config mismatch')
-    blocks1=''.join(row_block(r,ids[k],'v9') for k,r in zip(('row1','row2','row3'),rows))
-    blocks2=''.join(row_block(r,ids[k],'v4') for k,r in zip(('row1','row2','row3'),rows))
+    keys=('row%d'%i for i in range(1,len(rows)+1))
+    require(1<=len(rows)<=8 and len(set(ids.values()))==len(rows),'about rows/id config mismatch')
+    blocks1=''.join(row_block(r,ids[k],'v9') for k,r in zip(keys,rows))
+    blocks2=''.join(row_block(r,ids[k],'v4') for k,r in zip(keys,rows))
     require(t.count(INSERT_AFTER_1)==1,'insert anchor 1 missing')
     require(t.count(INSERT_AFTER_2)==1,'insert anchor 2 missing')
     t=t.replace(INSERT_AFTER_1,INSERT_AFTER_1.replace('iget-object v7, v2, Lh0;->d:Lnai;',blocks1+'    iget-object v7, v2, Lh0;->d:Lnai;'))
@@ -137,10 +141,13 @@ def apply(decode,v):
     h=decode/ab['files']['click_router'];th=h.read_text(encoding='utf-8')
     require(th.count(REPORT_NEUTRAL)==1,'report click anchor missing')
     th=th.replace(REPORT_NEUTRAL,REPORT_NEUTRAL.replace('    iget-object p1, p0, Lh0;->q:Ljava/lang/String;','    return-void\n\n    iget-object p1, p0, Lh0;->q:Ljava/lang/String;'),1)
-    url=rows[2]['url'];item_id=ids['row3']
-    anchor='    :cond_3\n    sget-wide v4, Lltd;->e:J'
-    require(th.count(anchor)==1,'click branch anchor missing')
-    th=th.replace(anchor,click_branch(url,item_id)+'    :cond_3\n    sget-wide v4, Lltd;->e:J')
+    github=[r for r in rows if r.get('url')]
+    require(len(github)==1,'exactly one GitHub row expected')
+    url=github[0]['url'];item_id=ids[[k for k,r in zip(('row%d'%i for i in range(1,len(rows)+1)),rows) if r.get('url')][0]]
+    head=ab['files'].get('click_method','b(J)V')
+    anchor=f'.method public final {head}\n    .locals 7\n'
+    require(th.count(anchor)==1,'click method prologue anchor missing')
+    th=th.replace(anchor,anchor+click_branch(url,item_id),1)
     h.write_text(th,encoding='utf-8')
     return {'rows':len(rows),'github_url':url}
 
