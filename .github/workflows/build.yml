@@ -101,25 +101,10 @@ jobs:
           echo "$APKTOOL_SHA256  tools-cache/apktool.jar" | sha256sum -c -
       - name: Download and verify approved source
         run: python3 scripts/download_source.py --url "$APK_URL" --reference "$VERSION" --out original.apk --apksigner "$ANDROID_HOME/build-tools/$BUILD_TOOLS/apksigner"
-      - name: Decode and prepare
-        run: |
-          mkdir -p dist
-          java -jar "$APKTOOL" d -f -o dec original.apk
-          python3 scripts/hash_smali.py dec --out smali-baseline.json
-          python3 scripts/about_patch.py dec --version "$VERSION"
-          python3 scripts/rebrand_apply.py dec --version "$VERSION"
-          python3 scripts/seed_constants.py original.apk --out spoof-constants.json
-      - name: Build spoof DEX (incremental, one JVM)
-        run: |
-          python3 scripts/build_spoof_dex.py dec spoof-constants.json --version "$VERSION" --dex spoof-classes.dex --report dist/spoof-report.json --apktool "$APKTOOL" --stock original.apk --baseline smali-baseline.json --verify-equivalence
-          python3 scripts/rebrand_build.py dec original.apk --version "$VERSION" --out rebrand.apk --report dist/rebrand-report.json --apktool "$APKTOOL" --workdir rebrand-tree
-          python3 scripts/seed_spoof.py original.apk spoofed.apk --version "$VERSION" --dex spoof-classes.dex --spoof-report dist/spoof-report.json --rebrand-report dist/rebrand-report.json --rebrand-apk rebrand.apk --report dist/spoof.json
-      - name: Patch, verify, audit
-        run: |
-          python3 engine.py build spoofed.apk dist/unsigned.apk --version "$VERSION" --profile "$PROFILE" --spoof-report dist/spoof-report.json --rebrand-report dist/rebrand-report.json --ledger dist/ledger.json
-          python3 engine.py verify spoofed.apk dist/unsigned.apk --version "$VERSION" --profile "$PROFILE" --spoof-report dist/spoof-report.json --rebrand-report dist/rebrand-report.json --ledger dist/ledger.json
-          python3 scripts/residual_audit.py spoofed.apk dist/unsigned.apk --version "$VERSION" --profile "$PROFILE" --spoof-report dist/spoof-report.json --rebrand-report dist/rebrand-report.json --ledger dist/ledger.json --out dist/residual.json
-          python3 scripts/bytecode_audit.py dist/unsigned.apk --version "$VERSION" --profile "$PROFILE" --out dist/bytecode.json
+      # shared candidate build entry point (maxprivacy/pipeline.py); engine.build
+      # verifies every result internally before anything is published
+      - name: Candidate build (shared pipeline entry point)
+        run: python3 -m maxprivacy build --version "$VERSION" --profile "$PROFILE" --original original.apk --workdir work --apktool "$APKTOOL" --dist dist --verify-equivalence
       - name: Candidate checksums (all mandatory reports present)
         id: sum
         env:
@@ -291,18 +276,7 @@ jobs:
           mkdir -p dist-out
           curl --fail --silent --show-error --location -o apktool.jar "https://github.com/iBotPeaches/Apktool/releases/download/v$APKTOOL_VERSION/apktool_$APKTOOL_VERSION.jar"
           echo "$APKTOOL_SHA256  apktool.jar" | sha256sum -c -
-          java -jar apktool.jar d -f -o dec original.apk
-          python3 scripts/hash_smali.py dec --out smali-baseline.json
-          python3 scripts/about_patch.py dec --version "$VERSION"
-          python3 scripts/rebrand_apply.py dec --version "$VERSION"
-          python3 scripts/seed_constants.py original.apk --out spoof-constants.json
-          python3 scripts/build_spoof_dex.py dec spoof-constants.json --version "$VERSION" --dex spoof-classes.dex --report dist-out/spoof-report.json --apktool apktool.jar --stock original.apk --baseline smali-baseline.json --verify-equivalence
-          python3 scripts/rebrand_build.py dec original.apk --version "$VERSION" --out dist-out/rebrand.apk --report dist-out/rebrand-report.json --apktool apktool.jar --workdir rebrand-tree
-          python3 scripts/seed_spoof.py original.apk spoofed.apk --version "$VERSION" --dex spoof-classes.dex --spoof-report dist-out/spoof-report.json --rebrand-report dist-out/rebrand-report.json --rebrand-apk dist-out/rebrand.apk --report dist-out/spoof.json
-          python3 engine.py build spoofed.apk dist-out/unsigned.apk --version "$VERSION" --profile "$PROFILE" --spoof-report dist-out/spoof-report.json --rebrand-report dist-out/rebrand-report.json --ledger dist-out/ledger.json
-          python3 scripts/residual_audit.py spoofed.apk dist-out/unsigned.apk --version "$VERSION" --profile "$PROFILE" --spoof-report dist-out/spoof-report.json --rebrand-report dist-out/rebrand-report.json --ledger dist-out/ledger.json --out dist-out/residual.json
-          python3 scripts/bytecode_audit.py dist-out/unsigned.apk --version "$VERSION" --profile "$PROFILE" --out dist-out/bytecode.json
-          (cd dist-out && sha256sum $MANIFEST_FILES > SHA256SUMS)
+          python3 -m maxprivacy build --version "$VERSION" --profile "$PROFILE" --original original.apk --workdir rebuild-tree --apktool apktool.jar --dist dist-out --verify-equivalence
       # candidate artifacts are not downloaded: the build job publishes the
       # SHA-256 of its SHA256SUMS as an output, and an identical manifest proves
       # identical APK and report content
@@ -380,17 +354,11 @@ jobs:
           mkdir -p recompute
           curl --fail --silent --show-error --location -o apktool.jar "https://github.com/iBotPeaches/Apktool/releases/download/v$APKTOOL_VERSION/apktool_$APKTOOL_VERSION.jar"
           echo "$APKTOOL_SHA256  apktool.jar" | sha256sum -c -
-          java -jar apktool.jar d -f -o dec original.apk
-          python3 scripts/hash_smali.py dec --out smali-baseline.json
-          python3 scripts/about_patch.py dec --version "$VERSION"
-          python3 scripts/rebrand_apply.py dec --version "$VERSION"
-          python3 scripts/seed_constants.py original.apk --out spoof-constants.json
-          python3 scripts/build_spoof_dex.py dec spoof-constants.json --version "$VERSION" --dex spoof-classes.dex --report recompute/spoof-report.json --apktool apktool.jar --stock original.apk --baseline smali-baseline.json --verify-equivalence
-          python3 scripts/rebrand_build.py dec original.apk --version "$VERSION" --out recompute/rebrand.apk --report recompute/rebrand-report.json --apktool apktool.jar --workdir rebrand-tree
-          python3 scripts/seed_spoof.py original.apk spoofed.apk --version "$VERSION" --dex spoof-classes.dex --spoof-report recompute/spoof-report.json --rebrand-report recompute/rebrand-report.json --rebrand-apk recompute/rebrand.apk --report recompute/spoof.json
+          # shared verified preparation stages; reports recomputed independently of the candidate
+          python3 -m maxprivacy prepare --version "$VERSION" --profile "$PROFILE" --original original.apk --workdir prepare-tree --apktool apktool.jar --dist recompute --verify-equivalence
           for f in spoof-report rebrand-report spoof; do cmp "recompute/$f.json" "dist/$f.json"; done
-          python3 engine.py verify spoofed.apk dist/unsigned.apk --version "$VERSION" --profile "$PROFILE" --spoof-report recompute/spoof-report.json --rebrand-report recompute/rebrand-report.json --ledger dist/ledger.json
-          python3 scripts/residual_audit.py spoofed.apk dist/unsigned.apk --version "$VERSION" --profile "$PROFILE" --spoof-report recompute/spoof-report.json --rebrand-report recompute/rebrand-report.json --ledger dist/ledger.json --out recompute/residual.json
+          python3 engine.py verify prepare-tree/spoofed.apk dist/unsigned.apk --version "$VERSION" --profile "$PROFILE" --spoof-report recompute/spoof-report.json --rebrand-report recompute/rebrand-report.json --ledger dist/ledger.json
+          python3 scripts/residual_audit.py prepare-tree/spoofed.apk dist/unsigned.apk --version "$VERSION" --profile "$PROFILE" --spoof-report recompute/spoof-report.json --rebrand-report recompute/rebrand-report.json --ledger dist/ledger.json --out recompute/residual.json
           cmp recompute/residual.json dist/residual.json
           python3 scripts/smoke_evidence.py verify original.apk dist/unsigned.apk --evidence-dir smoke-evidence --out dist/smoke-summary.json
           python3 scripts/bytecode_audit.py dist/unsigned.apk --version "$VERSION" --profile "$PROFILE" --out recompute/bytecode.json

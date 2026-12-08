@@ -21,7 +21,12 @@ def cmd_build(a):
         return
     require(a.original is not None and a.workdir is not None and a.apktool is not None,'--original, --workdir and --apktool required')
     from .pipeline import full_build
-    print('candidate in',full_build(a.version,a.profile,a.original,a.workdir,a.apktool,a.build_tools)['dist'])
+    print('candidate in',full_build(a.version,a.profile,a.original,a.workdir,a.apktool,a.verify_equivalence,a.dist)['dist'])
+
+def cmd_prepare(a):
+    from .pipeline import prepare_stages
+    wd,original,dist=prepare_stages(a.version,a.profile,a.original,a.workdir,a.apktool,a.verify_equivalence,a.dist)
+    print('prepared',wd,'reports in',dist)
 
 def cmd_verify(a):
     import engine
@@ -63,7 +68,13 @@ def main(argv=None):
     b.add_argument('--spoofed',type=pathlib.Path,help='seed-spoofed APK for a direct engine build')
     b.add_argument('--output',type=pathlib.Path);b.add_argument('--ledger',type=pathlib.Path)
     b.add_argument('--spoof-report',type=pathlib.Path);b.add_argument('--rebrand-report',type=pathlib.Path)
-    b.add_argument('--workdir',type=pathlib.Path);b.add_argument('--apktool',type=pathlib.Path);b.add_argument('--build-tools',type=pathlib.Path)
+    b.add_argument('--workdir',type=pathlib.Path);b.add_argument('--apktool',type=pathlib.Path)
+    b.add_argument('--dist',type=pathlib.Path,help='candidate output directory (default: <workdir>/dist)')
+    b.add_argument('--verify-equivalence',action='store_true',help='compile reused smali trees and require stock equivalence')
+    pp=sub.add_parser('prepare',help='verified decode+preparation stages (shared with release recomputation)')
+    _add_common(pp);pp.add_argument('--original',type=pathlib.Path,required=True);pp.add_argument('--workdir',type=pathlib.Path,required=True)
+    pp.add_argument('--apktool',type=pathlib.Path,required=True);pp.add_argument('--dist',type=pathlib.Path)
+    pp.add_argument('--verify-equivalence',action='store_true')
     v=sub.add_parser('verify',help='verify an unsigned candidate against the ledger');_add_common(v)
     v.add_argument('input',type=pathlib.Path);v.add_argument('output',type=pathlib.Path);v.add_argument('ledger',type=pathlib.Path)
     v.add_argument('--spoof-report',type=pathlib.Path);v.add_argument('--rebrand-report',type=pathlib.Path)
@@ -73,4 +84,4 @@ def main(argv=None):
     s.add_argument('apk',type=pathlib.Path);s.add_argument('--serial',required=True);s.add_argument('--out',type=pathlib.Path,required=True);s.add_argument('--mode',choices=MODES,default='fast')
     r=sub.add_parser('release',help='final release checks (never publishes)')
     _add_common(r);r.add_argument('--mode',choices=MODES,default='release');r.add_argument('--signed',type=pathlib.Path);r.add_argument('--build-tools',type=pathlib.Path);r.add_argument('--confirm',action='store_true')
-    a=p.parse_args(argv);{'build':cmd_build,'verify':cmd_verify,'inspect':cmd_inspect,'smoke':cmd_smoke,'release':cmd_release}[a.cmd](a)
+    a=p.parse_args(argv);{'build':cmd_build,'prepare':cmd_prepare,'verify':cmd_verify,'inspect':cmd_inspect,'smoke':cmd_smoke,'release':cmd_release}[a.cmd](a)
