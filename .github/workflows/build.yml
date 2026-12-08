@@ -84,24 +84,40 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: '3.12'
-      # self-hosted runner: no adoptium egress, use system JDK (install from apt if missing)
+      # self-hosted runner: prefer cached JDK in $HOME, then system JDK, else GitHub-hosted Temurin
       - name: Java ${{ env.JAVA_VERSION }}
         run: |
-          if [ -x "$HOME/jdk17/bin/java" ]; then
-            # reuse previously installed JDK (download is slow from this network)
-            echo "JAVA_HOME=$HOME/jdk17" >> "$GITHUB_ENV"
-            echo "$HOME/jdk17/bin" >> "$GITHUB_PATH"
-          else
+          if [[ ! -x "$HOME/jdk17/bin/java" ]] && ! java -version 2>&1 | grep -q '"17\.'; then
             # runner user has no root and no adoptium egress: install into $HOME from GitHub-hosted Temurin
             url="https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.13%2B11/OpenJDK17U-jdk_x64_linux_hotspot_17.0.13_11.tar.gz"
             curl -fL --retry 5 --retry-delay 3 -o /tmp/jdk17.tar.gz "$url"
             rm -rf "$HOME/jdk17" && mkdir -p "$HOME/jdk17"
             tar -xzf /tmp/jdk17.tar.gz -C "$HOME/jdk17" --strip-components=1
+          fi
+          if [[ -x "$HOME/jdk17/bin/java" ]]; then
             echo "JAVA_HOME=$HOME/jdk17" >> "$GITHUB_ENV"
             echo "$HOME/jdk17/bin" >> "$GITHUB_PATH"
+            "$HOME/jdk17/bin/java" -version
+          else
+            java -version
           fi
-          # GITHUB_PATH applies only to later steps, so verify explicitly
-          "$HOME/jdk17/bin/java" -version
+      # self-hosted runner: no preinstalled SDK; bootstrap cmdline-tools + build-tools into $HOME
+      - name: Android SDK
+        run: |
+          sdk="$HOME/android-sdk"
+          echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
+          echo "$sdk/build-tools/$BUILD_TOOLS" >> "$GITHUB_PATH"
+          [[ -x "$sdk/build-tools/$BUILD_TOOLS/aapt2" ]] && exit 0
+          if [[ ! -x "$sdk/cmdline-tools/latest/bin/sdkmanager" ]]; then
+            curl -fL --retry 5 --retry-delay 3 -o /tmp/clt.zip "https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip"
+            rm -rf "$sdk/cmdline-tools" "$sdk/_clt" && mkdir -p "$sdk/cmdline-tools" "$sdk/_clt"
+            unzip -q /tmp/clt.zip -d "$sdk/_clt"
+            mv "$sdk/_clt/cmdline-tools" "$sdk/cmdline-tools/latest"
+            rm -rf "$sdk/_clt"
+            chmod -R u+rwX,go+rX "$sdk/cmdline-tools"
+            find "$sdk/cmdline-tools/latest/bin" -type f -exec chmod u+x {} +
+          fi
+          yes | "$sdk/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "build-tools;$BUILD_TOOLS" > /dev/null
       - name: Cache pinned apktool and Android build tools
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
@@ -173,7 +189,7 @@ jobs:
   smoke:
     needs: [prepare, build]
     if: needs.prepare.outputs.deep == 'true'
-    runs-on: [self-hosted, max-privacy]
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
       fail-fast: false
@@ -270,24 +286,40 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: '3.12'
-      # self-hosted runner: no adoptium egress, use system JDK (install from apt if missing)
+      # self-hosted runner: prefer cached JDK in $HOME, then system JDK, else GitHub-hosted Temurin
       - name: Java ${{ env.JAVA_VERSION }}
         run: |
-          if [ -x "$HOME/jdk17/bin/java" ]; then
-            # reuse previously installed JDK (download is slow from this network)
-            echo "JAVA_HOME=$HOME/jdk17" >> "$GITHUB_ENV"
-            echo "$HOME/jdk17/bin" >> "$GITHUB_PATH"
-          else
+          if [[ ! -x "$HOME/jdk17/bin/java" ]] && ! java -version 2>&1 | grep -q '"17\.'; then
             # runner user has no root and no adoptium egress: install into $HOME from GitHub-hosted Temurin
             url="https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.13%2B11/OpenJDK17U-jdk_x64_linux_hotspot_17.0.13_11.tar.gz"
             curl -fL --retry 5 --retry-delay 3 -o /tmp/jdk17.tar.gz "$url"
             rm -rf "$HOME/jdk17" && mkdir -p "$HOME/jdk17"
             tar -xzf /tmp/jdk17.tar.gz -C "$HOME/jdk17" --strip-components=1
+          fi
+          if [[ -x "$HOME/jdk17/bin/java" ]]; then
             echo "JAVA_HOME=$HOME/jdk17" >> "$GITHUB_ENV"
             echo "$HOME/jdk17/bin" >> "$GITHUB_PATH"
+            "$HOME/jdk17/bin/java" -version
+          else
+            java -version
           fi
-          # GITHUB_PATH applies only to later steps, so verify explicitly
-          "$HOME/jdk17/bin/java" -version
+      # self-hosted runner: no preinstalled SDK; bootstrap cmdline-tools + build-tools into $HOME
+      - name: Android SDK
+        run: |
+          sdk="$HOME/android-sdk"
+          echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
+          echo "$sdk/build-tools/$BUILD_TOOLS" >> "$GITHUB_PATH"
+          [[ -x "$sdk/build-tools/$BUILD_TOOLS/aapt2" ]] && exit 0
+          if [[ ! -x "$sdk/cmdline-tools/latest/bin/sdkmanager" ]]; then
+            curl -fL --retry 5 --retry-delay 3 -o /tmp/clt.zip "https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip"
+            rm -rf "$sdk/cmdline-tools" "$sdk/_clt" && mkdir -p "$sdk/cmdline-tools" "$sdk/_clt"
+            unzip -q /tmp/clt.zip -d "$sdk/_clt"
+            mv "$sdk/_clt/cmdline-tools" "$sdk/cmdline-tools/latest"
+            rm -rf "$sdk/_clt"
+            chmod -R u+rwX,go+rX "$sdk/cmdline-tools"
+            find "$sdk/cmdline-tools/latest/bin" -type f -exec chmod u+x {} +
+          fi
+          yes | "$sdk/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "build-tools;$BUILD_TOOLS" > /dev/null
       # independent rebuild: candidate caches and artifacts are not consulted during the build itself
       - name: Android tools and verified source
         run: |
@@ -361,24 +393,40 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: '3.12'
-      # self-hosted runner: no adoptium egress, use system JDK (install from apt if missing)
+      # self-hosted runner: prefer cached JDK in $HOME, then system JDK, else GitHub-hosted Temurin
       - name: Java ${{ env.JAVA_VERSION }}
         run: |
-          if [ -x "$HOME/jdk17/bin/java" ]; then
-            # reuse previously installed JDK (download is slow from this network)
-            echo "JAVA_HOME=$HOME/jdk17" >> "$GITHUB_ENV"
-            echo "$HOME/jdk17/bin" >> "$GITHUB_PATH"
-          else
+          if [[ ! -x "$HOME/jdk17/bin/java" ]] && ! java -version 2>&1 | grep -q '"17\.'; then
             # runner user has no root and no adoptium egress: install into $HOME from GitHub-hosted Temurin
             url="https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.13%2B11/OpenJDK17U-jdk_x64_linux_hotspot_17.0.13_11.tar.gz"
             curl -fL --retry 5 --retry-delay 3 -o /tmp/jdk17.tar.gz "$url"
             rm -rf "$HOME/jdk17" && mkdir -p "$HOME/jdk17"
             tar -xzf /tmp/jdk17.tar.gz -C "$HOME/jdk17" --strip-components=1
+          fi
+          if [[ -x "$HOME/jdk17/bin/java" ]]; then
             echo "JAVA_HOME=$HOME/jdk17" >> "$GITHUB_ENV"
             echo "$HOME/jdk17/bin" >> "$GITHUB_PATH"
+            "$HOME/jdk17/bin/java" -version
+          else
+            java -version
           fi
-          # GITHUB_PATH applies only to later steps, so verify explicitly
-          "$HOME/jdk17/bin/java" -version
+      # self-hosted runner: no preinstalled SDK; bootstrap cmdline-tools + build-tools into $HOME
+      - name: Android SDK
+        run: |
+          sdk="$HOME/android-sdk"
+          echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
+          echo "$sdk/build-tools/$BUILD_TOOLS" >> "$GITHUB_PATH"
+          [[ -x "$sdk/build-tools/$BUILD_TOOLS/aapt2" ]] && exit 0
+          if [[ ! -x "$sdk/cmdline-tools/latest/bin/sdkmanager" ]]; then
+            curl -fL --retry 5 --retry-delay 3 -o /tmp/clt.zip "https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip"
+            rm -rf "$sdk/cmdline-tools" "$sdk/_clt" && mkdir -p "$sdk/cmdline-tools" "$sdk/_clt"
+            unzip -q /tmp/clt.zip -d "$sdk/_clt"
+            mv "$sdk/_clt/cmdline-tools" "$sdk/cmdline-tools/latest"
+            rm -rf "$sdk/_clt"
+            chmod -R u+rwX,go+rX "$sdk/cmdline-tools"
+            find "$sdk/cmdline-tools/latest/bin" -type f -exec chmod u+x {} +
+          fi
+          yes | "$sdk/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "build-tools;$BUILD_TOOLS" > /dev/null
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: candidate-apk
