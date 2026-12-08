@@ -149,7 +149,7 @@ jobs:
           python3 scripts/seed_constants.py original.apk --out spoof-constants.json
       - name: Build spoof DEX (incremental, one JVM)
         run: |
-          python3 scripts/build_spoof_dex.py dec spoof-constants.json --version "$VERSION" --dex spoof-classes.dex --report dist/spoof-report.json --apktool "$APKTOOL" --stock original.apk --baseline smali-baseline.json
+          python3 scripts/build_spoof_dex.py dec spoof-constants.json --version "$VERSION" --dex spoof-classes.dex --report dist/spoof-report.json --apktool "$APKTOOL" --stock original.apk --baseline smali-baseline.json --verify-equivalence
           python3 scripts/rebrand_build.py dec original.apk --version "$VERSION" --out rebrand.apk --report dist/rebrand-report.json --apktool "$APKTOOL" --workdir rebrand-tree
           python3 scripts/seed_spoof.py original.apk spoofed.apk --version "$VERSION" --dex spoof-classes.dex --spoof-report dist/spoof-report.json --rebrand-report dist/rebrand-report.json --rebrand-apk rebrand.apk --report dist/spoof.json
       - name: Patch, verify, audit
