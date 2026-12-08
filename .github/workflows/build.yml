@@ -198,12 +198,13 @@ jobs:
         run: |
           export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
           img="$ANDROID_HOME/system-images/android-$API/google_apis/x86_64"
-          # validate the restored image: exact revision and a real system.img, else discard the cached copy
-          # (package.xml stores the revision nested: <revision><major>N</major>...)
-          cached_rev=$(tr -d ' \t' < "$img/package.xml" 2>/dev/null | grep -A1 '<revision>' | sed -n 's:<major>\(.*\)</major>:\1:p' | head -1)
+          pkgs="system-images;android-$API;google_apis;x86_64"
+          # validate the restored image: exact revision (via sdkmanager's own parser)
+          # and a real system.img, else discard the cached copy
+          cached_rev=$(sdkmanager --list_installed 2>/dev/null | awk -v p="$pkgs" '$1==p{print $2; exit}')
           if [[ "$cached_rev" != "$IMG_REV" || ! -f "$img/system.img" ]]; then rm -rf "$img"; fi
-          sdkmanager 'build-tools;35.0.0' platform-tools emulator "system-images;android-$API;google_apis;x86_64"
-          installed_rev=$(tr -d ' \t' < "$img/package.xml" | grep -A1 '<revision>' | sed -n 's:<major>\(.*\)</major>:\1:p' | head -1)
+          sdkmanager 'build-tools;35.0.0' platform-tools emulator "$pkgs"
+          installed_rev=$(sdkmanager --list_installed 2>/dev/null | awk -v p="$pkgs" '$1==p{print $2; exit}')
           [[ "$installed_rev" == "$IMG_REV" ]] || { echo "installed system image revision $installed_rev != expected $IMG_REV" >&2; exit 1; }
           python3 scripts/download_source.py --url "$APK_URL" --reference "$VERSION" --out original.apk --apksigner "$ANDROID_HOME/build-tools/35.0.0/apksigner"
       - name: Sign disposable test candidate (not release key)
