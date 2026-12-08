@@ -186,15 +186,17 @@ def apply(decode,v):
     ids=ab['item_ids'];rows=ab['rows']
     update=ab['update_row']
     seq=[{'title':update['title'],'subtitle':date}]+list(rows)
-    keys=('row%d'%i for i in range(1,len(seq)+1))
+    keys=tuple('row%d'%i for i in range(1,len(seq)+1))
     require(1<=len(seq)<=16 and len(set(ids.values()))==len(seq),'about rows/id config mismatch')
     require(all(k in ids for k in keys),'about item_ids missing row ids')
     blocks1=''.join(item_block(it,ids[k],'v9') for k,it in zip(keys,seq))
     blocks2=''.join(item_block(it,ids[k],'v4') for k,it in zip(keys,seq))
     require(t.count(INSERT_AFTER_1)==1,'insert anchor 1 missing')
     require(t.count(INSERT_AFTER_2)==1,'insert anchor 2 missing')
-    t=t.replace(INSERT_AFTER_1,INSERT_AFTER_1.replace('iget-object v7, v2, Lh0;->d:Lnai;',blocks1+'    iget-object v7, v2, Lh0;->d:Lnai;'))
-    t=t.replace(INSERT_AFTER_2,INSERT_AFTER_2.replace('invoke-static {v4}, Lw0j;->i(Ljava/util/List;)Lwra;',blocks2+'    invoke-static {v4}, Lw0j;->i(Ljava/util/List;)Lwra;'))
+    # full-block replacement (not a nested substring replace) so the inserted
+    # rows keep clean 4-space indentation
+    t=t.replace(INSERT_AFTER_1,INSERT_AFTER_1.replace('    iget-object v7, v2, Lh0;->d:Lnai;\n',blocks1+'    iget-object v7, v2, Lh0;->d:Lnai;\n'))
+    t=t.replace(INSERT_AFTER_2,INSERT_AFTER_2.replace('    invoke-static {v4}, Lw0j;->i(Ljava/util/List;)Lwra;\n',blocks2+'    invoke-static {v4}, Lw0j;->i(Ljava/util/List;)Lwra;\n'))
     a.write_text(t,encoding='utf-8')
     h=decode/ab['files']['click_router'];th=h.read_text(encoding='utf-8')
     require(th.count(REPORT_NEUTRAL)==1,'report click anchor missing')
