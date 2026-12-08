@@ -351,7 +351,6 @@ jobs:
           python3 scripts/download_source.py --url "$APK_URL" --reference "$VERSION" --out original.apk --apksigner "$ANDROID_HOME/build-tools/35.0.0/apksigner"
       - name: Independent rebuild of inputs and recomputation of every report
         run: |
-          mkdir -p recompute
           curl --fail --silent --show-error --location -o apktool.jar "https://github.com/iBotPeaches/Apktool/releases/download/v$APKTOOL_VERSION/apktool_$APKTOOL_VERSION.jar"
           echo "$APKTOOL_SHA256  apktool.jar" | sha256sum -c -
           # shared verified preparation stages; reports recomputed independently of the candidate
