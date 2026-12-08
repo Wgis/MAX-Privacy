@@ -1,2 +1,0 @@
-PASS: 52 exact rules; manifest unchanged; runtime untested
-PASS: 31 exact rules; manifest unchanged; runtime untested

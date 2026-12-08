@@ -1,2 +1,0 @@
-53 patches, unsigned APK: /mnt/data/MAX_Privacy_test_candidate_unsigned.apk.tmp; report: reports/rc1-ledger.json.tmp
-PASS: 53 exact rules; manifest unchanged; runtime untested
