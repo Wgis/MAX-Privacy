@@ -2057,5 +2057,6 @@
     }
   ],
   "version": "26.43.0",
-  "version_code": 6941
+  "version_code": 6941,
+  "release_signer_sha256": "d475028acaf85190f0be8721f73c369af07835ce20f883acd43b54c65f4a3ed7"
 }
