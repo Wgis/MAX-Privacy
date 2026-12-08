@@ -71,7 +71,7 @@ jobs:
           else
             # never approved or published automatically: manual review only
             echo 'New APK: manual review required; no build or publication' > report/status.txt
-            python3 engine.py inspect original.apk --reference "$REFERENCE" --out report/candidates.json
+            python3 -m maxprivacy inspect original.apk --reference "$REFERENCE" --out report/candidates.json
           fi
           python3 scripts/dps_scan.py original.apk --out report/dps.json
           python3 scripts/inventory.py original.apk --out report/inventory.json --compare reports/original-inventory.json
