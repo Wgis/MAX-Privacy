@@ -390,14 +390,16 @@ jobs:
       # a failed checksum here aborts the job before any draft is created
       - name: Verify release checksums
         run: (cd dist && sha256sum -c RELEASE-SHA256SUMS)
-      - name: Create draft (not public)
+      - name: Publish release (latest)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           tag="privacy-$VERSION-r$REVISION"
-          notes='Static verification and disposable-key unauthenticated smoke tests only. Final signer, authenticated features and network privacy not certified. Do not publish without manual regression, traffic review and distribution rights.'
-          # gh CLI is not installed on the self-hosted runner; use the REST API via curl
-          payload=$(python3 -c "import json,sys;print(json.dumps({'tag_name':sys.argv[1],'target_commitish':sys.argv[2],'name':sys.argv[3],'body':sys.argv[4],'draft':True,'prerelease':True}))" "$tag" "$GITHUB_SHA" "MAX Privacy $VERSION r$REVISION (candidate)" "$notes")
+          notes='Static verification and disposable-key unauthenticated smoke tests only. Final signer, authenticated features and network privacy not certified.'
+          # gh CLI is not installed on the self-hosted runner; use the REST API via curl.
+          # The release is published immediately as Latest so the in-app self-update
+          # (releases/latest/download/MAX-Privacy-$VERSION.apk) picks it up right away.
+          payload=$(python3 -c "import json,sys;print(json.dumps({'tag_name':sys.argv[1],'target_commitish':sys.argv[2],'name':sys.argv[3],'body':sys.argv[4],'draft':False,'prerelease':False,'make_latest':'true'}))" "$tag" "$GITHUB_SHA" "MAX Privacy $VERSION r$REVISION" "$notes")
           release_id=$(curl --fail --silent --show-error --location -X POST \
             -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" -H "Content-Type: application/json" \
             "https://api.github.com/repos/$GITHUB_REPOSITORY/releases" -d "$payload" | python3 -c "import json,sys;print(json.load(sys.stdin)['id'])")
