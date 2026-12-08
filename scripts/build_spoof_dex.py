@@ -150,7 +150,8 @@ def main():
                     # smali reassembly reorders dex tables, so byte equality is not
                     # achievable for non-trivial trees; require semantic equality
                     why=structural_diff(data,stock_bytes[member])
-                    require(why is None,'stock-equivalence mismatch '+member+': '+why+'; rerun with MAXPRIVACY_FULL_DEX_BUILD=1')
+                    if why is not None:
+                        require(False,'stock-equivalence mismatch '+member+': '+why+'; rerun with MAXPRIVACY_FULL_DEX_BUILD=1')
                     equivalence[member]={'byte_identical':False,'structural':True}
                 built.unlink()
     for d in all_dirs:
