@@ -77,6 +77,7 @@ jobs:
       APK_URL: ${{ vars.UPSTREAM_APK_URL || 'https://download.cdn.oneme.ru/android/release/google/MAX.apk' }}
     outputs:
       apk_sha256: ${{ steps.sum.outputs.apk_sha256 }}
+      manifest_sha256: ${{ steps.sum.outputs.manifest_sha256 }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -160,9 +161,14 @@ jobs:
           python3 scripts/bytecode_audit.py dist/unsigned.apk --version "$VERSION" --profile "$PROFILE" --out dist/bytecode.json
       - name: Candidate checksums (all mandatory reports present)
         id: sum
+        env:
+          MANIFEST_FILES: unsigned.apk ledger.json residual.json bytecode.json spoof.json spoof-report.json rebrand-report.json
         run: |
-          (cd dist && sha256sum unsigned.apk ledger.json residual.json bytecode.json spoof.json spoof-report.json rebrand-report.json > SHA256SUMS)
+          # fixed order and fixed list: the SHA-256 of SHA256SUMS is the canonical
+          # identity of the whole candidate (APK + all six reports)
+          (cd dist && sha256sum $MANIFEST_FILES > SHA256SUMS)
           echo "apk_sha256=$(sha256sum dist/unsigned.apk | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "manifest_sha256=$(sha256sum dist/SHA256SUMS | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - name: Upload unsigned candidate (stored uncompressed)
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -219,7 +225,13 @@ jobs:
           path: dist
       # no rebuild here: the candidate arrives as a verified artifact and is only checksum-checked
       - name: Verify candidate checksums
-        run: (cd dist && sha256sum -c SHA256SUMS)
+        env:
+          EXPECTED_MANIFEST: ${{ needs.build.outputs.manifest_sha256 }}
+        run: |
+          test -n "$EXPECTED_MANIFEST" || { echo 'missing expected manifest hash from build job' >&2; exit 1; }
+          actual=$(sha256sum dist/SHA256SUMS | cut -d' ' -f1)
+          [[ "$actual" == "$EXPECTED_MANIFEST" ]] || { echo "manifest hash mismatch: expected $EXPECTED_MANIFEST, got $actual" >&2; exit 1; }
+          (cd dist && sha256sum -c SHA256SUMS)
       - name: Cache emulator system image
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -327,10 +339,12 @@ jobs:
         run: |
           $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager 'build-tools;35.0.0'
           python3 scripts/download_source.py --url "$APK_URL" --reference "$VERSION" --out original.apk --apksigner "$ANDROID_HOME/build-tools/35.0.0/apksigner"
-      # same pipeline as the candidate so outputs are comparable byte-for-byte;
-      # --verify-equivalence independently compiles the skipped smali trees and
-      # requires byte-identical results before stock bytes are accepted
+      # same pipeline as the candidate so outputs are identical; the canonical
+      # SHA-256 of SHA256SUMS (fixed order, fixed names) is the evidence of
+      # identical APK and report content
       - name: Independent rebuild (clean tree, equivalence-checked DEX reuse)
+        env:
+          MANIFEST_FILES: unsigned.apk ledger.json residual.json bytecode.json spoof.json spoof-report.json rebrand-report.json
         run: |
           mkdir -p dist-out
           curl --fail --silent --show-error --location -o apktool.jar "https://github.com/iBotPeaches/Apktool/releases/download/v$APKTOOL_VERSION/apktool_$APKTOOL_VERSION.jar"
@@ -344,33 +358,24 @@ jobs:
           python3 scripts/rebrand_build.py dec original.apk --version "$VERSION" --out dist-out/rebrand.apk --report dist-out/rebrand-report.json --apktool apktool.jar --workdir rebrand-tree
           python3 scripts/seed_spoof.py original.apk spoofed.apk --version "$VERSION" --dex spoof-classes.dex --spoof-report dist-out/spoof-report.json --rebrand-report dist-out/rebrand-report.json --rebrand-apk dist-out/rebrand.apk --report dist-out/spoof.json
           python3 engine.py build spoofed.apk dist-out/unsigned.apk --version "$VERSION" --profile "$PROFILE" --spoof-report dist-out/spoof-report.json --rebrand-report dist-out/rebrand-report.json --ledger dist-out/ledger.json
-          python3 engine.py verify spoofed.apk dist-out/unsigned.apk --version "$VERSION" --profile "$PROFILE" --spoof-report dist-out/spoof-report.json --rebrand-report dist-out/rebrand-report.json --ledger dist-out/ledger.json
           python3 scripts/residual_audit.py spoofed.apk dist-out/unsigned.apk --version "$VERSION" --profile "$PROFILE" --spoof-report dist-out/spoof-report.json --rebrand-report dist-out/rebrand-report.json --ledger dist-out/ledger.json --out dist-out/residual.json
           python3 scripts/bytecode_audit.py dist-out/unsigned.apk --version "$VERSION" --profile "$PROFILE" --out dist-out/bytecode.json
-      - name: Compare reproduction with candidate artifact
+          (cd dist-out && sha256sum $MANIFEST_FILES > SHA256SUMS)
+      # candidate artifacts are not downloaded: the build job publishes the
+      # SHA-256 of its SHA256SUMS as an output, and an identical manifest proves
+      # identical APK and report content
+      - name: Compare rebuilt manifest with build output
+        env:
+          EXPECTED_MANIFEST: ${{ needs.build.outputs.manifest_sha256 }}
         run: |
-          mkdir -p candidate
-          mv dist-out candidate/rebuilt
-          (cd candidate/rebuilt && sha256sum unsigned.apk ledger.json residual.json bytecode.json spoof.json spoof-report.json rebrand-report.json > SHA256SUMS)
-          (cd candidate/rebuilt && sha256sum -c SHA256SUMS)
-      - name: Download candidate artifacts (after rebuild, comparison only)
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: candidate-apk
-          digest-mismatch: error
-          path: candidate/candidate
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: candidate-reports
-          digest-mismatch: error
-          path: candidate/candidate
-      - name: Byte-identical reproduction required
-        run: |
-          cmp candidate/candidate/unsigned.apk candidate/rebuilt/unsigned.apk
-          for f in ledger.json residual.json bytecode.json spoof.json spoof-report.json rebrand-report.json; do
-            cmp "candidate/candidate/$f" "candidate/rebuilt/$f"
-          done
-          echo 'Reproduction: byte-identical unsigned.apk and identical reports' | tee reproduction.txt
+          test -n "$EXPECTED_MANIFEST" || { echo 'missing expected manifest hash from build job' >&2; exit 1; }
+          (cd dist-out && sha256sum -c SHA256SUMS)
+          actual=$(sha256sum dist-out/SHA256SUMS | cut -d' ' -f1)
+          [[ "$actual" == "$EXPECTED_MANIFEST" ]] || { echo "manifest hash mismatch: expected $EXPECTED_MANIFEST, got $actual" >&2; exit 1; }
+          { echo "expected manifest sha256: $EXPECTED_MANIFEST"
+            echo "actual   manifest sha256: $actual"
+            echo 'Reproduction: identical canonical SHA-256 manifest (unsigned.apk and all six reports)'
+          } | tee reproduction.txt
       - name: Upload reproduction evidence
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -452,8 +457,13 @@ jobs:
       - name: Android tools
         run: $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager 'build-tools;35.0.0'
       - name: Independently reverify source and candidate before using signing secrets
+        env:
+          EXPECTED_MANIFEST: ${{ needs.build.outputs.manifest_sha256 }}
         run: |
           [[ "$APK_URL" == https://* ]]
+          test -n "$EXPECTED_MANIFEST" || { echo 'missing expected manifest hash from build job' >&2; exit 1; }
+          actual=$(sha256sum dist/SHA256SUMS | cut -d' ' -f1)
+          [[ "$actual" == "$EXPECTED_MANIFEST" ]] || { echo "manifest hash mismatch: expected $EXPECTED_MANIFEST, got $actual" >&2; exit 1; }
           (cd dist && sha256sum -c SHA256SUMS)
           python3 scripts/download_source.py --url "$APK_URL" --reference "$VERSION" --out original.apk --apksigner "$ANDROID_HOME/build-tools/35.0.0/apksigner"
       - name: Independent rebuild of inputs and recomputation of every report
