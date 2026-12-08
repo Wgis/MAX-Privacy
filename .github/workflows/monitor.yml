@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   inspect:
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, max-privacy]
     env:
       APK_URL: ${{ vars.UPSTREAM_APK_URL || 'https://download.cdn.oneme.ru/android/release/google/MAX.apk' }}
       REFERENCE: ${{ vars.REFERENCE_VERSION || '26.43.0' }}

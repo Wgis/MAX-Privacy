@@ -38,7 +38,7 @@ env:
 jobs:
   prepare:
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, max-privacy]
     outputs:
       version: ${{ steps.meta.outputs.version }}
       revision: ${{ steps.meta.outputs.revision }}
@@ -70,7 +70,7 @@ jobs:
         run: python -m unittest discover -s tests -v
   build:
     needs: prepare
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, max-privacy]
     env:
       VERSION: ${{ needs.prepare.outputs.version }}
       PROFILE: ${{ needs.prepare.outputs.profile }}
@@ -159,7 +159,7 @@ jobs:
   smoke:
     needs: [prepare, build]
     if: needs.prepare.outputs.deep == 'true'
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, max-privacy]
     timeout-minutes: 45
     strategy:
       fail-fast: false
@@ -244,7 +244,7 @@ jobs:
   reproduce:
     needs: [prepare, build]
     if: needs.prepare.outputs.deep == 'true'
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, max-privacy]
     env:
       VERSION: ${{ needs.prepare.outputs.version }}
       PROFILE: ${{ needs.prepare.outputs.profile }}
@@ -316,7 +316,7 @@ jobs:
   release:
     if: needs.prepare.outputs.mode == 'release' && needs.prepare.outputs.profile == 'daily' && github.ref == 'refs/heads/main'
     needs: [prepare, build, smoke, reproduce]
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, max-privacy]
     environment: release-signing
     permissions:
       contents: write
