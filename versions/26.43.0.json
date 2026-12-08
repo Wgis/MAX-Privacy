@@ -9,25 +9,30 @@
       "row2": "0x7f090102",
       "row3": "0x7f090103",
       "row4": "0x7f090104",
-      "row5": "0x7f090105"
+      "row5": "0x7f090105",
+      "row6": "0x7f090106"
     },
     "remove_report_row": true,
     "rows": [
       {
         "title": "MAX-Privacy",
-        "subtitle": "Приватная сборка MAX 26.43.0: сбор аналитики отключён, мессенджер работает как в оригинале"
+        "subtitle": "Приватная сборка MAX 26.43.0: мессенджер работает как в оригинале"
       },
       {
-        "title": "Отключено: аналитика",
-        "subtitle": "MyTracker (VK), AppTracer, OneLog, RuStore/DPS, CCT, MAX Stats, FCM-метрики"
+        "title": "— MyTracker (VK), AppTracer",
+        "subtitle": "Сторонняя аналитика и трекинг событий отключены"
       },
       {
-        "title": "Отключено: экспорт данных",
-        "subtitle": "Логи logcat, heap-дампы (HPROF), видео- и WebView-статистика не покидают устройство"
+        "title": "— OneLog, MAX Stats, CCT, FCM",
+        "subtitle": "Внутренние логгеры, счётчики метрик и статистика push отключены"
       },
       {
-        "title": "Вход по SMS работает",
-        "subtitle": "Целостность подписи заменена честной реализацией — код по SMS приходит как в оригинале"
+        "title": "— RuStore / DPS",
+        "subtitle": "Сбор статистики и диагностики RuStore отключён"
+      },
+      {
+        "title": "— logcat и heap-дампы",
+        "subtitle": "Экспорт системных логов, дампов памяти и статистики видео/WebView запрещён"
       },
       {
         "title": "Проект на GitHub",
@@ -2023,7 +2028,7 @@
   "rebrand": {
     "about_string": {
       "name": "about_app_settings_version",
-      "value": "Версия · MAX-Privacy: телеметрия отключена, SMS-вход работает; список патчей: github.com/Wgis/MAX-Privacy"
+      "value": "MAX-Privacy"
     },
     "icon_foreground": "branding/ic_launcher_foreground.png",
     "purpose": "Launcher icon, About caption and update endpoints rebranded for the privacy lab build."
