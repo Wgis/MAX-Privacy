@@ -380,13 +380,13 @@ jobs:
           printf '%s' "$KEYSTORE_B64" | base64 --decode > "$ks"
           tools="$ANDROID_HOME/build-tools/35.0.0"
           "$tools/zipalign" -P 16 -f 4 dist/unsigned.apk dist/aligned.apk
-          "$tools/apksigner" sign --ks "$ks" --ks-key-alias "$KEY_ALIAS" --ks-pass env:KS_PASS --key-pass env:KEY_PASS --out dist/MAX-Privacy.apk dist/aligned.apk
-          "$tools/zipalign" -c -P 16 4 dist/MAX-Privacy.apk
-          "$tools/apksigner" verify --verbose --print-certs dist/MAX-Privacy.apk | tee dist/signature.txt
+          "$tools/apksigner" sign --ks "$ks" --ks-key-alias "$KEY_ALIAS" --ks-pass env:KS_PASS --key-pass env:KEY_PASS --out dist/MAX-Privacy-$VERSION.apk dist/aligned.apk
+          "$tools/zipalign" -c -P 16 4 dist/MAX-Privacy-$VERSION.apk
+          "$tools/apksigner" verify --verbose --print-certs dist/MAX-Privacy-$VERSION.apk | tee dist/signature.txt
           actual=$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' dist/signature.txt)
           [[ "${actual,,}" == "${EXPECTED_SIGNER,,}" ]]
-          python3 scripts/verify_signed_content.py dist/unsigned.apk dist/MAX-Privacy.apk
-          (cd dist && sha256sum MAX-Privacy.apk ledger.json signature.txt residual.json smoke-summary.json bytecode.json spoof.json spoof-report.json rebrand-report.json > RELEASE-SHA256SUMS)
+          python3 scripts/verify_signed_content.py dist/unsigned.apk dist/MAX-Privacy-$VERSION.apk
+          (cd dist && sha256sum MAX-Privacy-$VERSION.apk ledger.json signature.txt residual.json smoke-summary.json bytecode.json spoof.json spoof-report.json rebrand-report.json > RELEASE-SHA256SUMS)
       # a failed checksum here aborts the job before any draft is created
       - name: Verify release checksums
         run: (cd dist && sha256sum -c RELEASE-SHA256SUMS)
@@ -402,7 +402,7 @@ jobs:
             -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" -H "Content-Type: application/json" \
             "https://api.github.com/repos/$GITHUB_REPOSITORY/releases" -d "$payload" | python3 -c "import json,sys;print(json.load(sys.stdin)['id'])")
           [[ "$release_id" =~ ^[0-9]+$ ]] || { echo "release creation failed" >&2; exit 1; }
-          for f in dist/MAX-Privacy.apk dist/ledger.json dist/signature.txt dist/residual.json dist/smoke-summary.json dist/bytecode.json dist/spoof.json dist/spoof-report.json dist/rebrand-report.json dist/RELEASE-SHA256SUMS; do
+          for f in dist/MAX-Privacy-$VERSION.apk dist/ledger.json dist/signature.txt dist/residual.json dist/smoke-summary.json dist/bytecode.json dist/spoof.json dist/spoof-report.json dist/rebrand-report.json dist/RELEASE-SHA256SUMS; do
             name=$(basename "$f")
             url="https://uploads.github.com/repos/$GITHUB_REPOSITORY/releases/$release_id/assets?name=$name"
             curl --fail --silent --show-error --location -X POST \

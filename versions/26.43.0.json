@@ -2054,9 +2054,9 @@
     },
     {
       "file": "smali/fif.smali",
-      "new": "https://github.com/Wgis/MAX-Privacy/releases/latest/download/MAX-Privacy.apk",
+      "new": "https://github.com/Wgis/MAX-Privacy/releases/latest/download/MAX-Privacy-26.43.0.apk",
       "old": "https://download.max.ru/android/release/%vendor%/%abi%/MAX.apk",
-      "purpose": "full-APK self-update downloads the latest GitHub release asset"
+      "purpose": "full-APK self-update downloads the latest GitHub release asset (name carries the client version)"
     },
     {
       "file": "smali/e00.smali",
@@ -2073,5 +2073,10 @@
   ],
   "version": "26.43.0",
   "version_code": 6941,
-  "release_signer_sha256": "d475028acaf85190f0be8721f73c369af07835ce20f883acd43b54c65f4a3ed7"
+  "release_signer_sha256": "d475028acaf85190f0be8721f73c369af07835ce20f883acd43b54c65f4a3ed7",
+  "self_update": {
+    "file": "smali/cxg.smali",
+    "purpose": "Self-update always offered: force update channel on and force version comparison to 'newer' so the built-in updater always fetches the latest GitHub release asset (MAX-Privacy-<version>.apk)",
+    "status": "static_only"
+  }
 }

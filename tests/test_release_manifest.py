@@ -1,12 +1,12 @@
 """Release manifest gate: every RELEASE-SHA256SUMS entry must match the staged
 file, and a tampered file must fail verification (so the draft step is never
 reached). Mirrors the build.yml release job commands:
-  (cd dist && sha256sum MAX-Privacy.apk ... > RELEASE-SHA256SUMS)
+  (cd dist && sha256sum MAX-Privacy-26.43.0.apk ... > RELEASE-SHA256SUMS)
   (cd dist && sha256sum -c RELEASE-SHA256SUMS)
 """
 import hashlib, pathlib, tempfile, unittest
 
-FILES=('MAX-Privacy.apk','ledger.json','signature.txt','residual.json',
+FILES=('MAX-Privacy-26.43.0.apk','ledger.json','signature.txt','residual.json',
        'smoke-summary.json','bytecode.json','spoof.json','spoof-report.json','rebrand-report.json')
 
 def sha(p):
@@ -37,7 +37,7 @@ class ReleaseManifest(unittest.TestCase):
 
     def test_manifest_names_match_release_asset_names(self):
         # same names in manifest and in the gh release create asset list
-        assets=('MAX-Privacy.apk','ledger.json','signature.txt','residual.json','smoke-summary.json',
+        assets=('MAX-Privacy-26.43.0.apk','ledger.json','signature.txt','residual.json','smoke-summary.json',
                 'bytecode.json','spoof.json','spoof-report.json','rebrand-report.json','RELEASE-SHA256SUMS')
         build_manifest(self.dist)
         listed={l.split('  ',1)[1] for l in (self.dist/'RELEASE-SHA256SUMS').read_text(encoding='utf-8').splitlines()}
@@ -45,7 +45,7 @@ class ReleaseManifest(unittest.TestCase):
 
     def test_tampered_file_fails_verification(self):
         build_manifest(self.dist)
-        with open(self.dist/'MAX-Privacy.apk','ab') as f:f.write(b'tampered')
+        with open(self.dist/'MAX-Privacy-26.43.0.apk','ab') as f:f.write(b'tampered')
         self.assertRaises(ValueError,verify_manifest,self.dist)
 
     def test_missing_file_fails_verification(self):

@@ -43,6 +43,7 @@ def prepare_stages(v,profile,original,workdir,apktool,verify_equivalence=False,d
     _run([os.environ.get('JAVA','java'),'-jar',str(apktool),'d','-f','-o',str(dec),str(original)])
     _script('hash_smali.py',dec,'--out',wd/'smali-baseline.json')
     _script('about_patch.py',dec,'--version',v)
+    _script('update_patch.py',dec,'--version',v)
     _script('rebrand_apply.py',dec,'--version',v)
     _script('seed_constants.py',original,'--out',wd/'spoof-constants.json')
     _script('build_spoof_dex.py',dec,wd/'spoof-constants.json','--version',v,'--dex',wd/'spoof-classes.dex','--report',dist/'spoof-report.json','--apktool',apktool,'--stock',original,'--baseline',wd/'smali-baseline.json',*(('--verify-equivalence',) if verify_equivalence else ()))
