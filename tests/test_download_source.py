@@ -104,11 +104,17 @@ class DownloadSource(unittest.TestCase):
 
 class CheckSourceCLI(unittest.TestCase):
     def test_verify_apk_returns_hash_and_cli_prints_once(self):
-        import os, subprocess as sp
+        import os, stat, subprocess as sp
         with tempfile.TemporaryDirectory() as d:
             apk=pathlib.Path(d)/'a.apk';apk.write_bytes(b'apk')
-            signer=pathlib.Path(d)/'fake-apksigner.cmd'
-            signer.write_text('@echo off\r\necho Signer #1 certificate SHA-256 digest: '+version('26.43.0')['signer_sha256']+'\r\n',encoding='ascii')
+            certs=version('26.43.0')['signer_sha256']
+            if os.name=='nt':
+                signer=pathlib.Path(d)/'fake-apksigner.cmd'
+                signer.write_text('@echo off\r\necho Signer #1 certificate SHA-256 digest: '+certs+'\r\n',encoding='ascii')
+            else:
+                signer=pathlib.Path(d)/'fake-apksigner'
+                signer.write_text('#!/bin/sh\necho "Signer #1 certificate SHA-256 digest: '+certs+'"\n',encoding='ascii')
+                signer.chmod(signer.stat().st_mode|stat.S_IEXEC|stat.S_IXGRP|stat.S_IXOTH)
             env={**os.environ,'PATH':str(d)+os.pathsep+os.environ['PATH']}
             with mock.patch.object(check_source.subprocess,'run') as m:
                 m.side_effect=lambda args,**kw: mock.Mock(returncode=0,
